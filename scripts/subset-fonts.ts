@@ -63,7 +63,7 @@ mkdirSync(join(ROOT, "public/fonts"), { recursive: true });
 
 try {
   subset("fonts-src/delagothicone/DelaGothicOne-Regular.ttf", "public/fonts/DelaGothicOne-subset.woff2", [`--text-file=${textFile}`]);
-  subset("fonts-src/jetbrainsmono/JetBrainsMono[wght].ttf", "public/fonts/JetBrainsMono-subset.woff2", [`--unicodes=${MONO_UNICODES}`]);
+  subset("fonts-src/jetbrainsmono/JetBrainsMono[wght].ttf", "public/fonts/JetBrainsMono-subset.woff2", [`--unicodes=${MONO_UNICODES}`, `--text-file=${textFile}`]);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

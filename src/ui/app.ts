@@ -9,6 +9,7 @@ import { buildOver } from "./screens/over.ts";
 import { FightView } from "./screens/fight.ts";
 import { buildTitle } from "./screens/title.ts";
 import { gameUrl, share, shareText } from "./share.ts";
+import { MOVES, type ImpactKind, type Move } from "./choreo.ts";
 import { Splash } from "./splash.ts";
 import { loadHighScore, submitHighScore } from "./storage.ts";
 
@@ -17,8 +18,9 @@ type Screen = "title" | "fight" | "over";
 const TIMING = {
   hajimeMs: 1000,
   bossIntroMs: 1300,
-  ipponMs: 1050,
-  bossIpponMs: 1500,
+  /** Minimum hold after a correct answer; the defeat animation usually takes longer. */
+  ipponMs: 700,
+  bossIpponMs: 1200,
   /** The correct answer stays highlighted this long after a Hit. */
   hitMs: 1300,
   haibokuMs: 1800,
@@ -45,6 +47,7 @@ export class App {
   #hiddenPaused = false;
   #lastAnswer: PlayerAnswer | null = null;
   #toastTimer = 0;
+  #lastMove: Move | null = null;
 
   constructor(root: HTMLElement, canvas: HTMLCanvasElement, splashRoot: HTMLElement, toast: HTMLElement) {
     this.#root = root;
@@ -54,6 +57,8 @@ export class App {
     this.#view = new FightView({
       onOption: (i) => this.#answer(i),
       onSwipe: (t) => this.#answer(t),
+      onImpact: (x, y, kind) => this.#impact(x, y, kind),
+      onDash: (x0, x1, y) => this.#fx.streaks(x0, x1, y),
     });
     this.#mute = h("button", {
       class: "mute",
@@ -104,7 +109,7 @@ export class App {
       this.#sfx.hajime();
       this.#fx.speedLines(600, "#ffffff");
       this.#splash.show({ kind: "hajime", kanji: "始め!", romaji: "hajime!", durationMs: TIMING.hajimeMs });
-      await wait(TIMING.hajimeMs - 100);
+      await Promise.all([wait(TIMING.hajimeMs - 100), this.#view.entrance(false)]);
     } else if (a.isBoss) {
       run.pause();
       this.#sfx.gong();
@@ -112,9 +117,12 @@ export class App {
       this.#fx.shake(14, 600);
       this.#fx.speedLines(900, "#ff2e4d");
       this.#splash.show({ kind: "boss", kanji: "強敵", romaji: "kyōteki!", note: "A BOSS APPROACHES · READ THE SCROLL", durationMs: TIMING.bossIntroMs });
-      await wait(TIMING.bossIntroMs - 100);
+      await Promise.all([wait(TIMING.bossIntroMs - 100), this.#view.entrance(true)]);
     } else {
+      // The countdown waits until the new Enemy has landed.
+      run.pause();
       this.#sfx.whoosh();
+      await this.#view.entrance(false);
     }
     if (gen !== this.#gen) return;
 
@@ -179,44 +187,76 @@ export class App {
 
   async #ippon(o: Outcome, a: ActiveChallenge): Promise<void> {
     const c = a.challenge;
-    const at = this.#view.enemyCenter();
-    this.#sfx.punch();
+    // Impact effects and the punch sound fire from the choreography when blows land.
+    const moves = MOVES.filter((m) => m !== this.#lastMove);
+    const move = moves[Math.floor(Math.random() * moves.length)]!;
+    this.#lastMove = move;
+    const fight = this.#view.defeatEnemy(move, a.isBoss);
     this.#sfx.ippon();
     if (o.combo >= 2) this.#sfx.comboSting(o.combo);
-    this.#fx.burst(at.x, at.y, a.isBoss ? 150 : 70, SPARKS, a.isBoss ? 1.4 : 1);
-    this.#fx.speedLines(500, "#ffffff", at.x, at.y);
-    this.#fx.flash("#ffffff", a.isBoss ? 0.7 : 0.45, 160);
-    this.#fx.shake(a.isBoss ? 18 : 8, a.isBoss ? 500 : 260);
-    this.#view.enemyKo();
-    this.#view.senseiReact("cheer");
     this.#view.setScore(o.score);
     this.#view.setCombo(o.combo, comboMultiplier(o.combo));
     if (o.breakdown) this.#view.popPoints(o.breakdown.points);
 
     const name = attackName(c.technique, c.topic, Math.random, a.isBoss);
     const ms = a.isBoss ? TIMING.bossIpponMs : TIMING.ipponMs;
-    this.#splash.show({ kind: "ippon", kanji: "一本!", romaji: "ippon!", shout: name.shout, note: `${name.romaji} · ${name.en}`, durationMs: ms });
-    await wait(ms);
+    const note = `${name.romaji} · ${name.en}`;
+    if (a.isBoss) {
+      this.#splash.show({ kind: "gekiha", kanji: "強敵撃破!", romaji: "kyōteki gekiha!", shout: name.shout, note, durationMs: 1400 });
+    } else {
+      this.#splash.show({ kind: "ippon", kanji: "一本!", romaji: "ippon!", shout: name.shout, note, durationMs: 950 });
+    }
+    await Promise.all([fight, wait(ms)]);
   }
 
   async #hit(o: Outcome): Promise<void> {
-    const at = this.#view.senseiCenter();
-    this.#sfx.hit();
-    this.#fx.flash("#ff2e4d", 0.5, 240);
-    this.#fx.shake(16, 420);
-    this.#fx.burst(at.x, at.y, 40, BLOOD, 0.7);
+    // The hit sound and effects fire when the Enemy's blow lands.
+    const strike = this.#view.enemyStrikes();
     this.#view.setHits(o.hits);
     this.#view.setCombo(0, 1);
-    this.#view.senseiReact("sigh");
-    this.#view.enemyGloat();
+    // Let the blow land on screen before the splash covers the stage.
+    const landMs = 260;
+    await wait(landMs);
     this.#splash.show({
       kind: "hit",
       kanji: "未熟者!",
       romaji: "mijukumono!",
       note: o.timedOut ? "時間切れ · jikangire · TIME'S UP!" : undefined,
-      durationMs: TIMING.hitMs,
+      durationMs: TIMING.hitMs - landMs,
     });
-    await wait(TIMING.hitMs);
+    await Promise.all([strike, wait(TIMING.hitMs - landMs)]);
+  }
+
+  #impact(x: number, y: number, kind: ImpactKind): void {
+    const fx = this.#fx;
+    switch (kind) {
+      case "light":
+        this.#sfx.punch();
+        fx.burst(x, y, 24, SPARKS, 0.6);
+        fx.shake(5, 120);
+        break;
+      case "strike":
+        this.#sfx.punch();
+        fx.burst(x, y, 70, SPARKS);
+        fx.speedLines(450, "#ffffff", x, y);
+        fx.flash("#ffffff", 0.45, 160);
+        fx.shake(9, 260);
+        break;
+      case "finisher":
+        this.#sfx.punch();
+        this.#sfx.hit();
+        fx.burst(x, y, 160, SPARKS, 1.4);
+        fx.speedLines(650, "#ffcc33", x, y);
+        fx.flash("#ffffff", 0.7, 200);
+        fx.shake(18, 500);
+        break;
+      case "hurt":
+        this.#sfx.hit();
+        fx.burst(x, y, 40, BLOOD, 0.7);
+        fx.flash("#ff2e4d", 0.5, 240);
+        fx.shake(16, 420);
+        break;
+    }
   }
 
   async #haiboku(gen: number): Promise<void> {

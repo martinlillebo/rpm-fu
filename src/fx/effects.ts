@@ -18,6 +18,16 @@ interface Particle {
   streak: boolean;
 }
 
+interface Streak {
+  x0: number;
+  x1: number;
+  y: number;
+  t: number;
+  dur: number;
+  /** Fixed random offsets so lines don't flicker. */
+  lines: { dy: number; a: number; b: number; w: number }[];
+}
+
 interface Ring {
   x: number;
   y: number;
@@ -38,6 +48,7 @@ export class Effects {
   readonly #limiter = new FlashLimiter();
   readonly #particles: Particle[] = [];
   readonly #rings: Ring[] = [];
+  readonly #streaks: Streak[] = [];
   #w = 0;
   #h = 0;
   #dpr = 1;
@@ -86,6 +97,19 @@ export class Effects {
   speedLines(durationMs: number, color = "#ffffff", cx = this.#w / 2, cy = this.#h * 0.4): void {
     if (reducedMotion()) return;
     this.#lines = { t: 0, dur: durationMs / 1000, color, cx, cy };
+    this.#kick();
+  }
+
+  /** Horizontal motion streaks behind a dashing fighter, from x0 towards x1 around height y. */
+  streaks(x0: number, x1: number, y: number, durationMs = 260): void {
+    if (reducedMotion()) return;
+    const lines = Array.from({ length: 9 }, () => ({
+      dy: (Math.random() * 2 - 1) * 60,
+      a: Math.random() * 0.4,
+      b: 0.6 + Math.random() * 0.4,
+      w: 1 + Math.random() * 3,
+    }));
+    this.#streaks.push({ x0, x1, y, t: 0, dur: durationMs / 1000, lines });
     this.#kick();
   }
 
@@ -142,6 +166,26 @@ export class Effects {
       this.#lines.t += dt;
       const k = 1 - this.#lines.t / this.#lines.dur;
       this.#drawLines(this.#lines.cx, this.#lines.cy, this.#lines.color, 0.85 * k, 60);
+      busy = true;
+    }
+
+    for (let i = this.#streaks.length - 1; i >= 0; i--) {
+      const st = this.#streaks[i]!;
+      st.t += dt;
+      const k = st.t / st.dur;
+      if (k >= 1) {
+        this.#streaks.splice(i, 1);
+        continue;
+      }
+      ctx.strokeStyle = "#ffffff";
+      for (const l of st.lines) {
+        ctx.globalAlpha = 0.55 * (1 - k);
+        ctx.lineWidth = l.w;
+        ctx.beginPath();
+        ctx.moveTo(st.x0 + (st.x1 - st.x0) * l.a, st.y + l.dy);
+        ctx.lineTo(st.x0 + (st.x1 - st.x0) * l.b, st.y + l.dy);
+        ctx.stroke();
+      }
       busy = true;
     }
 

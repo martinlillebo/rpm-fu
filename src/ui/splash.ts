@@ -1,6 +1,6 @@
 import { h } from "./dom.ts";
 
-export type SplashKind = "hajime" | "ippon" | "hit" | "boss" | "haiboku";
+export type SplashKind = "hajime" | "ippon" | "gekiha" | "hit" | "boss" | "haiboku";
 
 export interface SplashOptions {
   kind: SplashKind;
@@ -24,6 +24,7 @@ export class Splash {
 
   show(o: SplashOptions): void {
     clearTimeout(this.#timer);
+    this.#root.dataset.kind = o.kind;
     this.#root.replaceChildren(
       h(
         "div",

@@ -1,6 +1,7 @@
 import { TOPIC_LABEL } from "../../content/index.ts";
 import type { ReviewEntry, RunResult } from "../../game/run.ts";
 import { h } from "../dom.ts";
+import { renderExample } from "../example.ts";
 import { richPrompt } from "../richPrompt.ts";
 
 export interface OverHandlers {
@@ -47,13 +48,18 @@ function stat(label: string, value: string, extra?: HTMLElement | null): HTMLEle
   return h("div", { class: "stat" }, h("dt", { text: label }), h("dd", {}, h("span", { class: "num", text: value }), extra ?? null));
 }
 
+let exampleSeq = 0;
+
+/** A Review scroll card. Tapping it (or Enter/Space) opens an Example of the Technique; one open at a time. */
 function reviewItem(e: ReviewEntry): HTMLElement {
   const topic = TOPIC_LABEL[e.topic];
-  return h(
-    "li",
-    { class: `review-item ${e.correct ? "ok" : "ng"}` },
+  const panelId = `example-${++exampleSeq}`;
+  const panel = h("div", { class: "review-example", attrs: { id: panelId, hidden: "" } });
+  const card = h(
+    "button",
+    { class: "review-card", attrs: { type: "button", "aria-expanded": "false", "aria-controls": panelId } },
     h(
-      "div",
+      "span",
       { class: "review-head" },
       h("span", { class: "review-mark", text: e.correct ? "○" : "×" }),
       h("span", { class: "review-num" }, h("span", { class: "num", text: String(e.number) }), e.isBoss ? " 強敵" : ""),
@@ -61,11 +67,29 @@ function reviewItem(e: ReviewEntry): HTMLElement {
       h("code", { class: "review-tech", text: e.technique }),
       e.points > 0 ? h("span", { class: "review-points num", text: `+${e.points}` }) : null,
     ),
-    h("p", { class: "review-prompt" }, richPrompt(e.prompt)),
+    h("span", { class: "line review-prompt" }, richPrompt(e.prompt)),
     e.correct
       ? null
-      : h("p", { class: "review-yours" }, "You: ", e.playerAnswer === null ? h("em", { text: "時間切れ (time's up)" }) : h("code", { text: e.playerAnswer })),
-    h("p", { class: "review-answer" }, "Answer: ", h("code", { text: e.correctAnswer })),
-    h("p", { class: "review-expl", text: e.explanation }),
+      : h("span", { class: "line review-yours" }, "You: ", e.playerAnswer === null ? h("em", { text: "時間切れ (time's up)" }) : h("code", { text: e.playerAnswer })),
+    h("span", { class: "line review-answer" }, "Answer: ", h("code", { text: e.correctAnswer })),
+    h("span", { class: "line review-expl", text: e.explanation }),
+    h("span", { class: "line review-more" }, h("span", { class: "kanji", text: "例" }), " EXAMPLE ", h("span", { class: "chev", text: "▸" })),
   );
+  card.addEventListener("click", () => toggle(card, panel, e.technique));
+  return h("li", { class: `review-item ${e.correct ? "ok" : "ng"}` }, card, panel);
+}
+
+function toggle(card: HTMLButtonElement, panel: HTMLElement, technique: string): void {
+  const open = card.getAttribute("aria-expanded") !== "true";
+  if (open) {
+    for (const other of card.closest("ol")?.querySelectorAll<HTMLButtonElement>('.review-card[aria-expanded="true"]') ?? []) {
+      other.setAttribute("aria-expanded", "false");
+      document.getElementById(other.getAttribute("aria-controls")!)?.setAttribute("hidden", "");
+    }
+    if (!panel.firstChild) panel.append(renderExample(technique));
+    panel.removeAttribute("hidden");
+  } else {
+    panel.setAttribute("hidden", "");
+  }
+  card.setAttribute("aria-expanded", String(open));
 }

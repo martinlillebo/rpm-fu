@@ -2,6 +2,7 @@ import { TOPIC_LABEL, displayOutput } from "../../content/index.ts";
 import type { ActiveChallenge, PlayerAnswer } from "../../game/run.ts";
 import { RULES } from "../../game/rules.ts";
 import { NINJA_COLOURS, bossSvg, ninjaSvg, senseiSvg } from "../characters.ts";
+import { Choreo, type ImpactKind, type Move } from "../choreo.ts";
 import { h, replay } from "../dom.ts";
 import { richPrompt } from "../richPrompt.ts";
 import { SwipeCard } from "../swipeCard.ts";
@@ -9,6 +10,10 @@ import { SwipeCard } from "../swipeCard.ts";
 export interface FightHandlers {
   onOption(index: number): void;
   onSwipe(truth: boolean): void;
+  /** A blow lands (viewport coordinates): play impact effects and sound. */
+  onImpact(x: number, y: number, kind: ImpactKind): void;
+  /** A fighter dashes from x0 to x1 at height y. */
+  onDash(x0: number, x1: number, y: number): void;
 }
 
 /** The fight screen view. Holds no game rules; the App drives it. */
@@ -28,6 +33,8 @@ export class FightView {
   readonly #label: HTMLElement;
   readonly #arena: HTMLElement;
   readonly #handlers: FightHandlers;
+  readonly #choreo: Choreo;
+  readonly #enemyBody: HTMLElement;
   #buttons: HTMLButtonElement[] = [];
   #swipe: SwipeCard | null = null;
   #shownScore = 0;
@@ -42,8 +49,9 @@ export class FightView {
     this.#combo = h("div", { class: "combo", attrs: { "aria-live": "polite" } }, this.#comboCount, h("span", { class: "combo-kanji", text: "連撃" }), this.#comboMult);
     this.#timerFill = h("div", { class: "timer-fill" });
     this.#timerText = h("span", { class: "timer-text num" });
-    this.#sensei = h("div", { class: "fighter sensei", html: senseiSvg() });
-    this.#enemy = h("div", { class: "fighter enemy" });
+    this.#sensei = h("div", { class: "fighter sensei" }, h("div", { class: "body", html: senseiSvg() }));
+    this.#enemyBody = h("div", { class: "body" });
+    this.#enemy = h("div", { class: "fighter enemy" }, this.#enemyBody);
     this.#taunt = h("div", { class: "taunt" });
     this.#label = h("div", { class: "stage-label" });
     this.#stage = h(
@@ -57,6 +65,10 @@ export class FightView {
       this.#enemy,
       this.#taunt,
     );
+    this.#choreo = new Choreo(this.#stage, this.#sensei, () => this.#enemy, {
+      impact: (x, y, kind) => this.#handlers.onImpact(x, y, kind),
+      dash: (x0, x1, y) => this.#handlers.onDash(x0, x1, y),
+    });
     this.#arena = h("div", { class: "arena" });
     this.el = h(
       "section",
@@ -81,7 +93,8 @@ export class FightView {
     this.#score.textContent = "0";
     this.setCombo(0, 1);
     this.#arena.replaceChildren();
-    this.#enemy.replaceChildren();
+    this.#choreo.reset();
+    this.#enemyBody.replaceChildren();
     this.#taunt.classList.remove("show");
     this.el.classList.remove("over");
   }
@@ -95,9 +108,9 @@ export class FightView {
     this.el.classList.toggle("is-boss", a.isBoss);
     this.#enemy.className = `fighter enemy${a.isBoss ? " boss" : ""}`;
     this.#enemy.style.setProperty("--accent", a.isBoss ? "#ff2e4d" : NINJA_COLOURS[a.index % NINJA_COLOURS.length]!);
-    this.#enemy.innerHTML = a.isBoss ? bossSvg() : ninjaSvg();
-    replay(this.#enemy, "enter");
-    this.#sensei.className = "fighter sensei";
+    this.#choreo.reset();
+    this.#enemyBody.innerHTML = a.isBoss ? bossSvg() : ninjaSvg();
+    this.#enemy.style.opacity = "0";
 
     const topic = TOPIC_LABEL[c.topic];
     this.#label.replaceChildren(
@@ -206,23 +219,28 @@ export class FightView {
     el.addEventListener("animationend", () => el.remove());
   }
 
-  enemyKo(): void {
-    replay(this.#enemy, "ko");
+  /** The new Enemy drops in. Resolves once it has landed. */
+  async entrance(boss: boolean): Promise<void> {
+    this.#enemy.style.opacity = "";
+    await this.#choreo.enter(boss);
   }
 
-  enemyGloat(): void {
-    replay(this.#enemy, "gloat");
+  /** Correct answer: the Sensei defeats the Enemy with `move` (a Boss gets a combo and finisher). */
+  defeatEnemy(move: Move, boss: boolean): Promise<void> {
+    this.#taunt.classList.remove("show");
+    return this.#choreo.defeat(move, boss);
   }
 
-  senseiReact(mood: "cheer" | "sigh"): void {
-    this.#sensei.classList.remove("cheer", "sigh");
-    replay(this.#sensei, mood);
+  /** Hit: the Enemy strikes the Sensei. */
+  enemyStrikes(): Promise<void> {
+    this.#taunt.classList.remove("show");
+    return this.#choreo.strikeBack();
   }
 
   /** Run over: Sensei falls, screen dims. */
   defeat(): void {
     this.el.classList.add("over");
-    replay(this.#sensei, "down");
+    this.#choreo.fall();
   }
 
   enemyCenter(): { x: number; y: number } {

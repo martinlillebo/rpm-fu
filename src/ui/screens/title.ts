@@ -2,7 +2,7 @@ import { NINJA_COLOURS, ninjaSvg, senseiSvg } from "../characters.ts";
 import { h } from "../dom.ts";
 
 export function buildTitle(highScore: number, onStart: () => void): HTMLElement {
-  const enemy = h("div", { class: "fighter enemy", html: ninjaSvg() });
+  const enemy = h("div", { class: "fighter enemy" }, h("div", { class: "body", html: ninjaSvg() }));
   enemy.style.setProperty("--accent", NINJA_COLOURS[0]);
   return h(
     "section",
@@ -20,7 +20,7 @@ export function buildTitle(highScore: number, onStart: () => void): HTMLElement 
       h("div", { class: "sun" }),
       h("div", { class: "mountains" }),
       h("div", { class: "ground" }),
-      h("div", { class: "fighter sensei", html: senseiSvg() }),
+      h("div", { class: "fighter sensei" }, h("div", { class: "body", html: senseiSvg() })),
       enemy,
     ),
     h("button", { class: "press-start", text: "PRESS START", attrs: { type: "button" } }),

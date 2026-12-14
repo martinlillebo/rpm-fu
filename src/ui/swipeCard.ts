@@ -30,14 +30,14 @@ export class SwipeCard {
     );
     this.#lie = h(
       "button",
-      { class: "swipe-btn lie", attrs: { type: "button", "aria-label": "False (嘘), left arrow" }, on: { click: () => this.commit(false) } },
+      { class: "swipe-btn lie", attrs: { type: "button", disabled: "", "aria-label": "False (嘘), left arrow" }, on: { click: () => this.commit(false) } },
       h("span", { class: "arrow", text: "←" }),
       h("span", { class: "kanji", text: "嘘" }),
       h("small", { text: "FALSE" }),
     );
     this.#truth = h(
       "button",
-      { class: "swipe-btn truth", attrs: { type: "button", "aria-label": "True (真), right arrow" }, on: { click: () => this.commit(true) } },
+      { class: "swipe-btn truth", attrs: { type: "button", disabled: "", "aria-label": "True (真), right arrow" }, on: { click: () => this.commit(true) } },
       h("small", { text: "TRUE" }),
       h("span", { class: "kanji", text: "真" }),
       h("span", { class: "arrow", text: "→" }),

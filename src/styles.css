@@ -162,19 +162,30 @@ pre {
   border-top: 2px solid #3b1840;
 }
 
-/* ---------- Fighters ---------- */
+/* ---------- Fighters ----------
+   .fighter is positioned and moved by the choreography (Web Animations);
+   .body carries the idle bob so the two never fight over `transform`. */
 .fighter {
   position: absolute;
   bottom: 6%;
   color: var(--sil);
   --accent: var(--red);
   filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.25));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.fighter .body {
+  height: 100%;
+  transform-origin: 50% 100%;
 }
 .fighter .sil {
   display: block;
   height: 100%;
   width: auto;
   overflow: visible;
+}
+.fighter .back {
+  color: #2e1b3a;
 }
 .fighter .eyes {
   filter: drop-shadow(0 0 3px var(--accent));
@@ -183,44 +194,50 @@ pre {
   --accent: var(--gold);
   left: 4%;
   height: 72%;
-  transform-origin: 50% 100%;
+  z-index: 2;
+}
+.sensei .body {
   animation: bob 2.4s ease-in-out infinite;
 }
 .enemy {
   right: 6%;
   height: 74%;
-  transform-origin: 50% 100%;
+  z-index: 1;
+}
+.enemy .body {
   animation: bob 1.3s ease-in-out infinite;
 }
 .enemy.boss {
   right: 0;
   height: 86%;
+}
+.enemy.boss .body {
   animation-duration: 2s;
 }
-.enemy .scarf {
+.enemy .pose[data-pose="stance"] .scarf {
   transform-origin: 70px 30px;
   animation: flutter 0.5s ease-in-out infinite alternate;
 }
-.enemy.enter {
-  animation: enter 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both, bob 1.3s ease-in-out 0.35s infinite;
+/* Impact frame: the struck silhouette flashes white for the hit-stop. */
+.enemy.impact-frame .sil {
+  filter: brightness(0) invert(1);
 }
-.enemy.boss.enter {
-  animation: boss-enter 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both, bob 2s ease-in-out 0.7s infinite;
+.hitstop .body,
+.hitstop .scarf {
+  animation-play-state: paused !important;
 }
-.enemy.ko {
-  animation: ko 0.75s cubic-bezier(0.3, 0, 0.8, 0.6) forwards;
+/* Afterimages left behind by a dashing Sensei. */
+.fighter.ghost {
+  pointer-events: none;
+  z-index: 1;
+  filter: none;
 }
-.enemy.gloat {
-  animation: gloat 0.5s ease-in-out 2;
+.fighter.ghost,
+.fighter.ghost .back {
+  color: #3be8ff;
 }
-.sensei.cheer {
-  animation: cheer 0.5s ease-out;
-}
-.sensei.sigh {
-  animation: sigh 0.6s ease-in-out;
-}
-.sensei.down {
-  animation: down 0.8s ease-in forwards;
+.fighter.ghost .body {
+  animation: none;
 }
 
 @keyframes bob {
@@ -231,56 +248,6 @@ pre {
 @keyframes flutter {
   to {
     transform: rotate(-8deg) scaleX(1.08);
-  }
-}
-@keyframes enter {
-  from {
-    transform: translateX(140%) skewX(-12deg);
-    opacity: 0;
-  }
-}
-@keyframes boss-enter {
-  0% {
-    transform: translateY(-120%) scale(0.6);
-    opacity: 0;
-  }
-  70% {
-    transform: translateY(4%) scale(1.06, 0.94);
-    opacity: 1;
-  }
-}
-@keyframes ko {
-  15% {
-    transform: translateX(-6%) scale(1.1, 0.9);
-    filter: brightness(4);
-  }
-  100% {
-    transform: translate(180%, -90%) rotate(560deg) scale(0.5);
-    opacity: 0;
-  }
-}
-@keyframes gloat {
-  50% {
-    transform: translateY(-8%) scale(1.04);
-  }
-}
-@keyframes cheer {
-  40% {
-    transform: translateY(-10%) scale(1.05, 0.95);
-  }
-}
-@keyframes sigh {
-  25% {
-    transform: rotate(-6deg);
-  }
-  75% {
-    transform: rotate(6deg);
-  }
-}
-@keyframes down {
-  to {
-    transform: rotate(-80deg) translateY(10%);
-    opacity: 0.5;
   }
 }
 
@@ -942,6 +909,20 @@ pre {
   pointer-events: none;
   z-index: 10;
 }
+/* Correct answers splash over the answer area so the fight on the stage stays visible. */
+#splash[data-kind="ippon"],
+#splash[data-kind="gekiha"] {
+  inset: auto 0 calc(4dvh + var(--safe-b)) 0;
+  height: 46dvh;
+}
+.splash-gekiha .splash-kanji {
+  font-size: clamp(52px, 17vw, 96px);
+  color: var(--gold);
+  text-shadow:
+    4px 4px 0 var(--red),
+    8px 8px 0 #000,
+    0 0 40px var(--red);
+}
 .splash {
   display: flex;
   flex-direction: column;
@@ -1221,16 +1202,118 @@ pre {
   background: var(--paper);
   color: var(--paper-ink);
   border-radius: 4px;
-  padding: 8px 10px;
   border-left: 6px solid #0e8a44;
   font-size: 14px;
   line-height: 1.4;
+  overflow: hidden;
+}
+.review-card {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
+@media (hover: hover) {
+  .review-card:hover {
+    background: rgb(0 0 0 / 0.04);
+  }
+}
+.review-card:focus-visible {
+  outline: 3px solid #0e7a8a;
+  outline-offset: -3px;
+}
+.review-card .line {
+  display: block;
+  margin-top: 3px;
+}
+.review-more {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 11px;
+  color: #6b3a1a;
+  text-align: right;
+}
+.review-more .kanji {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 13px;
+}
+.review-more .chev {
+  display: inline-block;
+  transition: transform 0.15s;
+}
+.review-card[aria-expanded="true"] .chev {
+  transform: rotate(90deg);
+}
+.review-example {
+  padding: 0 10px 10px;
+}
+.example-note {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #4a3720;
+}
+.term {
+  margin-top: 6px;
+  border-radius: 4px;
+  background: #140c1a;
+  color: #e9e3f2;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+.term-cmd {
+  padding: 6px 8px 2px;
+  font-weight: 800;
+  color: #ffd76a;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.term-cmd .ps1 {
+  color: #39f07a;
+}
+.term-label {
+  margin: 4px 8px 0;
+  padding-top: 4px;
+  border-top: 1px dashed #4a3a58;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #3be8ff;
+}
+.term-out {
+  margin: 0;
+  padding: 2px 8px 8px;
+  font: inherit;
+  white-space: pre;
+  overflow: auto;
+  max-height: 16em;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.term-out:focus-visible {
+  outline: 2px solid #3be8ff;
+  outline-offset: -2px;
+}
+.term-out.empty {
+  color: #8a7d99;
+  font-style: italic;
+}
+.term-exit {
+  margin: -4px 8px 6px;
+  font-size: 10px;
+  color: #ff8a9b;
+  text-align: right;
 }
 .review-item.ng {
   border-left-color: var(--red);
-}
-.review-item p {
-  margin: 3px 0 0;
 }
 .review-head {
   display: flex;
@@ -1351,20 +1434,12 @@ pre {
 
 /* ---------- Reduced motion: no shake/flash (handled in code), calmer bodies; text effects stay ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .fighter,
+  .fighter .body,
   .enemy .scarf,
   .press-start {
     animation: none !important;
   }
-  .enemy.ko {
-    animation: fade-out 0.4s forwards !important;
-  }
   .scroll-panel {
     animation: none;
-  }
-  @keyframes fade-out {
-    to {
-      opacity: 0;
-    }
   }
 }
