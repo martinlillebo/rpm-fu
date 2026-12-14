@@ -20,8 +20,8 @@ export const RULES = {
   incidentEvery: 2,
   /** Share of regular Challenges drawn from a Weak spot when the player has any. */
   weakSpotRate: 0.2,
-  /** Share of typable Challenges shown as a Typing Challenge (書道 shodō) on desktop. */
-  typingRate: 0.25,
+  /** Share of typable Challenges shown as a Typing Challenge (書道 shodō) on desktop, by tier: easy commands are typed more often. */
+  typingRate: { 1: 0.5, 2: 0.4, 3: 0.25, 4: 0.2 } as Record<1 | 2 | 3 | 4, number>,
   timer: {
     startMs: 10_000,
     minMs: 5000,

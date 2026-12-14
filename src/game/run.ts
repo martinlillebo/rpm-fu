@@ -276,7 +276,7 @@ export class Run {
     this.#seen.add(challenge.id);
     this.#lastId = challenge.id;
 
-    const typing = this.#opts.typing === true && !isBoss && isTypable(challenge) && this.#rng() < RULES.typingRate;
+    const typing = this.#opts.typing === true && !isBoss && isTypable(challenge) && this.#rng() < RULES.typingRate[challenge.tier];
     let options: string[] = [];
     let correctOption = -1;
     if (challenge.format !== "swipe" && !typing) {
