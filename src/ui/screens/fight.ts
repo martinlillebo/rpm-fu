@@ -90,7 +90,11 @@ export class FightView {
     );
   }
 
+  /** Each Run starts at a random point in the Enemy look sequence, so every Run meets different Enemies. */
+  #lookOffset = 0;
+
   reset(): void {
+    this.#lookOffset = Math.floor(Math.random() * 4096);
     this.#hud.reset();
     this.#arena.replaceChildren();
     this.#choreo.reset();
@@ -129,7 +133,7 @@ export class FightView {
     this.#enemy.className = `fighter enemy${a.isBoss ? " boss" : ""}`;
     this.#enemy.style.setProperty("--accent", a.isBoss ? "#ff2e4d" : NINJA_COLOURS[a.index % NINJA_COLOURS.length]!);
     this.#choreo.reset();
-    this.#enemyBody.innerHTML = a.isBoss ? bossSvg() : ninjaSvg(ninjaLook(a.index));
+    this.#enemyBody.innerHTML = a.isBoss ? bossSvg() : ninjaSvg(ninjaLook(a.index + this.#lookOffset));
     this.#look = { ...this.#look, topic: c.topic };
     this.#drawSensei();
     this.#enemy.style.opacity = "0";

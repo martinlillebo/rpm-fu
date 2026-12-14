@@ -32,8 +32,8 @@ export interface NinjaLook {
 const HEADGEAR: readonly Headgear[] = ["kasa", "hood", "fedora", "band", "kasa", "mask", "fedora", "hood"];
 const PACKS: readonly Pack[] = ["none", "kago", "bundle"];
 const SASHES: readonly Sash[] = ["accent", "accent", "white", "straw"];
-// Half keep kunai; each editor weapon is 1 in 8.
-const WEAPONS: readonly Weapon[] = ["kunai", "emacs-star", "kunai", "vim-sai", "kunai", "neovim-blade", "kunai", "emacs-fan"];
+// A third keep kunai; each editor weapon is 1 in 6.
+const WEAPONS: readonly Weapon[] = ["kunai", "emacs-star", "vim-sai", "kunai", "neovim-blade", "emacs-fan"];
 
 /** The classic hooded ninja (title screen). */
 export const CLASSIC_LOOK: NinjaLook = {

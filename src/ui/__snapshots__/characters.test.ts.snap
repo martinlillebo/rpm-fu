@@ -2523,7 +2523,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": false,
-    "weapon": "kunai",
+    "weapon": "neovim-blade",
   },
   {
     "guards": false,
@@ -2534,7 +2534,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": true,
-    "weapon": "emacs-star",
+    "weapon": "kunai",
   },
   {
     "guards": false,
@@ -2567,7 +2567,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": true,
-    "weapon": "kunai",
+    "weapon": "vim-sai",
   },
   {
     "guards": false,
@@ -2575,23 +2575,23 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "katana": true,
     "pack": "none",
     "palette": "indigo",
+    "sash": "accent",
+    "scarf": true,
+    "sleeveless": false,
+    "weapon": "kunai",
+  },
+  {
+    "guards": true,
+    "headgear": "fedora",
+    "katana": false,
+    "pack": "kago",
+    "palette": "charcoal",
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
     "weapon": "emacs-fan",
   },
   {
-    "guards": true,
-    "headgear": "fedora",
-    "katana": false,
-    "pack": "kago",
-    "palette": "charcoal",
-    "sash": "accent",
-    "scarf": true,
-    "sleeveless": false,
-    "weapon": "emacs-star",
-  },
-  {
     "guards": false,
     "headgear": "hood",
     "katana": false,
@@ -2600,292 +2600,28 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": true,
-    "headgear": "kasa",
-    "katana": true,
-    "pack": "none",
-    "palette": "slate",
-    "sash": "white",
-    "scarf": true,
-    "sleeveless": true,
-    "weapon": "neovim-blade",
-  },
-  {
-    "guards": true,
-    "headgear": "hood",
-    "katana": false,
-    "pack": "none",
-    "palette": "plum",
-    "sash": "straw",
-    "scarf": true,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "fedora",
-    "katana": false,
-    "pack": "bundle",
-    "palette": "indigo",
-    "sash": "accent",
-    "scarf": true,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": true,
-    "headgear": "band",
-    "katana": false,
-    "pack": "none",
-    "palette": "charcoal",
-    "sash": "accent",
-    "scarf": false,
-    "sleeveless": true,
-    "weapon": "neovim-blade",
-  },
-  {
-    "guards": true,
-    "headgear": "kasa",
-    "katana": false,
-    "pack": "kago",
-    "palette": "maroon",
-    "sash": "straw",
-    "scarf": false,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "mask",
-    "katana": true,
-    "pack": "none",
-    "palette": "slate",
-    "sash": "accent",
-    "scarf": true,
-    "sleeveless": true,
-    "weapon": "kunai",
-  },
-  {
-    "guards": true,
-    "headgear": "fedora",
-    "katana": false,
-    "pack": "none",
-    "palette": "plum",
-    "sash": "straw",
-    "scarf": false,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": true,
-    "headgear": "hood",
-    "katana": false,
-    "pack": "none",
-    "palette": "indigo",
-    "sash": "straw",
-    "scarf": true,
-    "sleeveless": true,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "kasa",
-    "katana": false,
-    "pack": "none",
-    "palette": "green",
-    "sash": "accent",
-    "scarf": true,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": true,
-    "headgear": "hood",
-    "katana": false,
-    "pack": "kago",
-    "palette": "maroon",
-    "sash": "white",
-    "scarf": false,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "fedora",
-    "katana": false,
-    "pack": "bundle",
-    "palette": "slate",
-    "sash": "straw",
-    "scarf": false,
-    "sleeveless": true,
-    "weapon": "vim-sai",
-  },
-  {
-    "guards": false,
-    "headgear": "band",
-    "katana": false,
-    "pack": "bundle",
-    "palette": "plum",
-    "sash": "accent",
-    "scarf": false,
-    "sleeveless": true,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "kasa",
-    "katana": false,
-    "pack": "bundle",
-    "palette": "charcoal",
-    "sash": "straw",
-    "scarf": false,
-    "sleeveless": false,
-    "weapon": "emacs-fan",
-  },
-  {
-    "guards": false,
-    "headgear": "mask",
-    "katana": false,
-    "pack": "none",
-    "palette": "green",
-    "sash": "straw",
-    "scarf": true,
-    "sleeveless": true,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "fedora",
-    "katana": true,
-    "pack": "kago",
-    "palette": "maroon",
-    "sash": "accent",
-    "scarf": false,
-    "sleeveless": true,
-    "weapon": "kunai",
-  },
-  {
-    "guards": true,
-    "headgear": "hood",
-    "katana": true,
-    "pack": "none",
-    "palette": "slate",
-    "sash": "white",
-    "scarf": true,
-    "sleeveless": true,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "kasa",
-    "katana": false,
-    "pack": "bundle",
-    "palette": "indigo",
-    "sash": "accent",
-    "scarf": false,
-    "sleeveless": true,
     "weapon": "vim-sai",
   },
   {
     "guards": true,
-    "headgear": "hood",
-    "katana": false,
-    "pack": "bundle",
-    "palette": "charcoal",
-    "sash": "white",
-    "scarf": true,
-    "sleeveless": false,
-    "weapon": "neovim-blade",
-  },
-  {
-    "guards": true,
-    "headgear": "fedora",
-    "katana": false,
-    "pack": "bundle",
-    "palette": "green",
-    "sash": "white",
-    "scarf": true,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "band",
-    "katana": false,
-    "pack": "kago",
-    "palette": "maroon",
-    "sash": "white",
-    "scarf": false,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": false,
-    "headgear": "kasa",
-    "katana": false,
-    "pack": "none",
-    "palette": "plum",
-    "sash": "straw",
-    "scarf": false,
-    "sleeveless": false,
-    "weapon": "neovim-blade",
-  },
-  {
-    "guards": false,
-    "headgear": "mask",
-    "katana": false,
-    "pack": "none",
-    "palette": "indigo",
-    "sash": "straw",
-    "scarf": false,
-    "sleeveless": false,
-    "weapon": "neovim-blade",
-  },
-  {
-    "guards": true,
-    "headgear": "fedora",
-    "katana": false,
-    "pack": "bundle",
-    "palette": "charcoal",
-    "sash": "white",
-    "scarf": true,
-    "sleeveless": false,
-    "weapon": "emacs-star",
-  },
-  {
-    "guards": false,
-    "headgear": "hood",
-    "katana": true,
-    "pack": "kago",
-    "palette": "green",
-    "sash": "white",
-    "scarf": true,
-    "sleeveless": false,
-    "weapon": "kunai",
-  },
-  {
-    "guards": true,
     "headgear": "kasa",
     "katana": true,
-    "pack": "bundle",
+    "pack": "none",
     "palette": "slate",
     "sash": "white",
     "scarf": true,
-    "sleeveless": false,
-    "weapon": "emacs-star",
+    "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "guards": false,
+    "guards": true,
     "headgear": "hood",
-    "katana": true,
+    "katana": false,
     "pack": "none",
     "palette": "plum",
-    "sash": "white",
-    "scarf": false,
-    "sleeveless": true,
+    "sash": "straw",
+    "scarf": true,
+    "sleeveless": false,
     "weapon": "vim-sai",
   },
   {
@@ -2894,10 +2630,274 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "katana": false,
     "pack": "bundle",
     "palette": "indigo",
+    "sash": "accent",
+    "scarf": true,
+    "sleeveless": false,
+    "weapon": "neovim-blade",
+  },
+  {
+    "guards": true,
+    "headgear": "band",
+    "katana": false,
+    "pack": "none",
+    "palette": "charcoal",
+    "sash": "accent",
+    "scarf": false,
+    "sleeveless": true,
+    "weapon": "emacs-star",
+  },
+  {
+    "guards": true,
+    "headgear": "kasa",
+    "katana": false,
+    "pack": "kago",
+    "palette": "maroon",
     "sash": "straw",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "neovim-blade",
+  },
+  {
+    "guards": false,
+    "headgear": "mask",
+    "katana": true,
+    "pack": "none",
+    "palette": "slate",
+    "sash": "accent",
+    "scarf": true,
+    "sleeveless": true,
     "weapon": "kunai",
+  },
+  {
+    "guards": true,
+    "headgear": "fedora",
+    "katana": false,
+    "pack": "none",
+    "palette": "plum",
+    "sash": "straw",
+    "scarf": false,
+    "sleeveless": false,
+    "weapon": "vim-sai",
+  },
+  {
+    "guards": true,
+    "headgear": "hood",
+    "katana": false,
+    "pack": "none",
+    "palette": "indigo",
+    "sash": "straw",
+    "scarf": true,
+    "sleeveless": true,
+    "weapon": "vim-sai",
+  },
+  {
+    "guards": false,
+    "headgear": "kasa",
+    "katana": false,
+    "pack": "none",
+    "palette": "green",
+    "sash": "accent",
+    "scarf": true,
+    "sleeveless": false,
+    "weapon": "vim-sai",
+  },
+  {
+    "guards": true,
+    "headgear": "hood",
+    "katana": false,
+    "pack": "kago",
+    "palette": "maroon",
+    "sash": "white",
+    "scarf": false,
+    "sleeveless": false,
+    "weapon": "vim-sai",
+  },
+  {
+    "guards": false,
+    "headgear": "fedora",
+    "katana": false,
+    "pack": "bundle",
+    "palette": "slate",
+    "sash": "straw",
+    "scarf": false,
+    "sleeveless": true,
+    "weapon": "kunai",
+  },
+  {
+    "guards": false,
+    "headgear": "band",
+    "katana": false,
+    "pack": "bundle",
+    "palette": "plum",
+    "sash": "accent",
+    "scarf": false,
+    "sleeveless": true,
+    "weapon": "vim-sai",
+  },
+  {
+    "guards": false,
+    "headgear": "kasa",
+    "katana": false,
+    "pack": "bundle",
+    "palette": "charcoal",
+    "sash": "straw",
+    "scarf": false,
+    "sleeveless": false,
+    "weapon": "emacs-fan",
+  },
+  {
+    "guards": false,
+    "headgear": "mask",
+    "katana": false,
+    "pack": "none",
+    "palette": "green",
+    "sash": "straw",
+    "scarf": true,
+    "sleeveless": true,
+    "weapon": "kunai",
+  },
+  {
+    "guards": false,
+    "headgear": "fedora",
+    "katana": true,
+    "pack": "kago",
+    "palette": "maroon",
+    "sash": "accent",
+    "scarf": false,
+    "sleeveless": true,
+    "weapon": "vim-sai",
+  },
+  {
+    "guards": true,
+    "headgear": "hood",
+    "katana": true,
+    "pack": "none",
+    "palette": "slate",
+    "sash": "white",
+    "scarf": true,
+    "sleeveless": true,
+    "weapon": "vim-sai",
+  },
+  {
+    "guards": false,
+    "headgear": "kasa",
+    "katana": false,
+    "pack": "bundle",
+    "palette": "indigo",
+    "sash": "accent",
+    "scarf": false,
+    "sleeveless": true,
+    "weapon": "kunai",
+  },
+  {
+    "guards": true,
+    "headgear": "hood",
+    "katana": false,
+    "pack": "bundle",
+    "palette": "charcoal",
+    "sash": "white",
+    "scarf": true,
+    "sleeveless": false,
+    "weapon": "kunai",
+  },
+  {
+    "guards": true,
+    "headgear": "fedora",
+    "katana": false,
+    "pack": "bundle",
+    "palette": "green",
+    "sash": "white",
+    "scarf": true,
+    "sleeveless": false,
+    "weapon": "neovim-blade",
+  },
+  {
+    "guards": false,
+    "headgear": "band",
+    "katana": false,
+    "pack": "kago",
+    "palette": "maroon",
+    "sash": "white",
+    "scarf": false,
+    "sleeveless": false,
+    "weapon": "vim-sai",
+  },
+  {
+    "guards": false,
+    "headgear": "kasa",
+    "katana": false,
+    "pack": "none",
+    "palette": "plum",
+    "sash": "straw",
+    "scarf": false,
+    "sleeveless": false,
+    "weapon": "emacs-star",
+  },
+  {
+    "guards": false,
+    "headgear": "mask",
+    "katana": false,
+    "pack": "none",
+    "palette": "indigo",
+    "sash": "straw",
+    "scarf": false,
+    "sleeveless": false,
+    "weapon": "emacs-fan",
+  },
+  {
+    "guards": true,
+    "headgear": "fedora",
+    "katana": false,
+    "pack": "bundle",
+    "palette": "charcoal",
+    "sash": "white",
+    "scarf": true,
+    "sleeveless": false,
+    "weapon": "kunai",
+  },
+  {
+    "guards": false,
+    "headgear": "hood",
+    "katana": true,
+    "pack": "kago",
+    "palette": "green",
+    "sash": "white",
+    "scarf": true,
+    "sleeveless": false,
+    "weapon": "neovim-blade",
+  },
+  {
+    "guards": true,
+    "headgear": "kasa",
+    "katana": true,
+    "pack": "bundle",
+    "palette": "slate",
+    "sash": "white",
+    "scarf": true,
+    "sleeveless": false,
+    "weapon": "emacs-fan",
+  },
+  {
+    "guards": false,
+    "headgear": "hood",
+    "katana": true,
+    "pack": "none",
+    "palette": "plum",
+    "sash": "white",
+    "scarf": false,
+    "sleeveless": true,
+    "weapon": "kunai",
+  },
+  {
+    "guards": false,
+    "headgear": "fedora",
+    "katana": false,
+    "pack": "bundle",
+    "palette": "indigo",
+    "sash": "straw",
+    "scarf": false,
+    "sleeveless": false,
+    "weapon": "vim-sai",
   },
   {
     "guards": true,
@@ -2908,7 +2908,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": false,
-    "weapon": "kunai",
+    "weapon": "neovim-blade",
   },
   {
     "guards": false,
@@ -2930,7 +2930,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": false,
-    "weapon": "neovim-blade",
+    "weapon": "kunai",
   },
   {
     "guards": true,
@@ -2941,7 +2941,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": true,
     "sleeveless": false,
-    "weapon": "kunai",
+    "weapon": "neovim-blade",
   },
   {
     "guards": true,
@@ -2952,7 +2952,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": true,
-    "weapon": "kunai",
+    "weapon": "neovim-blade",
   },
   {
     "guards": true,
@@ -2974,7 +2974,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": true,
     "sleeveless": false,
-    "weapon": "kunai",
+    "weapon": "neovim-blade",
   },
   {
     "guards": true,
@@ -2985,7 +2985,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
-    "weapon": "kunai",
+    "weapon": "vim-sai",
   },
   {
     "guards": true,
@@ -2996,7 +2996,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": true,
-    "weapon": "emacs-fan",
+    "weapon": "kunai",
   },
   {
     "guards": true,
@@ -3084,17 +3084,19 @@ exports[`character art > ninja SVG for index 0 1`] = `
     <path d="M23.2 59.6 L21.4 59.2" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/>
   <circle cx="30" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="104" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>
   <circle cx="16" cy="58" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="100" cy="22" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/>
-  <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
-    <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
-    <path d="M21.7 59.3 L12.5 57.2" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
-    <path d="M20.4 59.0 L12.9 57.3" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
-    <path d="M11.6 57.0 L9.7 53.3 L-3.2 53.6 L8.3 59.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M12.5 57.2 L10.6 53.6 L1.2 54.6 Z" fill="var(--steel-shade)"/><circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
-    <circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
-    <path d="M98.7 27.7 L100.8 18.5" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
-    <path d="M99.0 26.4 L100.7 18.9" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
-    <path d="M101.0 17.6 L104.7 15.7 L104.4 2.8 L98.4 14.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M100.8 18.5 L104.4 16.6 L103.4 7.2 Z" fill="var(--steel-shade)"/>
+  <g class="neovim-blade" transform="translate(16.0 58.0) rotate(-167.2) scale(1.08)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="#57a143" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M1 -3.5 H6 L11 3.5 H1 Z" fill="#2b8ed8"/>
+  <path d="M6 -3.5 H9 L14 3.5 H11 Z" fill="#1d5a8a"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M0 -4.5 V4.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/></g><g class="neovim-blade" transform="translate(100.0 22.0) rotate(-77.2) scale(1.08)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="#57a143" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M1 -3.5 H6 L11 3.5 H1 Z" fill="#2b8ed8"/>
+  <path d="M6 -3.5 H9 L14 3.5 H11 Z" fill="#1d5a8a"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M0 -4.5 V4.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/></g>
   <g transform="translate(124 0) scale(-1 1)">
   <circle cx="62" cy="28" r="14" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M51.5 28.3 L65.5 41.3 L73.2 28.3" fill="none" stroke="var(--straw-shade)" stroke-width="1.3"/>
@@ -3142,12 +3144,13 @@ exports[`character art > ninja SVG for index 0 1`] = `
   <path d="M9.100000000000001 48.95 L66.9 48.95" stroke="var(--straw-shade)" stroke-width="1.2" stroke-linecap="round"/>
   <path d="M72.3 51.8 L77.9 53.4" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M72.6 51.9 L77.6 53.3" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M74.4 52.4 L75.8 52.8" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
-    <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
-    <path d="M73.8 52.2 L83.8 55.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M75.2 52.6 L83.4 55.0" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
-    <path d="M84.8 55.4 L86.7 59.7 L101.2 60.0 L88.7 52.7 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M83.8 55.1 L85.8 59.2 L96.3 58.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(36 74) rotate(-62.1)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M74.4 52.4 L75.8 52.8" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="neovim-blade" transform="translate(80.0 54.0) rotate(15.9) scale(1.20)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="#57a143" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M1 -3.5 H6 L11 3.5 H1 Z" fill="#2b8ed8"/>
+  <path d="M6 -3.5 H9 L14 3.5 H11 Z" fill="#1d5a8a"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M0 -4.5 V4.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/></g></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(36 74) rotate(-62.1)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
     <path d="M-12 0 L-34 0 L-30 32 L-15 32 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-13 9 H-33 M-14 17 H-32 M-14.5 25 H-31 M-23 0 V32" stroke="var(--straw-shade)" stroke-width="1.2"/>
     <path d="M-11 0 H-35" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
@@ -3186,12 +3189,13 @@ exports[`character art > ninja SVG for index 0 1`] = `
   <path d="M-4.899999999999999 68.94999999999999 L52.9 68.94999999999999" stroke="var(--straw-shade)" stroke-width="1.2" stroke-linecap="round"/></g>
   <path d="M64.1 53.5 L71.3 49.5" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M64.5 53.3 L70.9 49.7" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M66.8 52.0 L68.6 51.0" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="66.1" cy="52.4" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
-    <circle cx="66.1" cy="52.4" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
-    <path d="M68.3 51.2 L77.5 46.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M69.6 50.4 L77.1 46.3" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
-    <path d="M78.4 45.6 L82.7 47.3 L93.2 37.3 L79.2 41.0 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M77.5 46.1 L81.8 47.6 L88.9 39.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(68 58) rotate(25.3)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M66.8 52.0 L68.6 51.0" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="neovim-blade" transform="translate(74.0 48.0) rotate(-29.1) scale(1.20)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="#57a143" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M1 -3.5 H6 L11 3.5 H1 Z" fill="#2b8ed8"/>
+  <path d="M6 -3.5 H9 L14 3.5 H11 Z" fill="#1d5a8a"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M0 -4.5 V4.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/></g></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(68 58) rotate(25.3)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
     <path d="M-12 0 L-34 0 L-30 32 L-15 32 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-13 9 H-33 M-14 17 H-32 M-14.5 25 H-31 M-23 0 V32" stroke="var(--straw-shade)" stroke-width="1.2"/>
     <path d="M-11 0 H-35" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
@@ -3230,12 +3234,13 @@ exports[`character art > ninja SVG for index 0 1`] = `
   <path d="M45.1 44.95 L102.9 44.95" stroke="var(--straw-shade)" stroke-width="1.2" stroke-linecap="round"/>
   <path d="M101.0 57.1 L109.0 56.3" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M101.4 57.1 L108.6 56.3" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M104.0 56.8 L106.0 56.6" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
-    <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
-    <path d="M105.5 56.6 L116.0 55.6" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M107.0 56.5 L115.5 55.7" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
-    <path d="M117.0 55.5 L120.3 58.8 L133.9 53.8 L119.6 51.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M116.0 55.6 L119.3 58.7 L128.9 54.3 Z" fill="var(--steel-shade)"/></g></svg>"
+    <path d="M104.0 56.8 L106.0 56.6" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="neovim-blade" transform="translate(112.0 56.0) rotate(-5.7) scale(1.20)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="#57a143" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M1 -3.5 H6 L11 3.5 H1 Z" fill="#2b8ed8"/>
+  <path d="M6 -3.5 H9 L14 3.5 H11 Z" fill="#1d5a8a"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M0 -4.5 V4.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/></g></g></svg>"
 `;
 
 exports[`character art > ninja SVG for index 1 1`] = `
@@ -3938,17 +3943,19 @@ exports[`character art > ninja SVG for index 7 1`] = `
   
   <circle cx="30" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="104" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>
   <circle cx="16" cy="58" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="100" cy="22" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/>
-  <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
-    <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
-    <path d="M21.7 59.3 L12.5 57.2" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
-    <path d="M20.4 59.0 L12.9 57.3" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
-    <path d="M11.6 57.0 L9.7 53.3 L-3.2 53.6 L8.3 59.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M12.5 57.2 L10.6 53.6 L1.2 54.6 Z" fill="var(--steel-shade)"/><circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
-    <circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
-    <path d="M98.7 27.7 L100.8 18.5" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
-    <path d="M99.0 26.4 L100.7 18.9" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
-    <path d="M101.0 17.6 L104.7 15.7 L104.4 2.8 L98.4 14.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M100.8 18.5 L104.4 16.6 L103.4 7.2 Z" fill="var(--steel-shade)"/>
+  <g class="vim-sai" transform="translate(16.0 58.0) rotate(-167.2) scale(1.22)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--steel)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M1 -1.3 L22 0 L1 1.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M0 -5 L4 0 L0 5 L-4 0 Z" fill="#019733" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M-1.6 -1.6 L0 1.4 L1.6 -1.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g class="vim-sai" transform="translate(100.0 22.0) rotate(-77.2) scale(1.22)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--steel)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M1 -1.3 L22 0 L1 1.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M0 -5 L4 0 L0 5 L-4 0 Z" fill="#019733" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M-1.6 -1.6 L0 1.4 L1.6 -1.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g transform="translate(124 0) scale(-1 1)">
   <circle cx="62" cy="28" r="14" fill="var(--top)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M64.8 41.3 A14 14 0 0 0 75.3 30.8 A15.400000000000002 15.400000000000002 0 0 1 64.8 41.3 Z" fill="var(--top-shade)"/>
@@ -3983,12 +3990,13 @@ exports[`character art > ninja SVG for index 7 1`] = `
   <path d="M34.1 44.8 h16.25 v7.15 h-16.25 z" fill="var(--skin)"/>
   <rect x="39" y="46.1" width="11.049999999999999" height="4.16" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M25.65 45.45 L40.6 40.9" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
-    <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
-    <path d="M73.8 52.2 L83.8 55.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M75.2 52.6 L83.4 55.0" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
-    <path d="M84.8 55.4 L86.7 59.7 L101.2 60.0 L88.7 52.7 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M83.8 55.1 L85.8 59.2 L96.3 58.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><path class="scarf" d="M86 82 C70 74 60 82 46 72 C54 88 66 88 86 89 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
+  <g class="vim-sai" transform="translate(80.0 54.0) rotate(15.9) scale(1.35)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--steel)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M1 -1.3 L22 0 L1 1.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M0 -5 L4 0 L0 5 L-4 0 Z" fill="#019733" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M-1.6 -1.6 L0 1.4 L1.6 -1.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><path class="scarf" d="M86 82 C70 74 60 82 46 72 C54 88 66 88 86 89 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="54,96 50,126 46,154" stroke="var(--ink)" stroke-width="14"/>
     <polyline points="54,96 50,126 46,154" stroke="var(--bottom-shade)" stroke-width="11"/>
@@ -4017,12 +4025,13 @@ exports[`character art > ninja SVG for index 7 1`] = `
   <path d="M88.1 78.8 h16.25 v7.15 h-16.25 z" fill="var(--skin)"/>
   <rect x="93" y="80.1" width="11.049999999999999" height="4.16" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M79.65 79.45 L94.6 74.9" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="82.9" cy="103.1" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
-    <circle cx="82.9" cy="103.1" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
-    <path d="M83.2 105.6 L84.5 116.0" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M83.4 107.0 L84.4 115.5" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
-    <path d="M84.6 117.0 L81.4 120.4 L86.7 133.8 L88.6 119.5 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M84.5 116.0 L81.5 119.4 L86.1 128.9 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><path class="scarf" d="M68 44 C52 36 42 44 28 34 C36 50 48 50 68 51 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
+  <g class="vim-sai" transform="translate(84.0 112.0) rotate(82.9) scale(1.35)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--steel)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M1 -1.3 L22 0 L1 1.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M0 -5 L4 0 L0 5 L-4 0 Z" fill="#019733" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M-1.6 -1.6 L0 1.4 L1.6 -1.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><path class="scarf" d="M68 44 C52 36 42 44 28 34 C36 50 48 50 68 51 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="48,96 28,126 8,154" stroke="var(--ink)" stroke-width="14"/>
     <polyline points="48,96 28,126 8,154" stroke="var(--bottom-shade)" stroke-width="11"/>
@@ -4051,10 +4060,11 @@ exports[`character art > ninja SVG for index 7 1`] = `
   <path d="M70.1 40.8 h16.25 v7.15 h-16.25 z" fill="var(--skin)"/>
   <rect x="75" y="42.1" width="11.049999999999999" height="4.16" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M61.65 41.45 L76.6 36.9" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
-    <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
-    <path d="M105.5 56.6 L116.0 55.6" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M107.0 56.5 L115.5 55.7" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
-    <path d="M117.0 55.5 L120.3 58.8 L133.9 53.8 L119.6 51.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M116.0 55.6 L119.3 58.7 L128.9 54.3 Z" fill="var(--steel-shade)"/></g></svg>"
+  <g class="vim-sai" transform="translate(112.0 56.0) rotate(-5.7) scale(1.35)"><path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--steel)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M1 -1.3 L22 0 L1 1.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M0 -5 L4 0 L0 5 L-4 0 Z" fill="#019733" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M-1.6 -1.6 L0 1.4 L1.6 -1.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>"
 `;
