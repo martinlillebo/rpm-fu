@@ -1,3 +1,5 @@
+import { createMusic, type Music, type TrackName } from "../audio/music.ts";
+import { intensityForCombo } from "../audio/sequence.ts";
 import { Sfx } from "../audio/sfx.ts";
 import { allChallenges } from "../content/index.ts";
 import { Effects } from "../fx/effects.ts";
@@ -11,7 +13,7 @@ import { buildTitle } from "./screens/title.ts";
 import { gameUrl, share, shareText } from "./share.ts";
 import { MOVES, type ImpactKind, type Move } from "./choreo.ts";
 import { Splash } from "./splash.ts";
-import { loadHighScore, submitHighScore } from "./storage.ts";
+import { loadBool, loadHighScore, saveBool, submitHighScore } from "./storage.ts";
 
 type Screen = "title" | "fight" | "over";
 
@@ -28,6 +30,7 @@ const TIMING = {
 
 const SPARKS = ["#ffcc33", "#ffffff", "#ff2e4d", "#3be8ff"] as const;
 const BLOOD = ["#ff2e4d", "#8a0f22", "#ffffff"] as const;
+const MUSIC_KEY = "rpm-fu:music";
 
 export class App {
   readonly #root: HTMLElement;
@@ -36,6 +39,9 @@ export class App {
   readonly #splash: Splash;
   readonly #toast: HTMLElement;
   readonly #mute: HTMLButtonElement;
+  readonly #musicBtn: HTMLButtonElement;
+  #music: Music | null = null;
+  #musicOn = loadBool(MUSIC_KEY, true);
   readonly #view: FightView;
   #screen: Screen = "title";
   #run: Run | null = null;
@@ -71,6 +77,17 @@ export class App {
       },
     });
     this.#renderMute();
+    this.#musicBtn = h("button", {
+      class: "mute music",
+      attrs: { type: "button" },
+      on: {
+        click: (e) => {
+          e.stopPropagation();
+          this.#toggleMusic();
+        },
+      },
+    });
+    this.#renderMusic();
     document.addEventListener("keydown", (e) => this.#onKey(e));
     document.addEventListener("visibilitychange", () => this.#onVisibility());
     this.#showTitle();
@@ -79,7 +96,7 @@ export class App {
   #setScreen(screen: Screen, el: HTMLElement): void {
     this.#screen = screen;
     this.#root.dataset.screen = screen;
-    this.#root.replaceChildren(el, this.#mute);
+    this.#root.replaceChildren(el, this.#mute, this.#musicBtn);
   }
 
   #showTitle(): void {
@@ -104,6 +121,8 @@ export class App {
     this.#lastAnswer = null;
     this.#view.present(a);
     this.#fx.setAmbient(a.isBoss ? 1 : 0);
+    this.#syncMusic(a.isBoss ? "boss" : "fight");
+    this.#music?.setIntensity(intensityForCombo(run.combo));
 
     if (intro) {
       this.#sfx.hajime();
@@ -262,6 +281,7 @@ export class App {
   async #haiboku(gen: number): Promise<void> {
     this.#fx.setAmbient(0);
     this.#sfx.ko();
+    this.#syncMusic("over");
     this.#view.defeat();
     this.#splash.show({ kind: "haiboku", kanji: "敗北", romaji: "haiboku", durationMs: TIMING.haibokuMs });
     await wait(TIMING.haibokuMs);
@@ -278,6 +298,7 @@ export class App {
     });
     this.#setScreen("over", el);
     el.scrollTop = 0;
+    if (newRecord) this.#syncMusic("victory");
   }
 
   async #share(): Promise<void> {
@@ -298,6 +319,7 @@ export class App {
     this.#sfx.unlock();
     this.#sfx.setMuted(!this.#sfx.muted);
     this.#renderMute();
+    this.#syncMusic(this.#screen === "title" ? "title" : undefined);
   }
 
   #renderMute(): void {
@@ -311,11 +333,44 @@ export class App {
     }</svg>`;
   }
 
+  #toggleMusic(): void {
+    this.#sfx.unlock();
+    this.#musicOn = !this.#musicOn;
+    saveBool(MUSIC_KEY, this.#musicOn);
+    this.#renderMusic();
+    this.#syncMusic(this.#screen === "title" ? "title" : undefined);
+  }
+
+  #renderMusic(): void {
+    const on = this.#musicOn;
+    this.#musicBtn.setAttribute("aria-label", on ? "Music off (B)" : "Music on (B)");
+    this.#musicBtn.setAttribute("aria-pressed", String(!on));
+    this.#musicBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15" r="2.5" fill="currentColor"/>${
+      on ? "" : '<path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+    }</svg>`;
+  }
+
+  /** Creates the music once audio is unlocked, keeps it in line with mute and the music toggle, and switches track. */
+  #syncMusic(track?: TrackName): void {
+    const mixer = this.#sfx.mixer;
+    if (!mixer) return;
+    if (!this.#music) {
+      this.#music = createMusic(mixer.ctx, mixer.input);
+      this.#sfx.onLoud = (s) => this.#music?.duck(s);
+    }
+    this.#music.setEnabled(this.#musicOn && !this.#sfx.muted);
+    if (track) this.#music.play(track);
+  }
+
   #onKey(e: KeyboardEvent): void {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const k = e.key;
     if (k === "m" || k === "M") {
       this.#toggleMute();
+      return;
+    }
+    if (k === "b" || k === "B") {
+      this.#toggleMusic();
       return;
     }
     const onButton = e.target instanceof HTMLButtonElement;

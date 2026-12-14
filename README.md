@@ -7,7 +7,7 @@ The Dependency Hell Clan has infiltrated the Dojo. Answer fast, chain your 連�
 ## Play
 
 - Phone: tap the buttons, or swipe left (嘘, false) / right (真, true).
-- Keyboard: `1`–`4` for answers, `←`/`→` for swipes, `Enter` to start.
+- Keyboard: `1`–`4` for answers, `←`/`→` for swipes, `Enter` to start, `M` to mute, `B` to switch the music on or off.
 
 ## Develop
 

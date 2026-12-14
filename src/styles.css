@@ -133,6 +133,13 @@ pre {
 .mute[aria-pressed="true"] {
   color: var(--muted);
 }
+.mute.music {
+  right: calc(var(--safe-r) + 48px);
+}
+/* No room in the fight HUD; B still toggles music there. */
+[data-screen="fight"] .mute.music {
+  display: none;
+}
 
 /* ---------- Scenery (shared by title + stage) ---------- */
 .sun {

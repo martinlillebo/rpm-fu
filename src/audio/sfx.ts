@@ -9,11 +9,19 @@ const PENTATONIC = [0, 2, 4, 7, 9];
 export class Sfx {
   #ctx: AudioContext | null = null;
   #master: GainNode | null = null;
+  #bus: AudioNode | null = null;
   #noise: AudioBuffer | null = null;
   #muted = loadBool(MUTE_KEY, false);
+  /** Called with a duration when a loud effect starts, so music can duck under it. */
+  onLoud: ((seconds: number) => void) | null = null;
 
   get muted(): boolean {
     return this.#muted;
+  }
+
+  /** The AudioContext and the shared compressor input other sources (music) can feed, once unlocked. */
+  get mixer(): { ctx: AudioContext; input: AudioNode } | null {
+    return this.#ctx && this.#bus ? { ctx: this.#ctx, input: this.#bus } : null;
   }
 
   setMuted(muted: boolean): void {
@@ -33,6 +41,7 @@ export class Sfx {
         comp.threshold.value = -14;
         comp.ratio.value = 4;
         comp.connect(this.#ctx.destination);
+        this.#bus = comp;
         this.#master = this.#ctx.createGain();
         this.#master.gain.value = this.#muted ? 0 : 0.8;
         this.#master.connect(comp);
@@ -64,7 +73,7 @@ export class Sfx {
     this.#play((ctx, out, t) => {
       this.#drum(ctx, out, t, 180, 45, 0.9, 0.18);
       this.#noiseHit(ctx, out, t, 2500, 0.6, 0.06);
-    });
+    }, 0.25);
   }
 
   /** Correct answer: bright bell arpeggio. */
@@ -114,7 +123,7 @@ export class Sfx {
         o.start(t);
         o.stop(t + 0.45);
       }
-    });
+    }, 0.5);
   }
 
   /** Boss entrance. */
@@ -138,7 +147,7 @@ export class Sfx {
         o.stop(t + dur + 0.05);
       }
       this.#noiseHit(ctx, out, t, 1200, 0.4, 0.12);
-    });
+    }, 1.2);
   }
 
   /** Start of a Run: "don, DON!" */
@@ -147,7 +156,7 @@ export class Sfx {
       this.#drum(ctx, out, t, 140, 60, 0.8, 0.35);
       this.#drum(ctx, out, t + 0.22, 150, 55, 1, 0.6);
       this.#noiseHit(ctx, out, t + 0.22, 1800, 0.35, 0.05);
-    });
+    }, 0.6);
   }
 
   /** Run over (敗北): slow, low taiko rolls. */
@@ -171,9 +180,10 @@ export class Sfx {
     });
   }
 
-  #play(fn: (ctx: AudioContext, out: AudioNode, t: number) => void): void {
+  #play(fn: (ctx: AudioContext, out: AudioNode, t: number) => void, duckSeconds = 0): void {
     if (!this.#ctx || !this.#master || this.#muted) return;
     try {
+      if (duckSeconds > 0) this.onLoud?.(duckSeconds);
       fn(this.#ctx, this.#master, this.#ctx.currentTime + 0.005);
     } catch {
       // Never let audio break the game.
