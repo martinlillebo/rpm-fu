@@ -3,7 +3,7 @@ import { TOPIC_ORDER, type Challenge, type Topic } from "../content/index.ts";
 import { allChallenges } from "../content/index.ts";
 import { Run } from "./run.ts";
 import { seededRng } from "./rng.ts";
-import { RULES, isBossIndex, timeLimitMs } from "./rules.ts";
+import { RULES, isBossIndex, maxTierAt, timeLimitMs, typingLimitMs } from "./rules.ts";
 import { newlyUnlockedTopic, selectChallenge, unlockedTopics } from "./selection.ts";
 
 let n = 0;
@@ -75,6 +75,24 @@ describe("rules", () => {
     expect(timeLimitMs(99, { format: "swipe" })).toBe(5000);
     expect(timeLimitMs(0, { format: "scroll" })).toBe(15_000);
     expect(timeLimitMs(50, { format: "scroll" })).toBe(15_000);
+  });
+
+  it("gives tier 4 Challenges at least 7s", () => {
+    expect(timeLimitMs(30, { format: "swipe", tier: 4 })).toBe(7000);
+    expect(timeLimitMs(30, { format: "swipe", tier: 3 })).toBe(5000);
+    expect(timeLimitMs(15, { format: "which-technique", tier: 4 })).toBe(7000);
+  });
+
+  it("scales the Typing Challenge timer with command length, capped at 20s", () => {
+    expect(typingLimitMs(10)).toBe(11_000);
+    expect(typingLimitMs(20)).toBe(14_000);
+    expect(typingLimitMs(100)).toBe(20_000);
+  });
+
+  it("unlocks tier 4 right after the third Boss", () => {
+    const thirdBoss = Array.from({ length: 30 }, (_, i) => i).filter(isBossIndex)[2]!;
+    expect(maxTierAt(thirdBoss)).toBe(3);
+    expect(maxTierAt(thirdBoss + 1)).toBe(4);
   });
 
   it("unlocks topics progressively in TOPIC_ORDER", () => {

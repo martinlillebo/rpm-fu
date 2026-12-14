@@ -69,6 +69,7 @@ const TOPIC_NOUNS: Record<Topic, Word> = {
   "repository-metadata": { ja: "倉庫", romaji: "sōko", en: "REPOSITORY" },
   scriptlets: { ja: "呪文", romaji: "jumon", en: "SPELL" },
   verification: { ja: "検証", romaji: "kenshō", en: "VERIFICATION" },
+  signatures: { ja: "署名", romaji: "shomei", en: "SIGNATURE" },
 };
 
 interface Form {

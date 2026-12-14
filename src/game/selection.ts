@@ -29,8 +29,11 @@ export function selectChallenge(
   seen: ReadonlySet<string>,
   rng: Rng,
   lastId?: string,
+  weakSpots?: ReadonlySet<string>,
 ): Challenge {
   if (pool.length === 0) throw new Error("Challenge pool is empty");
+  // Tier 4 (real distro packages) stays out until it unlocks, even in fallbacks, unless nothing else is left.
+  if (maxTierAt(index) < 4 && pool.some((c) => c.tier < 4)) pool = pool.filter((c) => c.tier < 4);
 
   let fresh = pool.filter((c) => !seen.has(c.id));
   if (fresh.length === 0) {
@@ -54,6 +57,12 @@ export function selectChallenge(
   if (isBossIndex(index)) {
     preferences.push([all(isScroll, isUnlocked, tierOk), false], [all(isScroll, isUnlocked), false], [isScroll, true]);
   } else {
+    // About 1 in 5 regular draws revisits a Weak spot, even one seen earlier in this Run.
+    if (weakSpots && weakSpots.size > 0 && rng() < RULES.weakSpotRate) {
+      const weak = pool.filter((c) => regular(c) && weakSpots.has(c.technique) && c.id !== lastId);
+      const unseen = weak.filter((c) => !seen.has(c.id));
+      if (weak.length > 0) return pick(unseen.length > 0 ? unseen : weak, rng);
+    }
     // Introduce unlocked topics the Run hasn't shown yet (also catches up when an unlock lands on a Boss slot).
     const shownTopics = new Set(pool.filter((c) => seen.has(c.id)).map((c) => c.topic));
     const fresher: Filter = (c) => isUnlocked(c) && !shownTopics.has(c.topic);
@@ -69,9 +78,19 @@ export function selectChallenge(
 
   for (const [pref, beyond] of preferences) {
     const candidates = fresh.filter(pref);
-    if (candidates.length > 0) return pick(beyond ? earliestTopics(candidates) : candidates, rng);
+    if (candidates.length > 0) return pickByTechnique(beyond ? earliestTopics(candidates) : candidates, rng);
   }
-  return pick(fresh, rng);
+  return pickByTechnique(fresh, rng);
+}
+
+/**
+ * Pick a Technique uniformly, then one of its Challenges, so Techniques with many Challenges
+ * (rpm -qf) do not crowd out the rest.
+ */
+export function pickByTechnique(candidates: readonly Challenge[], rng: Rng): Challenge {
+  const techniques = [...new Set(candidates.map((c) => c.technique))];
+  const technique = pick(techniques, rng);
+  return pick(candidates.filter((c) => c.technique === technique), rng);
 }
 
 /** When reaching past the unlocked topics, borrow from the next topic in TOPIC_ORDER first. */
