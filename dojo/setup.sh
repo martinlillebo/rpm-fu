@@ -93,6 +93,16 @@ rm -f $TD/gone
 ln -sfn digest $TD/link
 echo 'stance = berserk' >> /etc/training-dummy.conf
 
+# The armoury: naginata, tanto and kusarigama give Variant Challenges a subject other than katana.
+# Never in the repository and installed with plain rpm after the scripted history, so the
+# Transaction history, Repository metadata and every older Capture stay as they were.
+for spec in tanto naginata kusarigama; do
+  rpmbuild -bb "${BUILD_DEFINES[@]}" "/dojo/specs/$spec.spec" >/dev/null 2>&1
+done
+SOURCE_DATE_EPOCH=1767398400 rpm -i --quiet /root/rpmbuild/RPMS/noarch/{tanto-1.4-1,naginata-3.1-2,kusarigama-0.9-3}.noarch.rpm >/dev/null   # 2026-01-03 00:00 UTC
+chmod 0600 /etc/naginata.conf
+keep_mtime /usr/bin/kusarigama sed -i 's/WHIRR/CLAN/' /usr/bin/kusarigama
+
 # Planted anomalies, revealed by rpm -V.
 echo 'mode = berserk' >> /etc/katana.conf
 chmod 0777 /usr/bin/smoke-bomb

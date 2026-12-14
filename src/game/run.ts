@@ -1,4 +1,4 @@
-import type { Challenge, Incident, Topic } from "../content/index.ts";
+import { pickVariant, type Challenge, type Incident, type Topic } from "../content/index.ts";
 import { rankFor, type Rank } from "./rank.ts";
 import { pick, shuffle, type Rng } from "./rng.ts";
 import { RULES, isBossIndex, timeLimitMs, typingLimitMs } from "./rules.ts";
@@ -273,6 +273,8 @@ export class Run {
         challenge = selectChallenge(this.#pool, slot, this.#seen, this.#rng, this.#lastId, this.#opts.weakSpots);
       }
     }
+    // Incident steps tell one story, so they keep their base version.
+    if (!incident) challenge = pickVariant(challenge, this.#rng);
     this.#seen.add(challenge.id);
     this.#lastId = challenge.id;
 

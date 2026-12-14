@@ -1,4 +1,4 @@
-import type { Challenge } from "../content/index.ts";
+import { pickVariant, type Challenge } from "../content/index.ts";
 import { shuffle, type Rng } from "./rng.ts";
 import { SWIPE_LABEL, promptOf } from "./run.ts";
 
@@ -11,7 +11,8 @@ export interface QuizCard {
 }
 
 /** Swipe Challenges become two buttons: 真 TRUE first, 嘘 FALSE second. */
-export function quizCard(c: Challenge, rng: Rng): QuizCard {
+export function quizCard(challenge: Challenge, rng: Rng): QuizCard {
+  const c = pickVariant(challenge, rng);
   if (c.format === "swipe") {
     return { challenge: c, prompt: c.statement, options: [SWIPE_LABEL.true, SWIPE_LABEL.false], correct: c.truth ? 0 : 1 };
   }

@@ -59,7 +59,7 @@ export const EXAMPLES: Example[] = [
   { technique: "rpm -q --triggers", captures: ["triggers-smoke-bomb"], note: "Runs when katana is installed: '-- katana' names the trigger." },
 
   // Verification
-  { technique: "rpm -V", captures: ["ex-verify-verbose", "verify-three"], note: "-v also lists unchanged files: dots mean 'matches'." },
+  { technique: "rpm -V", captures: ["verify-dummy", "ex-verify-verbose"], note: "9 test columns S M 5 D L U G T P (size, mode, digest, device, link, user, group, mtime, caps): letter = differs, dot = matches, ? = could not test. Then c/d marker, path." },
   { technique: "rpm -Va", captures: ["ex-verify-all"], note: "Every package. Real systems show some expected config changes." },
   { technique: "rpm -q gpg-pubkey", captures: ["q-gpg-pubkey-summary", "ex-gpg-pubkey-qi"], note: "rpm 6 names keys by full fingerprint, rpm 4 by short key ID." },
   { technique: "gpgcheck", captures: ["ex-dojo-repo"], note: "gpgcheck=1 makes dnf refuse unsigned or untrusted packages from the repo." },

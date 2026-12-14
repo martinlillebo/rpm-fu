@@ -263,3 +263,11 @@ Both modes and Versus were removed; ADRs 0005 and 0006 are withdrawn.
 - **Rank outfit**: belt colour from `rankFor(loadHighScore())` (top of the High-score table) at each Run start.
 - **Open**: the title and VS card still show the plain Sensei (no prop, wear or belt); bigger Wear steps if nobody notices them at phone size.
 
+
+## 15. Variant sets, harder Bosses, rpm -V reading (DONE, 2026-12-14)
+
+- **Armoury packages**: `naginata` (Requires tanto, Provides polearm, %post), `tanto` (Provides short-blade, %preun, untouched), `kusarigama` (Requires tanto, %pre, edited binary). Plain `rpm -i` after the scripted history, not in the repository; `naginata.conf` gets chmod 0600 (rpm -V shows M).
+- **Variant sets** (ADR 0007): `variants` on a Challenge, attached in `src/content/challenges-variants.ts`; one version drawn per appearance, same id. `check:content` proves every version. Options were already shuffled per appearance.
+- **Harder Bosses**: answers no longer copy the output verbatim. Prompts ask what the output implies (exposed to a CVE?, next release, which command left this mark, can you trust BUILDHOST), with decoys that misread the same output (other line, other release, other column).
+- **rpm -V reading**: `src/content/challenges-verify-reading.ts`, swipes from silence → dots → each column → `?` → marker/missing → "which command did this?". The `rpm -V` Example note lists the columns.
+- **Open**: the flag drill (`verify-flag-*`) still names the tampered file after the flag (`/usr/share/dummy/mode`); renaming would need new training-dummy paths.

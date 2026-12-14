@@ -64,3 +64,4 @@ export function getExample(technique: string): ExampleView | undefined {
 }
 
 export * from "./types.ts";
+export { expandVariants, pickVariant } from "./variants.ts";

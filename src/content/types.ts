@@ -57,6 +57,26 @@ interface ChallengeBase {
   /** Optional one-line Enemy taunt. */
   taunt?: string;
   evidence: Evidence[];
+  /**
+   * Variant set: other captured versions of the same Challenge (different packages, order, missing name).
+   * One version is picked at random per appearance; Technique collection and Weak spots still see one Challenge.
+   * Each entry overrides fields of the base and must hold on its own (checked like any Challenge).
+   */
+  variants?: ChallengeVariant[];
+}
+
+/** Fields a variant may override. Evidence must be restated whenever the facts change. */
+export interface ChallengeVariant {
+  capture?: string;
+  prompt?: string;
+  statement?: string;
+  truth?: boolean;
+  answer?: string;
+  decoys?: [string, string, string];
+  accepts?: string[];
+  explanation?: string;
+  taunt?: string;
+  evidence?: Evidence[];
 }
 
 /** Pick the command (or flag) that does the job. */

@@ -197,3 +197,11 @@ _Avoid_: Demo, sample, preview
 **Drift alarm**:
 The weekly workflow that re-captures against the pinned and newest images and reports Challenges that no longer hold. It never changes the committed Captures.
 _Avoid_: Nightly, CI capture
+
+**Variant set**:
+Other captured versions of one Challenge (different packages, order or missing name), each with its own Evidence and answer. One version is drawn per appearance; the Technique collection and Weak spots see a single Challenge.
+_Avoid_: Duplicate, clone
+
+**Armoury**:
+The Dojo packages naginata, tanto and kusarigama, installed with plain `rpm -i` after the scripted history so Variant sets have subjects other than katana.
+_Avoid_: Extra packages

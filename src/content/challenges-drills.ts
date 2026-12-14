@@ -476,10 +476,10 @@ export const EVERYDAY_CHALLENGES: Challenge[] = [
     tier: 2,
     technique: "rpm -q --provides",
     capture: "qp-provides-dark",
-    prompt: "Which capability does dark-scroll add?",
+    prompt: "Which line is an EXTRA, hand-added capability?",
     answer: "forbidden-technique",
-    decoys: ["shuriken", "dojo-scroll", "blade"],
-    explanation: "--provides lists capabilities others can require. Its own name is always one.",
+    decoys: ["config(dark-scroll)", "dark-scroll", "None, all are automatic"],
+    explanation: "rpm adds the name and config() itself. forbidden-technique came from a Provides: line.",
     evidence: [{ capture: "qp-provides-dark", exitCode: 0, contains: ["forbidden-technique = 6.6.6"], notContains: ["shuriken"] }],
   },
   {
