@@ -98,7 +98,7 @@ describe("Typing Challenge matching", () => {
 });
 
 describe("Typing Challenge in a Run", () => {
-  it("appears for about 1 in 4 typable Challenges with a 20s timer, only when enabled", () => {
+  it("appears for the tier's share of typable Challenges with a 20s timer, only when enabled", () => {
     const typable = TOPIC_ORDER.flatMap((t) => Array.from({ length: 30 }, () => which(t, 1, "rpm -qf", ["rpm -qf /etc/x"])));
     let typed = 0;
     let total = 0;
@@ -119,8 +119,8 @@ describe("Typing Challenge in a Run", () => {
         run.next();
       }
     }
-    expect(typed / total).toBeGreaterThan(0.18);
-    expect(typed / total).toBeLessThan(0.32);
+    expect(typed / total).toBeGreaterThan(RULES.typingRate[1] - 0.07);
+    expect(typed / total).toBeLessThan(RULES.typingRate[1] + 0.07);
 
     const off = new Run(typable, { rng: seededRng(1), now: () => 0 });
     expect(off.start().typing).toBe(false);
