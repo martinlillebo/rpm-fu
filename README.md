@@ -1,3 +1,7 @@
+> **Dette er et vibbekoda hobbyprosjekt**
+>
+> Tanken her er å leke med å se hva man kan lage gjennom å gå ganske uansvarlig fram og ikke kaste et eneste blikk på koden. Så her har jeg kun jobba ut fra et par skills for å sette opp en semi-ryddig /docs-mappe som inneholder status, spec, og annet viktig som kan tas vare på mellom agentsesjoner. Også går alt arbeid gjennom sesjoner med KI-agenter, ofte mens jeg egentlig driver med andre ting, som husarbeid eller matlaging.
+
 # RPM-FU!! 依存地獄の拳
 
 *Fist of Dependency Hell.* An over-the-top arcade game that teaches you how to inspect RPM packages with `rpm` and `dnf`: package contents, Headers, Changelogs, Dependencies, Transaction history, Repository metadata, Scriptlets and Verification.
