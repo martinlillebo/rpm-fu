@@ -22,7 +22,7 @@ export function buildCredits(onBack: () => void): HTMLElement {
         "The original Linux penguin by Larry Ewing <lewing@isc.tamu.edu> and The GIMP. Our Tux Mentor (ペンギン師匠 Pengin-shishō) and Tux mode are original drawings inspired by him.",
       ),
       row("GNU", "Our GNU elder (ヌー仙人 Nū-sennin) is an original drawing in honour of the GNU Project and the Free Software Foundation."),
-      row("Emacs", "Some Enemies throw a star with purple, e-shaped blades or wield a purple war fan: original designs in honour of GNU Emacs, not its logo."),
+      row("Emacs", "Some Enemies throw a star with purple, e-shaped blades: an original design in honour of GNU Emacs, not its logo."),
       row(
         "NixOS",
         "Some Enemies throw a six-bladed snowflake shuriken. It is adapted from the Nix snowflake logo by Simon Frankau, revised by Tim Cuthbertson, licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changes: redrawn as a throwing star with a steel hub. Not endorsed by the NixOS project.",

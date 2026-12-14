@@ -8,11 +8,11 @@ export type Pack = "none" | "kago" | "bundle";
 export type Sash = "accent" | "white" | "straw";
 /**
  * What a katana-less Enemy holds. Besides kunai, original weapons in honour of editors (ADR 0002):
- * the Emacs-swirl star and fan (purple, white swirl), the Vim sai (green diamond guard, V-shaped prongs)
+ * the Emacs star (purple e-shaped blades), the Vim sai (green diamond guard, V-shaped prongs)
  * the Neovim blade (blue and green N-shaped segments), and the NixOS snowflake star (adapted from the
  * Nix snowflake logo, CC BY 4.0, credited on the credits screen).
  */
-export type Weapon = "kunai" | "emacs-star" | "emacs-fan" | "vim-sai" | "neovim-blade" | "nix-star";
+export type Weapon = "kunai" | "emacs-star" | "vim-sai" | "neovim-blade" | "nix-star";
 
 /** How one regular Enemy looks; the same in every pose. */
 export interface NinjaLook {
@@ -33,8 +33,8 @@ export interface NinjaLook {
 const HEADGEAR: readonly Headgear[] = ["kasa", "hood", "fedora", "band", "kasa", "mask", "fedora", "hood"];
 const PACKS: readonly Pack[] = ["none", "kago", "bundle"];
 const SASHES: readonly Sash[] = ["accent", "accent", "white", "straw"];
-// Two in seven keep kunai; each themed weapon is 1 in 7.
-const WEAPONS: readonly Weapon[] = ["kunai", "emacs-star", "vim-sai", "nix-star", "kunai", "neovim-blade", "emacs-fan"];
+// A third keep kunai; each themed weapon is 1 in 6.
+const WEAPONS: readonly Weapon[] = ["kunai", "emacs-star", "vim-sai", "kunai", "nix-star", "neovim-blade"];
 
 /** The classic hooded ninja (title screen). */
 export const CLASSIC_LOOK: NinjaLook = {

@@ -79,19 +79,6 @@ const NEOVIM_BLADE = `${GRIP}
   <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
   <path d="M0 -4.5 V4.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>`;
 
-/** An open war fan (tessen) in purple with steel ribs and a white swirl: the Emacs-swirl star's sibling (original design, ADR 0002). */
-const EMACS_FAN = (() => {
-  const r = 17;
-  const pt = (deg: number, rr = r) => `${(Math.cos((deg * Math.PI) / 180) * rr).toFixed(1)} ${(Math.sin((deg * Math.PI) / 180) * rr).toFixed(1)}`;
-  const ribs = [-50, -25, 0, 25, 50].map((a) => `M0 0 L${pt(a)}`).join(" ");
-  return `${GRIP}
-  <path d="M0 0 L${pt(-60)} A${r} ${r} 0 0 1 ${pt(60)} Z" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="${ribs}" stroke="#4b3070" stroke-width=".9"/>
-  <path d="M${pt(-60, r * 0.55)} A${r * 0.55} ${r * 0.55} 0 0 1 ${pt(60, r * 0.55)}" fill="none" stroke="#4b3070" stroke-width=".9"/>
-  <path d="M13 -5 C9 -6.5 6.5 -3.5 10 -1.5 C13 0 8 1.5 10.5 3.5 C12 4.6 14 4 15 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-  <circle r="1.6" fill="var(--steel)" stroke="var(--ink)" stroke-width="1"/>`;
-})();
-
 /** What a katana-less Enemy holds at (x, y), pointing along (dx, dy). */
 const weaponAt = (v: NinjaLook, x: number, y: number, dx: number, dy: number, size: number) => {
   switch (v.weapon) {
@@ -103,8 +90,6 @@ const weaponAt = (v: NinjaLook, x: number, y: number, dx: number, dy: number, si
       return held("vim-sai", x, y, dx, dy, size * 1.2, VIM_SAI);
     case "neovim-blade":
       return held("neovim-blade", x, y, dx, dy, size * 1.2, NEOVIM_BLADE);
-    case "emacs-fan":
-      return held("emacs-fan", x, y, dx, dy, size, EMACS_FAN);
     case "kunai":
       return kunaiAt(x, y, dx, dy, size);
   }
