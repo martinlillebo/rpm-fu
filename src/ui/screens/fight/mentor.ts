@@ -16,7 +16,7 @@ export class TuxMentor {
   }
 
   /**
-   * Resolves after a tap or a reading time: at least `ms`, plus about 70ms per character (≈ 170 words a minute).
+   * Resolves after a tap or a reading time: at least `ms`, plus about 70ms per character (about 170 words a minute).
    * Taps in the first moments are ignored, so the tap that answered the Boss cannot dismiss it unread.
    */
   async show(hint: MentorHint, ms: number): Promise<void> {
