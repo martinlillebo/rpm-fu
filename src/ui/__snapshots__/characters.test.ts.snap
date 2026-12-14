@@ -2515,7 +2515,6 @@ exports[`character art > classic ninja, Sensei and Boss SVG 3`] = `
 exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle and then some) 1`] = `
 [
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "kasa",
     "katana": false,
@@ -2524,9 +2523,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "hood",
     "katana": true,
@@ -2535,9 +2534,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "emacs-star",
   },
   {
-    "emacsStar": true,
     "guards": false,
     "headgear": "fedora",
     "katana": false,
@@ -2546,9 +2545,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "band",
     "katana": false,
@@ -2557,9 +2556,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": false,
     "headgear": "kasa",
     "katana": true,
@@ -2568,9 +2567,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "mask",
     "katana": true,
@@ -2579,9 +2578,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "emacs-fan",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "fedora",
     "katana": false,
@@ -2590,9 +2589,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "emacs-star",
   },
   {
-    "emacsStar": true,
     "guards": false,
     "headgear": "hood",
     "katana": false,
@@ -2601,9 +2600,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "kasa",
     "katana": true,
@@ -2612,9 +2611,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "neovim-blade",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "hood",
     "katana": false,
@@ -2623,9 +2622,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": false,
     "headgear": "fedora",
     "katana": false,
@@ -2634,9 +2633,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "band",
     "katana": false,
@@ -2645,9 +2644,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": true,
+    "weapon": "neovim-blade",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "kasa",
     "katana": false,
@@ -2656,9 +2655,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "mask",
     "katana": true,
@@ -2667,9 +2666,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "fedora",
     "katana": false,
@@ -2678,9 +2677,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "hood",
     "katana": false,
@@ -2689,9 +2688,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": false,
     "headgear": "kasa",
     "katana": false,
@@ -2700,9 +2699,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "hood",
     "katana": false,
@@ -2711,9 +2710,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "fedora",
     "katana": false,
@@ -2722,9 +2721,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": false,
     "sleeveless": true,
+    "weapon": "vim-sai",
   },
   {
-    "emacsStar": true,
     "guards": false,
     "headgear": "band",
     "katana": false,
@@ -2733,9 +2732,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "kasa",
     "katana": false,
@@ -2744,9 +2743,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "emacs-fan",
   },
   {
-    "emacsStar": true,
     "guards": false,
     "headgear": "mask",
     "katana": false,
@@ -2755,9 +2754,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": false,
     "headgear": "fedora",
     "katana": true,
@@ -2766,9 +2765,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "hood",
     "katana": true,
@@ -2777,9 +2776,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "kasa",
     "katana": false,
@@ -2788,9 +2787,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": true,
+    "weapon": "vim-sai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "hood",
     "katana": false,
@@ -2799,9 +2798,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "neovim-blade",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "fedora",
     "katana": false,
@@ -2810,9 +2809,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "band",
     "katana": false,
@@ -2821,9 +2820,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "kasa",
     "katana": false,
@@ -2832,9 +2831,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "neovim-blade",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "mask",
     "katana": false,
@@ -2843,9 +2842,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "neovim-blade",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "fedora",
     "katana": false,
@@ -2854,9 +2853,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "emacs-star",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "hood",
     "katana": true,
@@ -2865,9 +2864,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "kasa",
     "katana": true,
@@ -2876,9 +2875,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "emacs-star",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "hood",
     "katana": true,
@@ -2887,9 +2886,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": false,
     "sleeveless": true,
+    "weapon": "vim-sai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "fedora",
     "katana": false,
@@ -2898,9 +2897,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "band",
     "katana": false,
@@ -2909,9 +2908,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "kasa",
     "katana": false,
@@ -2920,9 +2919,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "emacs-star",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "mask",
     "katana": false,
@@ -2931,9 +2930,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "neovim-blade",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "fedora",
     "katana": false,
@@ -2942,9 +2941,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "hood",
     "katana": true,
@@ -2953,9 +2952,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": true,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "kasa",
     "katana": false,
@@ -2964,9 +2963,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": false,
     "sleeveless": true,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "hood",
     "katana": false,
@@ -2975,9 +2974,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "fedora",
     "katana": false,
@@ -2986,9 +2985,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "band",
     "katana": true,
@@ -2997,9 +2996,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": true,
+    "weapon": "emacs-fan",
   },
   {
-    "emacsStar": true,
     "guards": true,
     "headgear": "kasa",
     "katana": true,
@@ -3008,9 +3007,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": true,
     "headgear": "mask",
     "katana": false,
@@ -3019,9 +3018,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "accent",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "fedora",
     "katana": false,
@@ -3030,9 +3029,9 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "straw",
     "scarf": true,
     "sleeveless": false,
+    "weapon": "kunai",
   },
   {
-    "emacsStar": false,
     "guards": false,
     "headgear": "hood",
     "katana": false,
@@ -3041,6 +3040,7 @@ exports[`character art > every ninja look (one full HEADGEAR × PALETTE cycle an
     "sash": "white",
     "scarf": false,
     "sleeveless": false,
+    "weapon": "kunai",
   },
 ]
 `;
@@ -3084,13 +3084,17 @@ exports[`character art > ninja SVG for index 0 1`] = `
     <path d="M23.2 59.6 L21.4 59.2" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/>
   <circle cx="30" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="104" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>
   <circle cx="16" cy="58" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="100" cy="22" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/>
-  <g class="emacs-star" transform="translate(10.2 56.7)"><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="5.8" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M2.9 -3.1 C-0.9 -4.1 -4.0 -2.3 -0.9 -0.5 C1.8 0.7 -3.6 1.4 -1.4 2.9 C0.0 3.8 2.2 3.2 3.1 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  </g><g class="emacs-star" transform="translate(101.3 16.2)"><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="5.8" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M2.9 -3.1 C-0.9 -4.1 -4.0 -2.3 -0.9 -0.5 C1.8 0.7 -3.6 1.4 -1.4 2.9 C0.0 3.8 2.2 3.2 3.1 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  </g>
+  <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+    <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
+    <path d="M21.7 59.3 L12.5 57.2" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M20.4 59.0 L12.9 57.3" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
+    <path d="M11.6 57.0 L9.7 53.3 L-3.2 53.6 L8.3 59.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M12.5 57.2 L10.6 53.6 L1.2 54.6 Z" fill="var(--steel-shade)"/><circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+    <circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
+    <path d="M98.7 27.7 L100.8 18.5" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M99.0 26.4 L100.7 18.9" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
+    <path d="M101.0 17.6 L104.7 15.7 L104.4 2.8 L98.4 14.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M100.8 18.5 L104.4 16.6 L103.4 7.2 Z" fill="var(--steel-shade)"/>
   <g transform="translate(124 0) scale(-1 1)">
   <circle cx="62" cy="28" r="14" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M51.5 28.3 L65.5 41.3 L73.2 28.3" fill="none" stroke="var(--straw-shade)" stroke-width="1.3"/>
@@ -3138,10 +3142,12 @@ exports[`character art > ninja SVG for index 0 1`] = `
   <path d="M9.100000000000001 48.95 L66.9 48.95" stroke="var(--straw-shade)" stroke-width="1.2" stroke-linecap="round"/>
   <path d="M72.3 51.8 L77.9 53.4" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M72.6 51.9 L77.6 53.3" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M74.4 52.4 L75.8 52.8" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="emacs-star" transform="translate(85.8 55.6)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(36 74) rotate(-62.1)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M74.4 52.4 L75.8 52.8" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M73.8 52.2 L83.8 55.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M75.2 52.6 L83.4 55.0" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M84.8 55.4 L86.7 59.7 L101.2 60.0 L88.7 52.7 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M83.8 55.1 L85.8 59.2 L96.3 58.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(36 74) rotate(-62.1)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
     <path d="M-12 0 L-34 0 L-30 32 L-15 32 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-13 9 H-33 M-14 17 H-32 M-14.5 25 H-31 M-23 0 V32" stroke="var(--straw-shade)" stroke-width="1.2"/>
     <path d="M-11 0 H-35" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
@@ -3180,10 +3186,12 @@ exports[`character art > ninja SVG for index 0 1`] = `
   <path d="M-4.899999999999999 68.94999999999999 L52.9 68.94999999999999" stroke="var(--straw-shade)" stroke-width="1.2" stroke-linecap="round"/></g>
   <path d="M64.1 53.5 L71.3 49.5" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M64.5 53.3 L70.9 49.7" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M66.8 52.0 L68.6 51.0" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="emacs-star" transform="translate(79.2 45.1)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(68 58) rotate(25.3)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M66.8 52.0 L68.6 51.0" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="66.1" cy="52.4" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="66.1" cy="52.4" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M68.3 51.2 L77.5 46.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M69.6 50.4 L77.1 46.3" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M78.4 45.6 L82.7 47.3 L93.2 37.3 L79.2 41.0 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M77.5 46.1 L81.8 47.6 L88.9 39.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(68 58) rotate(25.3)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
     <path d="M-12 0 L-34 0 L-30 32 L-15 32 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-13 9 H-33 M-14 17 H-32 M-14.5 25 H-31 M-23 0 V32" stroke="var(--straw-shade)" stroke-width="1.2"/>
     <path d="M-11 0 H-35" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
@@ -3222,10 +3230,12 @@ exports[`character art > ninja SVG for index 0 1`] = `
   <path d="M45.1 44.95 L102.9 44.95" stroke="var(--straw-shade)" stroke-width="1.2" stroke-linecap="round"/>
   <path d="M101.0 57.1 L109.0 56.3" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M101.4 57.1 L108.6 56.3" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M104.0 56.8 L106.0 56.6" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="emacs-star" transform="translate(118.0 55.4)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g></svg>"
+    <path d="M104.0 56.8 L106.0 56.6" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M105.5 56.6 L116.0 55.6" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M107.0 56.5 L115.5 55.7" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M117.0 55.5 L120.3 58.8 L133.9 53.8 L119.6 51.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M116.0 55.6 L119.3 58.7 L128.9 54.3 Z" fill="var(--steel-shade)"/></g></svg>"
 `;
 
 exports[`character art > ninja SVG for index 1 1`] = `
@@ -3405,13 +3415,17 @@ exports[`character art > ninja SVG for index 2 1`] = `
   
   <circle cx="30" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="104" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>
   <circle cx="16" cy="58" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="100" cy="22" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/>
-  <g class="emacs-star" transform="translate(10.2 56.7)"><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="5.8" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M2.9 -3.1 C-0.9 -4.1 -4.0 -2.3 -0.9 -0.5 C1.8 0.7 -3.6 1.4 -1.4 2.9 C0.0 3.8 2.2 3.2 3.1 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  </g><g class="emacs-star" transform="translate(101.3 16.2)"><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="5.8" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M2.9 -3.1 C-0.9 -4.1 -4.0 -2.3 -0.9 -0.5 C1.8 0.7 -3.6 1.4 -1.4 2.9 C0.0 3.8 2.2 3.2 3.1 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  </g>
+  <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+    <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
+    <path d="M21.7 59.3 L12.5 57.2" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M20.4 59.0 L12.9 57.3" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
+    <path d="M11.6 57.0 L9.7 53.3 L-3.2 53.6 L8.3 59.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M12.5 57.2 L10.6 53.6 L1.2 54.6 Z" fill="var(--steel-shade)"/><circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+    <circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
+    <path d="M98.7 27.7 L100.8 18.5" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M99.0 26.4 L100.7 18.9" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
+    <path d="M101.0 17.6 L104.7 15.7 L104.4 2.8 L98.4 14.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M100.8 18.5 L104.4 16.6 L103.4 7.2 Z" fill="var(--steel-shade)"/>
   <g transform="translate(124 0) scale(-1 1)">
   <circle cx="62" cy="28" r="14" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
   <g class="eyes" fill="var(--accent)"><rect x="63.1" y="29.4" width="3.9" height="2.8" rx="1.4"/><rect x="69.0" y="29.4" width="3.9" height="2.8" rx="1.4"/></g>
@@ -3457,10 +3471,12 @@ exports[`character art > ninja SVG for index 2 1`] = `
   <path d="M38 33.75 L39.95 43.760000000000005 H48.4 L46.06 33.099999999999994 Q41.9 29.849999999999998 38 33.75 Z" fill="var(--fedora-shade)" opacity=".7"/>
   <path d="M27.990000000000002 41.42 H48.01" stroke="var(--ink)" stroke-width="4.2"/>
   <path d="M28.380000000000003 41.42 H47.62" stroke="var(--hatband)" stroke-width="2.3"/>
-  <g class="emacs-star" transform="translate(85.8 55.6)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(36 74) rotate(-62.1)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M73.8 52.2 L83.8 55.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M75.2 52.6 L83.4 55.0" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M84.8 55.4 L86.7 59.7 L101.2 60.0 L88.7 52.7 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M83.8 55.1 L85.8 59.2 L96.3 58.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(36 74) rotate(-62.1)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
     <path d="M-12 0 L-34 0 L-30 32 L-15 32 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-13 9 H-33 M-14 17 H-32 M-14.5 25 H-31 M-23 0 V32" stroke="var(--straw-shade)" stroke-width="1.2"/>
     <path d="M-11 0 H-35" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
@@ -3497,10 +3513,12 @@ exports[`character art > ninja SVG for index 2 1`] = `
   <path d="M24 53.75 L25.95 63.760000000000005 H34.4 L32.06 53.099999999999994 Q27.9 49.849999999999994 24 53.75 Z" fill="var(--fedora-shade)" opacity=".7"/>
   <path d="M13.99 61.42 H34.01" stroke="var(--ink)" stroke-width="4.2"/>
   <path d="M14.38 61.42 H33.62" stroke="var(--hatband)" stroke-width="2.3"/></g>
-  <g class="emacs-star" transform="translate(79.2 45.1)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(68 58) rotate(25.3)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="66.1" cy="52.4" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="66.1" cy="52.4" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M68.3 51.2 L77.5 46.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M69.6 50.4 L77.1 46.3" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M78.4 45.6 L82.7 47.3 L93.2 37.3 L79.2 41.0 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M77.5 46.1 L81.8 47.6 L88.9 39.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(68 58) rotate(25.3)"><path d="M-7 4 L-14 6 M-7 26 L-14 25" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
     <path d="M-12 0 L-34 0 L-30 32 L-15 32 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-13 9 H-33 M-14 17 H-32 M-14.5 25 H-31 M-23 0 V32" stroke="var(--straw-shade)" stroke-width="1.2"/>
     <path d="M-11 0 H-35" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
@@ -3537,10 +3555,12 @@ exports[`character art > ninja SVG for index 2 1`] = `
   <path d="M74 29.75 L75.95 39.760000000000005 H84.4 L82.06 29.099999999999998 Q77.9 25.849999999999998 74 29.75 Z" fill="var(--fedora-shade)" opacity=".7"/>
   <path d="M63.99 37.42 H84.01" stroke="var(--ink)" stroke-width="4.2"/>
   <path d="M64.38 37.42 H83.62" stroke="var(--hatband)" stroke-width="2.3"/>
-  <g class="emacs-star" transform="translate(118.0 55.4)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g></svg>"
+  <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M105.5 56.6 L116.0 55.6" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M107.0 56.5 L115.5 55.7" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M117.0 55.5 L120.3 58.8 L133.9 53.8 L119.6 51.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M116.0 55.6 L119.3 58.7 L128.9 54.3 Z" fill="var(--steel-shade)"/></g></svg>"
 `;
 
 exports[`character art > ninja SVG for index 3 1`] = `
@@ -3579,13 +3599,17 @@ exports[`character art > ninja SVG for index 3 1`] = `
     <path d="M23.2 59.6 L21.4 59.2" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/>
   <circle cx="30" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="104" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>
   <circle cx="16" cy="58" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="100" cy="22" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/>
-  <g class="emacs-star" transform="translate(10.2 56.7)"><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="5.8" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M2.9 -3.1 C-0.9 -4.1 -4.0 -2.3 -0.9 -0.5 C1.8 0.7 -3.6 1.4 -1.4 2.9 C0.0 3.8 2.2 3.2 3.1 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  </g><g class="emacs-star" transform="translate(101.3 16.2)"><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="5.8" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M2.9 -3.1 C-0.9 -4.1 -4.0 -2.3 -0.9 -0.5 C1.8 0.7 -3.6 1.4 -1.4 2.9 C0.0 3.8 2.2 3.2 3.1 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  </g>
+  <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+    <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
+    <path d="M21.7 59.3 L12.5 57.2" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M20.4 59.0 L12.9 57.3" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
+    <path d="M11.6 57.0 L9.7 53.3 L-3.2 53.6 L8.3 59.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M12.5 57.2 L10.6 53.6 L1.2 54.6 Z" fill="var(--steel-shade)"/><circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+    <circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
+    <path d="M98.7 27.7 L100.8 18.5" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M99.0 26.4 L100.7 18.9" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
+    <path d="M101.0 17.6 L104.7 15.7 L104.4 2.8 L98.4 14.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M100.8 18.5 L104.4 16.6 L103.4 7.2 Z" fill="var(--steel-shade)"/>
   <g transform="translate(124 0) scale(-1 1)">
   <path d="M47.3 30.8 L38.2 25.2 L47.3 20.299999999999997 L41 11.900000000000002 L53.6 14.700000000000001 L54.3 4.900000000000002 L61.3 13.299999999999999 L66.9 5.599999999999998 L69 15.4 L76.7 11.900000000000002 L74.6 22.4 Z" fill="var(--hair)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
   
@@ -3634,10 +3658,12 @@ exports[`character art > ninja SVG for index 3 1`] = `
   <rect x="39" y="45.84" width="9.945" height="3.744" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M72.3 51.8 L77.9 53.4" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M72.6 51.9 L77.6 53.3" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M74.4 52.4 L75.8 52.8" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="emacs-star" transform="translate(85.8 55.6)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(36 74) rotate(-62.1)"><rect x="-28" y="-6" width="16" height="32" rx="8" fill="var(--straw)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M74.4 52.4 L75.8 52.8" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M73.8 52.2 L83.8 55.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M75.2 52.6 L83.4 55.0" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M84.8 55.4 L86.7 59.7 L101.2 60.0 L88.7 52.7 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M83.8 55.1 L85.8 59.2 L96.3 58.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(36 74) rotate(-62.1)"><rect x="-28" y="-6" width="16" height="32" rx="8" fill="var(--straw)" stroke="var(--ink)" stroke-width="2"/>
     <path d="M-24 0 v20 M-20 -2 v24 M-16 0 v20" stroke="var(--straw-shade)" stroke-width="1"/>
     <path d="M-30 3 h20 M-30 17 h20 M-10 3 L-4 0 M-10 17 L-4 20" stroke="var(--rope)" stroke-width="2.2" stroke-linecap="round"/></g><g transform="translate(36 74) rotate(-62.1)"><g class="spill" stroke="var(--straw)" stroke-width="2" stroke-linecap="round">
     <path d="M-20 -6 l-2 -14 M-16 -6 l4 -12 M-24 -6 l-8 -10 M-14 -4 l9 -6 M-27 -3 l-12 -3 M-22 -24 l-2 -6 M-10 -18 l5 -4"/>
@@ -3677,10 +3703,12 @@ exports[`character art > ninja SVG for index 3 1`] = `
   <rect x="25" y="65.83999999999999" width="9.945" height="3.744" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M64.1 53.5 L71.3 49.5" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M64.5 53.3 L70.9 49.7" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M66.8 52.0 L68.6 51.0" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="emacs-star" transform="translate(79.2 45.1)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(68 58) rotate(25.3)"><rect x="-28" y="-6" width="16" height="32" rx="8" fill="var(--straw)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M66.8 52.0 L68.6 51.0" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="66.1" cy="52.4" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="66.1" cy="52.4" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M68.3 51.2 L77.5 46.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M69.6 50.4 L77.1 46.3" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M78.4 45.6 L82.7 47.3 L93.2 37.3 L79.2 41.0 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M77.5 46.1 L81.8 47.6 L88.9 39.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><g transform="translate(68 58) rotate(25.3)"><rect x="-28" y="-6" width="16" height="32" rx="8" fill="var(--straw)" stroke="var(--ink)" stroke-width="2"/>
     <path d="M-24 0 v20 M-20 -2 v24 M-16 0 v20" stroke="var(--straw-shade)" stroke-width="1"/>
     <path d="M-30 3 h20 M-30 17 h20 M-10 3 L-4 0 M-10 17 L-4 20" stroke="var(--rope)" stroke-width="2.2" stroke-linecap="round"/></g>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -3718,10 +3746,12 @@ exports[`character art > ninja SVG for index 3 1`] = `
   <rect x="75" y="41.84" width="9.945" height="3.744" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M101.0 57.1 L109.0 56.3" stroke="var(--ink)" stroke-width="12" stroke-linecap="butt"/>
     <path d="M101.4 57.1 L108.6 56.3" stroke="var(--guard)" stroke-width="9" stroke-linecap="butt"/>
-    <path d="M104.0 56.8 L106.0 56.6" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><g class="emacs-star" transform="translate(118.0 55.4)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g></svg>"
+    <path d="M104.0 56.8 L106.0 56.6" stroke="var(--steel-shade)" stroke-width="9" stroke-linecap="butt"/><circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M105.5 56.6 L116.0 55.6" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M107.0 56.5 L115.5 55.7" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M117.0 55.5 L120.3 58.8 L133.9 53.8 L119.6 51.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M116.0 55.6 L119.3 58.7 L128.9 54.3 Z" fill="var(--steel-shade)"/></g></svg>"
 `;
 
 exports[`character art > ninja SVG for index 5 1`] = `
@@ -3908,13 +3938,17 @@ exports[`character art > ninja SVG for index 7 1`] = `
   
   <circle cx="30" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="104" cy="155" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>
   <circle cx="16" cy="58" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="100" cy="22" r="4.5" fill="var(--top-shade)" stroke="var(--ink)" stroke-width="1.5"/>
-  <g class="emacs-star" transform="translate(10.2 56.7)"><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="5.8" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M2.9 -3.1 C-0.9 -4.1 -4.0 -2.3 -0.9 -0.5 C1.8 0.7 -3.6 1.4 -1.4 2.9 C0.0 3.8 2.2 3.2 3.1 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  </g><g class="emacs-star" transform="translate(101.3 16.2)"><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.1 0 L0 -11.7 L3.1 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="5.8" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M2.9 -3.1 C-0.9 -4.1 -4.0 -2.3 -0.9 -0.5 C1.8 0.7 -3.6 1.4 -1.4 2.9 C0.0 3.8 2.2 3.2 3.1 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  </g>
+  <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+    <circle cx="23.9" cy="59.8" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
+    <path d="M21.7 59.3 L12.5 57.2" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M20.4 59.0 L12.9 57.3" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
+    <path d="M11.6 57.0 L9.7 53.3 L-3.2 53.6 L8.3 59.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M12.5 57.2 L10.6 53.6 L1.2 54.6 Z" fill="var(--steel-shade)"/><circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+    <circle cx="98.2" cy="29.9" r="2.3" fill="none" stroke="var(--steel-shade)" stroke-width="1.1"/>
+    <path d="M98.7 27.7 L100.8 18.5" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M99.0 26.4 L100.7 18.9" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="1.3 1.1"/>
+    <path d="M101.0 17.6 L104.7 15.7 L104.4 2.8 L98.4 14.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M100.8 18.5 L104.4 16.6 L103.4 7.2 Z" fill="var(--steel-shade)"/>
   <g transform="translate(124 0) scale(-1 1)">
   <circle cx="62" cy="28" r="14" fill="var(--top)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M64.8 41.3 A14 14 0 0 0 75.3 30.8 A15.400000000000002 15.400000000000002 0 0 1 64.8 41.3 Z" fill="var(--top-shade)"/>
@@ -3949,10 +3983,12 @@ exports[`character art > ninja SVG for index 7 1`] = `
   <path d="M34.1 44.8 h16.25 v7.15 h-16.25 z" fill="var(--skin)"/>
   <rect x="39" y="46.1" width="11.049999999999999" height="4.16" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M25.65 45.45 L40.6 40.9" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-  <g class="emacs-star" transform="translate(85.8 55.6)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><path class="scarf" d="M86 82 C70 74 60 82 46 72 C54 88 66 88 86 89 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
+  <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="71.3" cy="51.5" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M73.8 52.2 L83.8 55.1" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M75.2 52.6 L83.4 55.0" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M84.8 55.4 L86.7 59.7 L101.2 60.0 L88.7 52.7 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M83.8 55.1 L85.8 59.2 L96.3 58.7 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="launched" style="display:none" transform="translate(120 0) scale(-1 1)"><path class="scarf" d="M86 82 C70 74 60 82 46 72 C54 88 66 88 86 89 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="54,96 50,126 46,154" stroke="var(--ink)" stroke-width="14"/>
     <polyline points="54,96 50,126 46,154" stroke="var(--bottom-shade)" stroke-width="11"/>
@@ -3981,10 +4017,12 @@ exports[`character art > ninja SVG for index 7 1`] = `
   <path d="M88.1 78.8 h16.25 v7.15 h-16.25 z" fill="var(--skin)"/>
   <rect x="93" y="80.1" width="11.049999999999999" height="4.16" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M79.65 79.45 L94.6 74.9" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-  <g class="emacs-star" transform="translate(84.7 118.0)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><path class="scarf" d="M68 44 C52 36 42 44 28 34 C36 50 48 50 68 51 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
+  <circle cx="82.9" cy="103.1" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="82.9" cy="103.1" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M83.2 105.6 L84.5 116.0" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M83.4 107.0 L84.4 115.5" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M84.6 117.0 L81.4 120.4 L86.7 133.8 L88.6 119.5 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M84.5 116.0 L81.5 119.4 L86.1 128.9 Z" fill="var(--steel-shade)"/></g><g class="pose" data-pose="attack" style="display:none" transform="translate(120 0) scale(-1 1)"><path class="scarf" d="M68 44 C52 36 42 44 28 34 C36 50 48 50 68 51 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="48,96 28,126 8,154" stroke="var(--ink)" stroke-width="14"/>
     <polyline points="48,96 28,126 8,154" stroke="var(--bottom-shade)" stroke-width="11"/>
@@ -4013,8 +4051,10 @@ exports[`character art > ninja SVG for index 7 1`] = `
   <path d="M70.1 40.8 h16.25 v7.15 h-16.25 z" fill="var(--skin)"/>
   <rect x="75" y="42.1" width="11.049999999999999" height="4.16" rx="1.5" fill="var(--accent)" class="eyes"/>
   <path d="M61.65 41.45 L76.6 36.9" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-  <g class="emacs-star" transform="translate(118.0 55.4)"><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(20)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(110)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(200)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M-3.4 0 L0 -13.0 L3.4 0 Z" transform="rotate(290)" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle r="6.4" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M3.2 -3.4 C-1.0 -4.6 -4.4 -2.6 -1.0 -0.6 C2.0 0.8 -4.0 1.6 -1.6 3.2 C0.0 4.2 2.4 3.6 3.4 2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </g></g></svg>"
+  <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+    <circle cx="103.0" cy="56.9" r="2.6" fill="none" stroke="var(--steel-shade)" stroke-width="1.2"/>
+    <path d="M105.5 56.6 L116.0 55.6" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M107.0 56.5 L115.5 55.7" stroke="var(--accent)" stroke-width="2.0" stroke-dasharray="1.4 1.2"/>
+    <path d="M117.0 55.5 L120.3 58.8 L133.9 53.8 L119.6 51.6 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M116.0 55.6 L119.3 58.7 L128.9 54.3 Z" fill="var(--steel-shade)"/></g></svg>"
 `;

@@ -6,6 +6,12 @@ export type Headgear = "hood" | "kasa" | "fedora" | "band" | "mask";
 /** What hangs on the back when there is no katana: a woven basket (seoi-kago) or a rolled straw bundle. */
 export type Pack = "none" | "kago" | "bundle";
 export type Sash = "accent" | "white" | "straw";
+/**
+ * What a katana-less Enemy holds. Besides kunai, original weapons in honour of editors (ADR 0002):
+ * the Emacs-swirl star and fan (purple, white swirl), the Vim sai (green diamond guard, V-shaped prongs)
+ * and the Neovim blade (blue and green N-shaped segments).
+ */
+export type Weapon = "kunai" | "emacs-star" | "emacs-fan" | "vim-sai" | "neovim-blade";
 
 /** How one regular Enemy looks; the same in every pose. */
 export interface NinjaLook {
@@ -18,18 +24,20 @@ export interface NinjaLook {
   sash: Sash;
   /** Forearm guards (tekkō). */
   guards: boolean;
-  /** Without a katana: an Emacs-swirl throwing star instead of kunai (ADR 0002, original design). */
-  emacsStar: boolean;
+  /** What it holds when it has no katana. */
+  weapon: Weapon;
 }
 
 // Straw hats (kasa or the red fedora) are every other Enemy, so consecutive Enemies never share headgear.
 const HEADGEAR: readonly Headgear[] = ["kasa", "hood", "fedora", "band", "kasa", "mask", "fedora", "hood"];
 const PACKS: readonly Pack[] = ["none", "kago", "bundle"];
 const SASHES: readonly Sash[] = ["accent", "accent", "white", "straw"];
+// Half keep kunai; each editor weapon is 1 in 8.
+const WEAPONS: readonly Weapon[] = ["kunai", "emacs-star", "kunai", "vim-sai", "kunai", "neovim-blade", "kunai", "emacs-fan"];
 
 /** The classic hooded ninja (title screen). */
 export const CLASSIC_LOOK: NinjaLook = {
-  headgear: "hood", palette: "indigo", scarf: true, sleeveless: false, katana: false, pack: "none", sash: "accent", guards: false, emacsStar: false,
+  headgear: "hood", palette: "indigo", scarf: true, sleeveless: false, katana: false, pack: "none", sash: "accent", guards: false, weapon: "kunai",
 };
 
 /** A deterministic look for the Enemy at `index` (0-based); neighbours always differ. */
@@ -48,7 +56,7 @@ export function ninjaLook(index: number): NinjaLook {
     pack: PACKS[(bits >>> 13) % PACKS.length]!,
     sash: SASHES[(bits >>> 17) % SASHES.length]!,
     guards: (bits >>> 21) % 2 === 0,
-    emacsStar: (bits >>> 23) % 4 === 0,
+    weapon: WEAPONS[(bits >>> 23) % WEAPONS.length]!,
   };
 }
 

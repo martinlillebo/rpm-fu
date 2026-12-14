@@ -16,22 +16,74 @@ const kunaiAt = (x: number, y: number, dx: number, dy: number, size: number) => 
     <path d="M${at(4 * k, 0)} L${at(7 * k, 3.4 * k)} L${at(17 * k, 0)} Z" fill="var(--steel-shade)"/>`;
 };
 
-/** A four-bladed throwing star with a purple hub and a white swirl: evokes the Emacs "E" (original design, ADR 0002). */
+/**
+ * A four-bladed throwing star whose blades each curl like the swooping "e" of the Emacs logo: purple ribbon blades
+ * with a white curl and a steel hub (original design, ADR 0002).
+ */
 const emacsStarAt = (x: number, y: number, size: number) => {
   const k = size / 10;
   const n = (v: number) => v.toFixed(1);
-  const blades = [0, 90, 180, 270]
-    .map((a) => `<path d="M${n(-3.4 * k)} 0 L0 ${n(-13 * k)} L${n(3.4 * k)} 0 Z" transform="rotate(${a + 20})" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>`)
-    .join("");
-  return `<g class="emacs-star" transform="translate(${n(x)} ${n(y)})">${blades}
-    <circle r="${n(6.4 * k)}" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
-    <path d="M${n(3.2 * k)} ${n(-3.4 * k)} C${n(-1 * k)} ${n(-4.6 * k)} ${n(-4.4 * k)} ${n(-2.6 * k)} ${n(-1 * k)} ${n(-0.6 * k)} C${n(2 * k)} ${n(0.8 * k)} ${n(-4 * k)} ${n(1.6 * k)} ${n(-1.6 * k)} ${n(3.2 * k)} C${n(0 * k)} ${n(4.2 * k)} ${n(2.4 * k)} ${n(3.6 * k)} ${n(3.4 * k)} ${n(2.6 * k)}" fill="none" stroke="#fff" stroke-width="${n(1.5 * k)}" stroke-linecap="round"/>
+  // One blade pointing up: a ribbon that sweeps out, hooks back round like an "e" and ends in a point.
+  const blade = `<path d="M-3 0 C-5 -6 -4 -12 1 -14 C6 -16 9 -11 6 -8 C4 -6 1 -8 2 -10 C0 -9 0 -5 3 -3 Z" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M-1.5 -2 C-3 -7 -2 -11 1.5 -12.5 C4.5 -13.5 6.5 -11 5 -9.5" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>`;
+  const blades = [0, 90, 180, 270].map((a) => `<g transform="rotate(${a + 20})">${blade}</g>`).join("");
+  return `<g class="emacs-star" transform="translate(${n(x)} ${n(y)}) scale(${n(k)})">${blades}
+    <circle r="3.6" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3"/>
+    <circle r="1.2" fill="var(--ink)"/>
   </g>`;
 };
 
-/** What a katana-less Enemy holds at (x, y): a kunai along (dx, dy), or the Emacs-swirl star. */
-const weaponAt = (v: NinjaLook, x: number, y: number, dx: number, dy: number, size: number) =>
-  v.emacsStar ? emacsStarAt(x + dx * 6, y + dy * 6, size) : kunaiAt(x, y, dx, dy, size);
+/** Draws `body` (local space, pointing along +x from the hand at the origin) at (x, y) turned to (dx, dy). */
+const held = (cls: string, x: number, y: number, dx: number, dy: number, size: number, body: string) =>
+  `<g class="${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((Math.atan2(dy, dx) * 180) / Math.PI).toFixed(1)}) scale(${(size / 10).toFixed(2)})">${body}</g>`;
+
+const GRIP = `<path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>`;
+
+/** Sai with a green diamond guard and prongs that open into a V: evokes the Vim logo (original design, ADR 0002). */
+const VIM_SAI = `${GRIP}
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--steel)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M1 -1.3 L22 0 L1 1.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M0 -5 L4 0 L0 5 L-4 0 Z" fill="#019733" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M-1.6 -1.6 L0 1.4 L1.6 -1.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+/** Blade split into blue and green slanted segments that read as an N: evokes the Neovim logo (original design, ADR 0002). */
+const NEOVIM_BLADE = `${GRIP}
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="#57a143" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M1 -3.5 H6 L11 3.5 H1 Z" fill="#2b8ed8"/>
+  <path d="M6 -3.5 H9 L14 3.5 H11 Z" fill="#1d5a8a"/>
+  <path d="M1 -3.5 H15 L23 0 L15 3.5 H1 Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M0 -4.5 V4.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>`;
+
+/** An open war fan (tessen) in purple with steel ribs and a white swirl: the Emacs-swirl star's sibling (original design, ADR 0002). */
+const EMACS_FAN = (() => {
+  const r = 17;
+  const pt = (deg: number, rr = r) => `${(Math.cos((deg * Math.PI) / 180) * rr).toFixed(1)} ${(Math.sin((deg * Math.PI) / 180) * rr).toFixed(1)}`;
+  const ribs = [-50, -25, 0, 25, 50].map((a) => `M0 0 L${pt(a)}`).join(" ");
+  return `${GRIP}
+  <path d="M0 0 L${pt(-60)} A${r} ${r} 0 0 1 ${pt(60)} Z" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="${ribs}" stroke="#4b3070" stroke-width=".9"/>
+  <path d="M${pt(-60, r * 0.55)} A${r * 0.55} ${r * 0.55} 0 0 1 ${pt(60, r * 0.55)}" fill="none" stroke="#4b3070" stroke-width=".9"/>
+  <path d="M13 -5 C9 -6.5 6.5 -3.5 10 -1.5 C13 0 8 1.5 10.5 3.5 C12 4.6 14 4 15 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+  <circle r="1.6" fill="var(--steel)" stroke="var(--ink)" stroke-width="1"/>`;
+})();
+
+/** What a katana-less Enemy holds at (x, y), pointing along (dx, dy). */
+const weaponAt = (v: NinjaLook, x: number, y: number, dx: number, dy: number, size: number) => {
+  switch (v.weapon) {
+    case "emacs-star":
+      return emacsStarAt(x + dx * 6, y + dy * 6, size);
+    case "vim-sai":
+      return held("vim-sai", x, y, dx, dy, size * 1.35, VIM_SAI);
+    case "neovim-blade":
+      return held("neovim-blade", x, y, dx, dy, size * 1.2, NEOVIM_BLADE);
+    case "emacs-fan":
+      return held("emacs-fan", x, y, dx, dy, size, EMACS_FAN);
+    case "kunai":
+      return kunaiAt(x, y, dx, dy, size);
+  }
+};
 
 const kunai = (v: NinjaLook, s: Skeleton, size: number) => {
   const [x, y] = last(s.armF);
