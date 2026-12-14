@@ -1,4 +1,4 @@
-import { LIMITS, TOPIC_ORDER, type CaptureFile, type Challenge, type Distro, type Example } from "./types.ts";
+import { LIMITS, TOPIC_ORDER, type CaptureFile, type CaptureResult, type Challenge, type Distro, type Evidence, type Example } from "./types.ts";
 
 const DISTROS: Distro[] = ["fedora", "alma"];
 const MAX_COMMAND_CHARS = 60;
@@ -7,6 +7,15 @@ const words = (s: string) => s.trim().split(/\s+/).length;
 
 export function displayLines(stdout: string): string[] {
   return stdout.replace(/\s+$/, "").split("\n");
+}
+
+export function evidenceProblems(ev: Evidence, r: CaptureResult): string[] {
+  const problems: string[] = [];
+  if (ev.exitCode !== undefined && r.exitCode !== ev.exitCode) problems.push(`exit ${r.exitCode}, expected ${ev.exitCode}`);
+  const out = r.stdout + r.stderr;
+  for (const s of ev.contains ?? []) if (!out.includes(s)) problems.push(`does not contain ${JSON.stringify(s)}`);
+  for (const s of ev.notContains ?? []) if (r.stdout.includes(s)) problems.push(`unexpectedly contains ${JSON.stringify(s)}`);
+  return problems;
 }
 
 /**
@@ -36,6 +45,27 @@ export function checkContent(challenges: Challenge[], file: CaptureFile, example
       if (c.evidence.length === 0) err("needs Evidence: the correct answer must be proven by a Capture");
     }
 
+    if (c.format === "which-technique") {
+      // Evidence about the canonical command must also hold for every accepted spelling.
+      const canonical = c.evidence.filter((ev) => file.captures[ev.capture]?.command === c.answer);
+      for (const a of c.accepts ?? []) {
+        const caps = Object.values(file.captures).filter((cap) => cap.command === a);
+        if (!caps.some((cap) => cap.fedora.exitCode === cap.alma.exitCode)) {
+          err(`accepted command "${a}" needs a Capture of exactly that command with the same exit code on both distros`);
+          continue;
+        }
+        if (a === c.answer) continue;
+        const proven = caps.some((cap) =>
+          canonical.length
+            ? canonical.every((ev) => DISTROS.every((d) => evidenceProblems(ev, cap[d]).length === 0))
+            : cap.fedora.stdout === cap.alma.stdout,
+        );
+        if (!proven) {
+          err(`accepted command "${a}" must satisfy the answer's Evidence (or give identical output on both distros)`);
+        }
+      }
+    }
+
     for (const ev of c.evidence) {
       const cap = file.captures[ev.capture];
       if (!cap) {
@@ -43,17 +73,7 @@ export function checkContent(challenges: Challenge[], file: CaptureFile, example
         continue;
       }
       for (const d of DISTROS) {
-        const r = cap[d];
-        if (ev.exitCode !== undefined && r.exitCode !== ev.exitCode) {
-          err(`${ev.capture} [${d}] exit ${r.exitCode}, expected ${ev.exitCode}`);
-        }
-        const out = r.stdout + r.stderr;
-        for (const s of ev.contains ?? []) {
-          if (!out.includes(s)) err(`${ev.capture} [${d}] does not contain ${JSON.stringify(s)}`);
-        }
-        for (const s of ev.notContains ?? []) {
-          if (r.stdout.includes(s)) err(`${ev.capture} [${d}] unexpectedly contains ${JSON.stringify(s)}`);
-        }
+        for (const p of evidenceProblems(ev, cap[d])) err(`${ev.capture} [${d}] ${p}`);
       }
     }
 

@@ -17,11 +17,15 @@ BUILD_DEFINES=(
 # Container images ship without docs and weak deps; the Dojo wants defaults.
 sed -i -E '/^(tsflags|install_weak_deps)=/d' /etc/dnf/dnf.conf
 
-# Tools needed to forge the Dojo packages (this becomes the first transaction).
-dnf -y -q install rpm-build createrepo_c >/dev/null 2>&1
+# Tools needed to forge the Dojo packages, plus real distro packages for the hard tier
+# (this becomes the first transaction). dnf4 needs dnf-plugins-core for `dnf download`;
+# dnf5 has it built in.
+EXTRA=(cpio openssh-server rpm-sign gnupg2 libcap)
+rpm -q dnf5 >/dev/null 2>&1 || EXTRA+=(dnf-plugins-core)
+dnf -y -q install rpm-build createrepo_c "${EXTRA[@]}" >/dev/null 2>&1
 
 # Forge packages.
-for spec in shuriken whetstone dojo-scroll smoke-bomb dark-scroll; do
+for spec in shuriken whetstone dojo-scroll smoke-bomb dark-scroll ninja-polish; do
   rpmbuild -bb "${BUILD_DEFINES[@]}" "/dojo/specs/$spec.spec" >/dev/null 2>&1
 done
 rpmbuild -bb "${BUILD_DEFINES[@]}" --define "katana_version 1.0" /dojo/specs/katana.spec >/dev/null 2>&1
@@ -29,6 +33,9 @@ rpmbuild -bb "${BUILD_DEFINES[@]}" --define "katana_version 2.0" /dojo/specs/kat
 
 mkdir -p "$DOJO_REPO"
 cp /root/rpmbuild/RPMS/noarch/*.rpm "$DOJO_REPO/"
+# ninja-polish (Supplements: katana) joins the repo only after the scripted history,
+# otherwise dnf would pull it in with katana and change the story.
+rm -f "$DOJO_REPO"/ninja-polish-*.rpm
 createrepo_c -q "$DOJO_REPO"
 
 # The Dojo only knows its own repository from now on.
@@ -62,13 +69,73 @@ SOURCE_DATE_EPOCH=1773482400 dnf -y -q upgrade katana >/dev/null 2>&1       # 20
 SOURCE_DATE_EPOCH=1774008000 dnf -y -q install dojo-scroll >/dev/null 2>&1  # 2026-03-20 12:00 UTC
 dnf -y -q remove whetstone >/dev/null 2>&1
 
+# The Clan slips ninja-polish in with plain rpm, so dnf history never sees it.
+cp /root/rpmbuild/RPMS/noarch/ninja-polish-1.0-1.noarch.rpm "$DOJO_REPO/"
+createrepo_c -q --update "$DOJO_REPO"
+dnf -y -q clean all >/dev/null
+dnf -y -q makecache >/dev/null
+SOURCE_DATE_EPOCH=1774065600 rpm -i --quiet "$DOJO_REPO"/ninja-polish-1.0-1.noarch.rpm   # 2026-03-21 04:00 UTC
+
+# The training-dummy (never in the repository, so dnf does not see it) gets one tampering
+# per rpm -V flag. Installed with plain rpm at a fixed time before the story starts.
+rpmbuild -bb "${BUILD_DEFINES[@]}" /dojo/specs/training-dummy.spec >/dev/null 2>&1
+SOURCE_DATE_EPOCH=1767571200 rpm -i --quiet /root/rpmbuild/RPMS/noarch/training-dummy-1.0-1.noarch.rpm   # 2026-01-05 00:00 UTC
+TD=/usr/share/dummy
+keep_mtime() { touch -r "$1" /tmp/.mtime; "${@:2}"; touch -r /tmp/.mtime "$1"; }
+keep_mtime $TD/size sh -c "echo 'more straw' >> $TD/size"
+keep_mtime $TD/digest sed -i 's/straw/STRAW/' $TD/digest
+chmod 0600 $TD/mode
+chown nobody $TD/owner
+chgrp nobody $TD/group
+touch -d '2026-02-12 03:00:00' $TD/mtime
+setcap cap_net_raw+ep $TD/caps
+rm -f $TD/gone
+ln -sfn digest $TD/link
+echo 'stance = berserk' >> /etc/training-dummy.conf
+
+# Diagnosis (診断 shindan) scenarios: plain rpm installs outside the repository, before the story starts,
+# so dnf history and the Dojo repository stay unchanged.
+rpmbuild -bb "${BUILD_DEFINES[@]}" --define "ink_version 1.0" /dojo/specs/ink-stone.spec >/dev/null 2>&1
+mkdir -p /root/ink && mv /root/rpmbuild/RPMS/noarch/ink-stone-1.0-1.noarch.rpm /root/ink/
+rpmbuild -bb "${BUILD_DEFINES[@]}" --define "ink_version 2.0" /dojo/specs/ink-stone.spec >/dev/null 2>&1
+rpmbuild -bb "${BUILD_DEFINES[@]}" /dojo/specs/lantern.spec >/dev/null 2>&1
+SOURCE_DATE_EPOCH=1767571200 rpm -i --quiet /root/ink/ink-stone-1.0-1.noarch.rpm
+SOURCE_DATE_EPOCH=1767571200 rpm -i --quiet /root/rpmbuild/RPMS/noarch/lantern-1.0-1.noarch.rpm
+# A config change that vanishes on update: plain %config is replaced and the edit moved to .rpmsave.
+echo 'grind = gentle  # the Sensei likes it slow' >> /etc/ink-stone/ink.conf
+SOURCE_DATE_EPOCH=1767657600 rpm -U --quiet /root/rpmbuild/RPMS/noarch/ink-stone-2.0-1.noarch.rpm 2>/dev/null
+rm -rf /root/ink
+# A binary that is missing although its package is installed.
+rm -f /usr/bin/lantern
+# sshd won't start: a broken hand edit of its config.
+echo 'PermitRootLogin ninja' >> /etc/ssh/sshd_config
+
 # Planted anomalies, revealed by rpm -V.
 echo 'mode = berserk' >> /etc/katana.conf
 chmod 0777 /usr/bin/smoke-bomb
 rm -f /usr/share/shuriken/stars
 
+# Planted files that no package owns, revealed by rpm -qf.
+mkdir -p /usr/local/bin
+printf '#!/bin/sh\necho "The Clan is watching"\n' > /usr/local/bin/ninja-backdoor
+chmod 0755 /usr/local/bin/ninja-backdoor
+printf 'loyalty = clan\n' > /etc/ninja-pact.conf
+
 # A package file of the Dependency Hell Clan, left on the doorstep.
 cp "$DOJO_REPO"/dark-scroll-6.6.6-1.noarch.rpm /root/
 cp "$DOJO_REPO"/katana-2.0-1.noarch.rpm /root/
+
+# Signatures: the Sensei seals a copy of katana with a throwaway key and trusts that key.
+# A second copy of the sealed package is tampered with after signing.
+export GNUPGHOME=/root/.gnupg
+gpg --batch --quiet --passphrase '' --quick-gen-key 'Dojo Sensei <sensei@dojo.example>' rsa3072 sign never 2>/dev/null
+gpg --batch --quiet --armor --export sensei@dojo.example > /root/RPM-GPG-KEY-dojo
+mkdir -p /root/sealed /root/tampered
+cp "$DOJO_REPO"/katana-2.0-1.noarch.rpm /root/sealed/
+rpmsign --quiet --define '_gpg_name sensei@dojo.example' --addsign /root/sealed/katana-2.0-1.noarch.rpm >/dev/null 2>&1
+cp /root/sealed/katana-2.0-1.noarch.rpm /root/tampered/
+size=$(stat -c %s /root/tampered/katana-2.0-1.noarch.rpm)
+printf '\xff' | dd of=/root/tampered/katana-2.0-1.noarch.rpm bs=1 seek=$((size - 64)) conv=notrunc status=none
+rpm --import /root/RPM-GPG-KEY-dojo
 
 echo "Dojo ready"

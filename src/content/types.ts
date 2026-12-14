@@ -6,7 +6,8 @@ export type Topic =
   | "transaction-history"
   | "repository-metadata"
   | "scriptlets"
-  | "verification";
+  | "verification"
+  | "signatures";
 
 /** Easiest first. A Run unlocks topics in this order. */
 export const TOPIC_ORDER: readonly Topic[] = [
@@ -18,6 +19,7 @@ export const TOPIC_ORDER: readonly Topic[] = [
   "repository-metadata",
   "scriptlets",
   "verification",
+  "signatures",
 ];
 
 export const TOPIC_LABEL: Record<Topic, { en: string; ja: string }> = {
@@ -29,6 +31,7 @@ export const TOPIC_LABEL: Record<Topic, { en: string; ja: string }> = {
   "repository-metadata": { en: "Repository metadata", ja: "倉庫" },
   scriptlets: { en: "Scriptlets", ja: "呪文" },
   verification: { en: "Verification", ja: "検証" },
+  signatures: { en: "Signatures", ja: "署名" },
 };
 
 /**
@@ -45,8 +48,8 @@ export interface Evidence {
 interface ChallengeBase {
   id: string;
   topic: Topic;
-  /** 1 = easy (used for the first Challenges of a Run), 3 = hard. */
-  tier: 1 | 2 | 3;
+  /** 1 = easy (used for the first Challenges of a Run), 3 = hard, 4 = real distro packages (late in a Run). */
+  tier: 1 | 2 | 3 | 4;
   /** The Technique being taught, e.g. "rpm -qf". */
   technique: string;
   /** One-line explanation shown in the Review scroll. */
@@ -62,6 +65,11 @@ export interface WhichTechniqueChallenge extends ChallengeBase {
   prompt: string;
   answer: string;
   decoys: [string, string, string];
+  /**
+   * Typing Challenge (書道 shodō): commands accepted when typed. Each must equal the command of a Capture
+   * with the same exit code on both distros. Short-flag order and spacing are normalised when matching.
+   */
+  accepts?: string[];
 }
 
 /** True/false. Swipe right = 真 (true), left = 嘘 (false). */
@@ -81,6 +89,16 @@ export interface ScrollChallenge extends ChallengeBase {
 }
 
 export type Challenge = WhichTechniqueChallenge | SwipeChallenge | ScrollChallenge;
+
+/** A Boss made of 2–3 linked Challenges investigating one event on the Dojo (事件 jiken). */
+export interface Incident {
+  id: string;
+  name: string;
+  nameJa: string;
+  romaji?: string;
+  /** Challenge ids, in investigation order. */
+  steps: string[];
+}
 
 /** Captures shown in the Review scroll to demonstrate a Technique, with fuller output. */
 export interface Example {
@@ -130,3 +148,54 @@ export const LIMITS = {
   scrollLines: 6,
   scrollCols: 40,
 } as const;
+
+/** One step of a Diagnosis: pick the command to run next. Every option is a Capture; all are shown when chosen. */
+export interface DiagnosisStep {
+  prompt: string;
+  /** Capture id of the right command. Its output must be identical on both distros (ADR 0001). */
+  answer: string;
+  /** Capture ids of 2–3 other commands; their real output is shown too, labelled per distro when it differs. */
+  decoys: string[];
+  /** Proof that the right command's output reveals what this step claims. */
+  evidence: Evidence[];
+  /** One line shown after the step: what the output tells you. */
+  finding: string;
+}
+
+/** Diagnosis (診断 shindan): a symptom-first investigation, a mode of its own (ADR 0005). */
+export interface Diagnosis {
+  id: string;
+  name: string;
+  nameJa: string;
+  romaji: string;
+  /** What the player sees going wrong, before any command is run. */
+  symptom: string;
+  steps: DiagnosisStep[];
+  /** The final question: which root cause do the outputs prove? */
+  rootCause: { prompt: string; answer: string; decoys: [string, string, string]; evidence: Evidence[] };
+  explanation: string;
+}
+
+/** Evidence that must hold on one distro only (Two schools, ADR 0006). */
+export interface SchoolMark {
+  exitCode?: number;
+  /** Each must appear in this distro's output and must NOT appear in the other distro's output. */
+  shows: string[];
+}
+
+/**
+ * Two schools (二つの流派 futatsu no ryūha): where Fedora (dnf5/rpm 6) and AlmaLinux (dnf4/rpm 4) differ.
+ * The only content allowed to teach a difference (ADR 0006 amends ADR 0001).
+ */
+export interface SchoolsChallenge {
+  id: string;
+  capture: string;
+  /** Which distro's output is displayed, or null to show none (the prompt describes it). */
+  shown: Distro | null;
+  prompt: string;
+  answer: string;
+  decoys: string[];
+  fedora: SchoolMark;
+  alma: SchoolMark;
+  explanation: string;
+}

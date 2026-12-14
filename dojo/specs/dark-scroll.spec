@@ -8,6 +8,7 @@ BuildArch:      noarch
 Requires:       shuriken
 Conflicts:      dojo-scroll
 Provides:       forbidden-technique = %{version}
+Packager:       Hell Clan <clan@dojo.example>
 
 %description
 Do not install. Inspect first.

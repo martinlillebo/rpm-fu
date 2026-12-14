@@ -4,7 +4,7 @@ import type { Example } from "./types.ts";
 // Shown when the player opens a card in the Review scroll.
 export const EXAMPLES: Example[] = [
   // Package contents
-  { technique: "rpm -qf", captures: ["ex-qf-many", "ex-qif"], note: "One owner per path. Add -i to see the owner's full Header." },
+  { technique: "rpm -qf", captures: ["ex-qf-many", "ex-qif", "ex-qf-unowned"], note: "One owner per path, or 'not owned by any package'. -i shows the full Header." },
   { technique: "rpm -ql", captures: ["ex-qlv"], note: "-v adds ls -l style detail: mode, owner, size, mtime." },
   { technique: "rpm -qc", captures: ["ex-qcv"], note: "Only %config files. -v shows their recorded mode and size." },
   { technique: "rpm -qlp", captures: ["ex-qlpv-dark"], note: "Inspect a package file's contents without installing it." },
@@ -29,6 +29,9 @@ export const EXAMPLES: Example[] = [
   { technique: "rpm -q --whatrequires", captures: ["whatrequires-katana", "whatrequires-shuriken"], note: "Direct dependents only, matched by capability name." },
   { technique: "rpm -q --whatprovides", captures: ["ex-whatprovides-many"], note: "Capabilities and file paths both resolve to a package." },
   { technique: "rpm -q --recommends", captures: ["ex-weak-katana"], note: "Weak dependencies: Recommends, Suggests, Supplements, Enhances." },
+  { technique: "rpm -q --whatsupplements", captures: ["whatsupplements-katana", "ex-weak-ninja-polish"], note: "Reverse weak deps: ninja-polish says 'Supplements: katana'." },
+  { technique: "rpm -q --whatrecommends", captures: ["whatrecommends-whetstone"], note: "The reverse of --recommends: who recommends whetstone?" },
+  { technique: "dnf repoquery --whatsupplements", captures: ["repoquery-whatsupplements-katana", "repoquery-whatrecommends-whetstone"], note: "The same reverse weak deps, asked of the repositories." },
   { technique: "rpm -qp --conflicts", captures: ["conflicts-dark-p", "conflicts-katana"], note: "Packages that refuse to be installed alongside each other." },
   { technique: "rpm -q --obsoletes", captures: ["obsoletes-dojo-scroll"], note: "dojo-scroll replaces any old-scroll older than 1.0." },
 
@@ -45,6 +48,9 @@ export const EXAMPLES: Example[] = [
   { technique: "dnf repoquery --requires", captures: ["repoquery-requires-dark"], note: "Dependencies of a package in the repositories." },
   { technique: "dnf repoquery --whatrequires", captures: ["repoquery-whatrequires-shuriken"], note: "Every package in the repositories that needs shuriken." },
   { technique: "dnf repoquery --installed", captures: ["ex-repoquery-installed-whatrequires"], note: "repoquery flags, limited to installed packages." },
+  { technique: "dnf download", captures: ["dnf-download-dark", "ex-qlp-downloaded"], note: "Saves the .rpm without installing it. Then inspect it with rpm -qp." },
+  { technique: "dnf repoquery --location", captures: ["repoquery-location-dark"], note: "Where the .rpm would be downloaded from." },
+  { technique: "rpm2cpio", captures: ["rpm2cpio-dark"], note: "Lists the payload of a .rpm file. Nothing is installed." },
   { technique: "dnf search", captures: ["search-smoke"], note: "Matches names and summaries. dnf4 and dnf5 differ in layout." },
 
   // Scriptlets
@@ -55,5 +61,13 @@ export const EXAMPLES: Example[] = [
   // Verification
   { technique: "rpm -V", captures: ["ex-verify-verbose", "verify-three"], note: "-v also lists unchanged files: dots mean 'matches'." },
   { technique: "rpm -Va", captures: ["ex-verify-all"], note: "Every package. Real systems show some expected config changes." },
-  { technique: "rpm -K", captures: ["ex-checksig-verbose"], note: "Digests and signatures of a .rpm file. Dojo packages are unsigned." },
+  { technique: "rpm -q gpg-pubkey", captures: ["q-gpg-pubkey-summary", "ex-gpg-pubkey-qi"], note: "rpm 6 names keys by full fingerprint, rpm 4 by short key ID." },
+  { technique: "gpgcheck", captures: ["ex-dojo-repo"], note: "gpgcheck=1 makes dnf refuse unsigned or untrusted packages from the repo." },
+  { technique: "rpm -qa", captures: ["qa-grep-katana", "qa-pattern-ninja"], note: "Pipe to grep, or give a quoted glob pattern." },
+  { technique: "rpm -qd", captures: ["qd-dummy", "qL-dummy", "qd-shuriken"], note: "%doc files only; licenses are listed by -qL. shuriken has no docs: no output, exit 0." },
+  { technique: "rpm -qs", captures: ["qs-shuriken"], note: "State recorded at install time, not a fresh disk check." },
+  { technique: "rpm -qpR", captures: ["qpR-dark"], note: "Requires of a .rpm file, including automatic ones like /bin/sh." },
+  { technique: "rpm -e --test", captures: ["erase-test-shuriken", "erase-test-nodeps-shuriken"], note: "--test checks only. --nodeps skips the check; the breakage stays." },
+  { technique: "rpm -U --test", captures: ["upgrade-test-dark", "upgrade-test-katana-same"], note: "A dry run: dependency and conflict checks, nothing installed." },
+  { technique: "rpm -K", captures: ["ex-checksig-verbose", "ex-checksig-sealed-verbose", "ex-checksig-tampered-verbose"], note: "Unsigned: digests only. Sealed: signature line. Tampered: BAD digests, exit 1." },
 ];

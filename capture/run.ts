@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import type { Capture, CaptureFile, CaptureResult, Distro } from "../src/content/types.ts";
@@ -9,10 +9,17 @@ import { CAPTURES } from "./commands.ts";
 const run = promisify(execFile);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-export const IMAGES: Record<Distro, string> = {
+export const PINNED_IMAGES: Record<Distro, string> = {
   fedora: "registry.fedoraproject.org/fedora:45",
   alma: "quay.io/almalinuxorg/almalinux:10.3",
 };
+
+// Overrides for the drift alarm (.github/workflows/drift.yml); normal captures use the pinned images.
+export const IMAGES: Record<Distro, string> = {
+  fedora: process.env.RPMFU_FEDORA_IMAGE || PINNED_IMAGES.fedora,
+  alma: process.env.RPMFU_ALMA_IMAGE || PINNED_IMAGES.alma,
+};
+const OUTPUT = process.env.RPMFU_CAPTURES_OUT ? resolve(process.env.RPMFU_CAPTURES_OUT) : join(root, "src/content/captures.json");
 
 async function sh(args: string[]): Promise<CaptureResult> {
   try {
@@ -67,8 +74,8 @@ async function main() {
     versions: { fedora: { rpm: fedora.rpm, dnf: fedora.dnf }, alma: { rpm: alma.rpm, dnf: alma.dnf } },
     captures,
   };
-  writeFileSync(join(root, "src/content/captures.json"), JSON.stringify(file, null, 2) + "\n");
-  console.error(`Wrote ${Object.keys(captures).length} captures to src/content/captures.json`);
+  writeFileSync(OUTPUT, JSON.stringify(file, null, 2) + "\n");
+  console.error(`Wrote ${Object.keys(captures).length} captures to ${OUTPUT} (${IMAGES.fedora}, ${IMAGES.alma})`);
 }
 
 await main();
