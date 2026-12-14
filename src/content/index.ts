@@ -12,7 +12,7 @@ export function getCapture(id: string): Capture | undefined {
 export function displayOutput(id: string): { command: string; output: string } {
   const c = getCapture(id);
   if (!c) throw new Error(`Unknown capture: ${id}`);
-  return { command: c.command, output: c.fedora.stdout.replace(/\n$/, "") };
+  return { command: c.command, output: c.fedora.stdout.replace(/\s+$/, "") };
 }
 
 export function allChallenges(): Challenge[] {
