@@ -23,10 +23,7 @@ import { quizCard, quizPool } from "../game/quiz.ts";
 import { startAttract } from "./screens/attract.ts";
 import { buildContinue } from "./screens/continue.ts";
 import { buildHighScoreTable, buildNameEntry } from "./screens/highScores.ts";
-import { startVersus } from "./screens/versus.ts";
 import { buildCredits } from "./screens/credits.ts";
-import { buildDiagnosis } from "./screens/diagnosis.ts";
-import { buildSchools } from "./screens/schools.ts";
 import { PROVERBS, konamiKey, mentorHint, mentorVisits, type KonamiInput } from "./tributes.ts";
 import { pick } from "../game/rng.ts";
 import { playImpact } from "./app/impact.ts";
@@ -36,7 +33,7 @@ import { Toast } from "./app/toast.ts";
 import { TuxMode } from "./app/tuxMode.ts";
 import { vsIntro } from "./app/vsIntro.ts";
 
-type Screen = "title" | "fight" | "over" | "collection" | "credits" | "diagnosis" | "schools" | "attract" | "continue" | "names" | "versus";
+type Screen = "title" | "fight" | "over" | "collection" | "credits" | "attract" | "continue" | "names";
 /** Practice mode (稽古 keiko) focus, or null for a normal Run. */
 type PracticeFocus = "all" | "weak" | null;
 
@@ -120,9 +117,6 @@ export class App {
         onPractice: (weak) => this.#startRun(weak ? "weak" : "all"),
         onCollection: () => this.#showCollection(() => this.#showTitle()),
         onCredits: () => this.#showCredits(),
-        onDiagnosis: () => this.#showMode("diagnosis"),
-        onSchools: () => this.#showMode("schools"),
-        onVersus: () => this.#showVersus(),
         onSwipe: (dir) => this.#konamiInput(dir),
         onTap: () => {
           const input = this.#tux.tapInput();
@@ -151,14 +145,6 @@ export class App {
     const demo = startAttract(pool, Math.random, () => this.#showTitle());
     this.#setScreen("attract", demo.el);
     this.#modalStop = demo.stop;
-  }
-
-  #showVersus(): void {
-    this.#sfx.unlock();
-    const vs = startVersus(quizPool(allChallenges(), 3), Math.random, () => this.#showTitle());
-    this.#setScreen("versus", vs.el);
-    this.#modalStop = vs.stop;
-    this.#modalKey = (e) => vs.key(e.key);
   }
 
   /** Continue (コンティニュー) after the final Hit; once per Run (RULES.continue.perRun). */
@@ -192,13 +178,6 @@ export class App {
   /** Weak spots that still have a Challenge in the game; stale Techniques are ignored. */
   #weakSpotCount(): number {
     return new Set(this.#weakPool().map((c) => c.technique)).size;
-  }
-
-  /** Diagnosis and Two schools: separate modes that never touch a Run. */
-  #showMode(mode: "diagnosis" | "schools"): void {
-    const el = (mode === "diagnosis" ? buildDiagnosis : buildSchools)(() => this.#showTitle());
-    this.#setScreen(mode, el);
-    el.scrollTop = 0;
   }
 
   #showCredits(): void {
@@ -524,13 +503,6 @@ export class App {
       return;
     }
     const onButton = e.target instanceof HTMLButtonElement;
-    if (this.#screen === "diagnosis" || this.#screen === "schools") {
-      if (k === "Escape") {
-        e.preventDefault();
-        this.#showTitle();
-      }
-      return;
-    }
     if (this.#screen === "credits") {
       if (k === "Escape" || (confirmKey(k) && !onButton)) {
         e.preventDefault();

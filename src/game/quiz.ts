@@ -2,7 +2,7 @@ import type { Challenge } from "../content/index.ts";
 import { shuffle, type Rng } from "./rng.ts";
 import { SWIPE_LABEL, promptOf } from "./run.ts";
 
-/** A Challenge as plain buttons, for the side modes (Attract mode, Continue, Versus). Scroll Challenges are left out. */
+/** A Challenge as plain buttons, for the side modes (Attract mode, Continue). Scroll Challenges are left out. */
 export interface QuizCard {
   challenge: Challenge;
   prompt: string;

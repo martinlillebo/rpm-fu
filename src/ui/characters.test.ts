@@ -14,6 +14,14 @@ describe("character art", () => {
     for (let i = 0; i < 200; i++) expect(ninjaLook(i).headgear).not.toBe(ninjaLook(i + 1).headgear);
   });
 
+  it("about 1 in 4 Enemies holds the Emacs-swirl star instead of kunai", () => {
+    const looks = Array.from({ length: 400 }, (_, i) => ninjaLook(i));
+    const stars = looks.filter((l) => l.emacsStar && !l.katana).length;
+    expect(stars).toBeGreaterThan(60);
+    expect(stars).toBeLessThan(140);
+    expect(ninjaSvg(looks.find((l) => l.emacsStar && !l.katana))).toContain("emacs-star");
+  });
+
   it.each([0, 1, 2, 3, 5, 7])("ninja SVG for index %i", (i) => {
     expect(ninjaSvg(ninjaLook(i))).toMatchSnapshot();
   });

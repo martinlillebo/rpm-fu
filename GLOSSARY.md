@@ -123,24 +123,6 @@ _Avoid_: Extra life, revive
 The self-playing demo that starts after ~20s idle on the title screen: it answers a few Challenges correctly with explanations, loops, and any input returns to the title. Records nothing. Shown as デモ (*demo*).
 _Avoid_: Demo mode, screensaver, tutorial
 
-**Versus**:
-Two players on one device: each half of the screen answers the same Challenge, the first answer decides the point (correct takes it, wrong gives it away), first to 3 wins. Affects no high score or Technique collection. Shown as 対戦 (*taisen*); the players are 東 (*higashi*, bottom) and 西 (*nishi*, top), as in sumo.
-_Avoid_: Multiplayer, PvP, 2P mode
-
-**Diagnosis**:
-A separate mode that starts from a symptom; the player picks which command to run next from 3–4 Captures, sees its real output, and finally names the root cause. Shown as 診断 (*shindan*). See ADR 0005.
-_Avoid_: Troubleshooting quiz, Incident (an Incident is a Boss inside a Run)
-
-**Symptom**:
-What goes wrong at the start of a Diagnosis, before any command is run (症状 *shōjō*).
-
-**Root cause**:
-The final answer of a Diagnosis, proven by the Captures of its steps.
-
-**Two schools**:
-A separate mode that teaches where Fedora (dnf5/rpm 6) and AlmaLinux (dnf4/rpm 4) output differs. Shown as 二つの流派 (*futatsu no ryūha*). The only content exempt from the overlap rule (ADR 0006).
-_Avoid_: Distro quiz, versions mode
-
 ## Progress
 
 **High-score table**:

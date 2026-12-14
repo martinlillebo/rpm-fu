@@ -1,5 +1,7 @@
 # Two schools: a scoped exception to ADR 0001
 
+**Status: Superseded/withdrawn (2026-12-14): mode removed.**
+
 Amends ADR 0001. Two schools (二つの流派 *futatsu no ryūha*) is a separate mode that teaches where Fedora (dnf5, rpm 6) and AlmaLinux (dnf4, rpm 4) **differ**: dnf history format and options, `rpm -Kv` key fingerprint vs key ID, `rpm -qi` label width, dnf5 vs dnf4 command names. Sysadmins meet both, and the differences are what break scripts.
 
 ## Scope of the exception

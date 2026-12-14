@@ -6,9 +6,7 @@ const DNF_SUBCOMMANDS = new Set(["history", "repoquery", "provides", "info", "se
 export const KNOWN_PACKAGES = new Set([
   "dark-scroll",
   "dojo-scroll",
-  "ink-stone",
   "katana",
-  "lantern",
   "ninja-polish",
   "shuriken",
   "smoke-bomb",

@@ -1,5 +1,7 @@
 # Diagnosis is a separate mode, not an Incident variant
 
+**Status: Superseded/withdrawn (2026-12-14): mode removed.**
+
 Diagnosis (診断 *shindan*) starts from a symptom ("sshd won't start") and the player picks which command to run next. Every option, right or wrong, is a Capture, and its real output is shown when chosen. A wrong command costs a Hit and 15 s, then the player picks again. After 2–3 steps the player names the root cause. Content lives in `src/content/diagnoses.ts`; the broken states are planted by `dojo/setup.sh`, and every command is read-only.
 
 It is a mode of its own, selectable from the title screen, and not an Incident variant inside a Run.

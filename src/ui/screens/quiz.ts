@@ -10,7 +10,7 @@ export interface QuizView {
   showExplanation(): void;
 }
 
-/** A Challenge as a prompt and option buttons, used by Attract mode, Continue and Versus. */
+/** A Challenge as a prompt and option buttons, used by Attract mode and Continue. */
 export function buildQuiz(card: QuizCard, onPick: ((i: number) => void) | null, keys?: readonly string[]): QuizView {
   const buttons = card.options.map((o, i) =>
     h(

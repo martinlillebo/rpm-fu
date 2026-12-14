@@ -1,6 +1,4 @@
 import { CHALLENGES } from "../src/content/challenges.ts";
-import { DIAGNOSES } from "../src/content/diagnoses.ts";
-import { SCHOOLS } from "../src/content/schools.ts";
 import { TOPIC_ORDER } from "../src/content/types.ts";
 
 const esc = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -22,18 +20,6 @@ for (const topic of TOPIC_ORDER) {
     out.push(`| ${c.tier} | ${c.format}${shown} | ${esc(prompt)} | ${correct} | ${wrong} | ${esc(c.explanation)} |`);
   }
   out.push("");
-}
-out.push("## Diagnosis (診断 shindan)", "", "| Case | Step | Right command | Other commands | Finding |", "|---|---|---|---|---|");
-for (const d of DIAGNOSES) {
-  d.steps.forEach((s, i) =>
-    out.push(`| ${esc(d.name)}: ${esc(d.symptom)} | ${i + 1}. ${esc(s.prompt)} | ${code(s.answer)} | ${s.decoys.map(code).join("<br>")} | ${esc(s.finding)} |`),
-  );
-  out.push(`| ${esc(d.name)} | Root cause | ${esc(d.rootCause.answer)} | ${d.rootCause.decoys.map(esc).join("<br>")} | ${esc(d.explanation)} |`);
-}
-out.push("", "## Two schools (二つの流派 futatsu no ryūha)", "", "| Prompt | Capture (shown) | Correct | Wrong | Fedora shows | AlmaLinux shows |", "|---|---|---|---|---|---|");
-for (const c of SCHOOLS) {
-  const mark = (m: { exitCode?: number; shows: string[] }) => [...(m.exitCode !== undefined ? [`exit ${m.exitCode}`] : []), ...m.shows.map(code)].join("<br>");
-  out.push(`| ${esc(c.prompt)} | ${code(c.capture)} (${c.shown ?? "none"}) | ${esc(c.answer)} | ${c.decoys.map(esc).join("<br>")} | ${mark(c.fedora)} | ${mark(c.alma)} |`);
 }
 out.push("");
 console.log(out.join("\n"));

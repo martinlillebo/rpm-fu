@@ -1,10 +1,8 @@
 import capturesFile from "./captures.json" with { type: "json" };
 import { CHALLENGES } from "./challenges.ts";
 import { EXAMPLES } from "./examples.ts";
-import { DIAGNOSES } from "./diagnoses.ts";
 import { INCIDENTS } from "./incidents.ts";
-import { SCHOOLS } from "./schools.ts";
-import type { Capture, CaptureFile, CaptureResult, Challenge, Diagnosis, Distro, ExampleView, Incident, SchoolsChallenge } from "./types.ts";
+import type { Capture, CaptureFile, CaptureResult, Challenge, ExampleView, Incident } from "./types.ts";
 
 const file = capturesFile as CaptureFile;
 
@@ -39,39 +37,7 @@ function shownText(r: CaptureResult): string {
   return r.exitCode !== 0 ? r.stderr.replace(/\s+$/, "") : "";
 }
 
-export function allDiagnoses(): Diagnosis[] {
-  return DIAGNOSES;
-}
-
-export function allSchools(): SchoolsChallenge[] {
-  return SCHOOLS;
-}
-
 export { DISTRO_LABEL };
-
-/** Output of one Capture as shown in Diagnosis: one entry when both distros agree, else one per distro, labelled. */
-export function captureRun(id: string): ExampleView["runs"][number] {
-  const c = getCapture(id);
-  if (!c) throw new Error(`Unknown capture: ${id}`);
-  const fedora = shownText(c.fedora);
-  const alma = shownText(c.alma);
-  const outputs =
-    fedora === alma && c.fedora.exitCode === c.alma.exitCode
-      ? [{ label: null, text: fedora, exitCode: c.fedora.exitCode }]
-      : [
-          { label: DISTRO_LABEL.fedora, text: fedora, exitCode: c.fedora.exitCode },
-          { label: DISTRO_LABEL.alma, text: alma, exitCode: c.alma.exitCode },
-        ];
-  return { command: c.command, outputs };
-}
-
-/** What one distro printed (stdout, or stderr when stdout is empty). */
-export function distroOutput(id: string, d: Distro): string {
-  const c = getCapture(id);
-  if (!c) throw new Error(`Unknown capture: ${id}`);
-  const r = c[d];
-  return (r.stdout.replace(/\s+$/, "") || r.stderr.replace(/\s+$/, ""));
-}
 
 /** The Example for a Technique, for the Review scroll. */
 export function getExample(technique: string): ExampleView | undefined {

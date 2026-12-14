@@ -1,15 +1,13 @@
 /* Styles per area. The layer order below is the cascade order: a later layer wins over an earlier one. */
-@layer base, scenery, fighters, screens, fight, overlays, tributes, vs, modes, responsive, reduced-motion;
+@layer base, scenery, fighters, screens, fight, overlays, tributes, vs, responsive, reduced-motion;
 
 @import "./styles/base.css";
 @import "./styles/scenery.css";
 @import "./styles/fighters.css";
 @import "./styles/screens.css";
-@import "./styles/modes.css";
 @import "./styles/fight.css";
 @import "./styles/overlays.css";
 @import "./styles/tributes.css";
 @import "./styles/vs.css";
-@import "./styles/modes.css";
 @import "./styles/responsive.css";
 @import "./styles/reduced-motion.css";

@@ -16,10 +16,27 @@ const kunaiAt = (x: number, y: number, dx: number, dy: number, size: number) => 
     <path d="M${at(4 * k, 0)} L${at(7 * k, 3.4 * k)} L${at(17 * k, 0)} Z" fill="var(--steel-shade)"/>`;
 };
 
-const kunai = (s: Skeleton, size: number) => {
+/** A four-bladed throwing star with a purple hub and a white swirl: evokes the Emacs "E" (original design, ADR 0002). */
+const emacsStarAt = (x: number, y: number, size: number) => {
+  const k = size / 10;
+  const n = (v: number) => v.toFixed(1);
+  const blades = [0, 90, 180, 270]
+    .map((a) => `<path d="M${n(-3.4 * k)} 0 L0 ${n(-13 * k)} L${n(3.4 * k)} 0 Z" transform="rotate(${a + 20})" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>`)
+    .join("");
+  return `<g class="emacs-star" transform="translate(${n(x)} ${n(y)})">${blades}
+    <circle r="${n(6.4 * k)}" fill="#7f5ab6" stroke="var(--ink)" stroke-width="1.4"/>
+    <path d="M${n(3.2 * k)} ${n(-3.4 * k)} C${n(-1 * k)} ${n(-4.6 * k)} ${n(-4.4 * k)} ${n(-2.6 * k)} ${n(-1 * k)} ${n(-0.6 * k)} C${n(2 * k)} ${n(0.8 * k)} ${n(-4 * k)} ${n(1.6 * k)} ${n(-1.6 * k)} ${n(3.2 * k)} C${n(0 * k)} ${n(4.2 * k)} ${n(2.4 * k)} ${n(3.6 * k)} ${n(3.4 * k)} ${n(2.6 * k)}" fill="none" stroke="#fff" stroke-width="${n(1.5 * k)}" stroke-linecap="round"/>
+  </g>`;
+};
+
+/** What a katana-less Enemy holds at (x, y): a kunai along (dx, dy), or the Emacs-swirl star. */
+const weaponAt = (v: NinjaLook, x: number, y: number, dx: number, dy: number, size: number) =>
+  v.emacsStar ? emacsStarAt(x + dx * 6, y + dy * 6, size) : kunaiAt(x, y, dx, dy, size);
+
+const kunai = (v: NinjaLook, s: Skeleton, size: number) => {
   const [x, y] = last(s.armF);
   const [dx, dy] = dir(s.armF);
-  return kunaiAt(x, y, dx, dy, size);
+  return weaponAt(v, x, y, dx, dy, size);
 };
 
 const glowEyes = (x: number, y: number, r: number) =>
@@ -256,7 +273,7 @@ function baseBuild(v: NinjaLook): Build {
     front: (s) => {
       const f = s.armF;
       const g = v.guards ? guard(f[f.length - 2]!, last(f)) : "";
-      return `${g}${v.katana ? "" : kunai(s, 10)}`;
+      return `${g}${v.katana ? "" : kunai(v, s, 10)}`;
     },
   };
 }
@@ -286,7 +303,7 @@ function ninjaStance(v: NinjaLook): string {
   ${v.guards ? guard([92, 40], [100, 22]) + guard([34, 62], [16, 58]) : ""}
   ${dot([30, 155], 5, "var(--ink)")}${dot([104, 155], 5, "var(--ink)")}
   ${dot([16, 58], 4.5, hand)}${dot([100, 22], 4.5, hand)}
-  ${v.katana ? "" : `${kunaiAt(16, 58, -0.97, -0.22, 9)}${kunaiAt(100, 22, 0.22, -0.97, 9)}`}
+  ${v.katana ? "" : `${weaponAt(v, 16, 58, -0.97, -0.22, 9)}${weaponAt(v, 100, 22, 0.22, -0.97, 9)}`}
   <g transform="translate(124 0) scale(-1 1)">${HEADS[v.headgear](62, 28, 14)}</g>`;
 }
 

@@ -56,12 +56,6 @@ export const RULES = {
     size: 10,
     initials: 3,
   },
-  /** Versus (対戦 taisen): two players on one device. */
-  versus: {
-    /** First to this many points wins (best of 2 × target − 1). */
-    target: 3,
-    timeLimitMs: 12_000,
-  },
   scoring: {
     correct: 100,
     boss: 500,

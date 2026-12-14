@@ -7,12 +7,6 @@ export interface TitleHandlers {
   onPractice(weakOnly: boolean): void;
   onCollection(): void;
   onCredits(): void;
-  /** Diagnosis (診断 shindan) mode, ADR 0005. */
-  onDiagnosis(): void;
-  /** Two schools (二つの流派 futatsu no ryūha) mode, ADR 0006. */
-  onSchools(): void;
-  /** Versus (対戦 taisen): two players on one device. */
-  onVersus?(): void;
   /** A swipe on the title screen (Konami code on touch screens). */
   onSwipe(dir: "up" | "down" | "left" | "right"): void;
   /** A tap on the title screen; returns true if the Konami code consumed it as B or A. */
@@ -92,9 +86,6 @@ export function buildTitle(highScore: number, weakSpotCount: number, handlers: T
       side("PRACTICE · ALL", "稽古", () => handlers.onPractice(false)),
       side(`PRACTICE · WEAK SPOTS (${weakSpotCount})`, "稽古", () => handlers.onPractice(true), weakSpotCount === 0),
       side("COLLECTION", "目録", () => handlers.onCollection()),
-      handlers.onVersus ? side("2P VERSUS", "対戦", () => handlers.onVersus?.()) : null,
-      side("DIAGNOSIS", "診断", () => handlers.onDiagnosis()),
-      side("TWO SCHOOLS · FEDORA VS ALMA", "二つの流派", () => handlers.onSchools()),
       side("CREDITS", "謝辞", () => handlers.onCredits()),
     ),
     h("p", { class: "keys", text: "TAP · SWIPE · KEYS 1–4 · ← →" }),

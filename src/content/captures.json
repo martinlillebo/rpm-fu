@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:10:50.748Z",
+  "generatedAt": "2026-12-14T21:36:28.400Z",
   "images": {
     "fedora": "registry.fedoraproject.org/fedora:45",
     "alma": "quay.io/almalinuxorg/almalinux:10.3"
@@ -542,7 +542,7 @@
         "exitCode": 0
       },
       "alma": {
-        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     8 | -y -q remove whetstone   | 2026-12-14 21:10 | Removed        |    1   \n     7 | -y -q install dojo-scrol | 2026-12-14 21:10 | Install        |    1   \n     6 | -y -q upgrade katana     | 2026-12-14 21:10 | Upgrade        |    1 EE\n     5 | -y -q install smoke-bomb | 2026-12-14 21:10 | Install        |    1 EE\n     4 | -y -q install katana-1.0 | 2026-12-14 21:10 | Install        |    3 EE\n     3 | -y -q install rpm-build  | 2026-12-14 21:10 | Install        |   59 EE\n     2 | reinstall -y --installro | 2026-11-16 17:33 | R              |    2   \n     1 | install -y --installroot | 2026-11-16 17:33 | Install        |  136 EE\n",
+        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     8 | -y -q remove whetstone   | 2026-12-14 21:35 | Removed        |    1   \n     7 | -y -q install dojo-scrol | 2026-12-14 21:35 | Install        |    1   \n     6 | -y -q upgrade katana     | 2026-12-14 21:35 | Upgrade        |    1 EE\n     5 | -y -q install smoke-bomb | 2026-12-14 21:35 | Install        |    1 EE\n     4 | -y -q install katana-1.0 | 2026-12-14 21:35 | Install        |    3 EE\n     3 | -y -q install rpm-build  | 2026-12-14 21:35 | Install        |   59 EE\n     2 | reinstall -y --installro | 2026-11-16 17:33 | R              |    2   \n     1 | install -y --installroot | 2026-11-16 17:33 | Install        |  136 EE\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -556,7 +556,7 @@
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Transaction ID : 8\nBegin time     : Mon Dec 14 21:10:11 2026\nBegin rpmdb    : 711dfa0b810cd30bd1113f34f0e0521c3bfdd87d964e99a055c1fe22cbe19030\nEnd time       : Mon Dec 14 21:10:11 2026 (0 seconds)\nEnd rpmdb      : effe66a6780ea4cfa7a27b421408d8e3721b9cba9dac1aa344da5b382f9b87ce **\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q remove whetstone\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Removed whetstone-1.0-1.noarch @@System\n",
+        "stdout": "Transaction ID : 8\nBegin time     : Mon Dec 14 21:35:49 2026\nBegin rpmdb    : 711dfa0b810cd30bd1113f34f0e0521c3bfdd87d964e99a055c1fe22cbe19030\nEnd time       : Mon Dec 14 21:35:49 2026 (0 seconds)\nEnd rpmdb      : effe66a6780ea4cfa7a27b421408d8e3721b9cba9dac1aa344da5b382f9b87ce **\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q remove whetstone\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Removed whetstone-1.0-1.noarch @@System\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -570,7 +570,7 @@
         "exitCode": 1
       },
       "alma": {
-        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     6 | -y -q upgrade katana     | 2026-12-14 21:10 | Upgrade        |    1 E<\n     4 | -y -q install katana-1.0 | 2026-12-14 21:10 | Install        |    3 >E\n",
+        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     6 | -y -q upgrade katana     | 2026-12-14 21:35 | Upgrade        |    1 E<\n     4 | -y -q install katana-1.0 | 2026-12-14 21:35 | Install        |    3 >E\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -584,7 +584,7 @@
         "exitCode": 1
       },
       "alma": {
-        "stdout": "Transaction ID : 6\nBegin time     : Mon Dec 14 21:10:10 2026\nBegin rpmdb    : a79ce6b2265ccb2d48d19cc974c0a343e90b589b0dca233b6ef05ad8dccd5c50 **\nEnd time       : Mon Dec 14 21:10:10 2026 (0 seconds)\nEnd rpmdb      : e69d73dd02bb0ef1bd69ad3dd261dbd76b658027a86274621117023d1fcde444\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q upgrade katana\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Upgrade  katana-2.0-1.noarch @dojo\n    Upgraded katana-1.0-1.noarch @@System\nScriptlet output:\n   1 The blade is drawn.\n   2 smoke-bomb senses a katana\n-------------------------------------------------------------------------------\nTransaction ID : 4\nBegin time     : Mon Dec 14 21:10:09 2026\nBegin rpmdb    : 550683d479501addf2f3c8edcd3c5e267dd18f7a05a1a9770e17ea5540fe95c5\nEnd time       : Mon Dec 14 21:10:09 2026 (0 seconds)\nEnd rpmdb      : 2f4e81d94cb6e99987e516650ae4021d7ce4912f3c3e02202901eb9cbaf1845e **\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q install katana-1.0\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Install katana-1.0-1.noarch    @dojo\n    Install shuriken-1.0-1.noarch  @dojo\n    Install whetstone-1.0-1.noarch @dojo\nScriptlet output:\n   1 The blade is drawn.\n",
+        "stdout": "Transaction ID : 6\nBegin time     : Mon Dec 14 21:35:48 2026\nBegin rpmdb    : a79ce6b2265ccb2d48d19cc974c0a343e90b589b0dca233b6ef05ad8dccd5c50 **\nEnd time       : Mon Dec 14 21:35:48 2026 (0 seconds)\nEnd rpmdb      : e69d73dd02bb0ef1bd69ad3dd261dbd76b658027a86274621117023d1fcde444\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q upgrade katana\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Upgrade  katana-2.0-1.noarch @dojo\n    Upgraded katana-1.0-1.noarch @@System\nScriptlet output:\n   1 The blade is drawn.\n   2 smoke-bomb senses a katana\n-------------------------------------------------------------------------------\nTransaction ID : 4\nBegin time     : Mon Dec 14 21:35:47 2026\nBegin rpmdb    : 550683d479501addf2f3c8edcd3c5e267dd18f7a05a1a9770e17ea5540fe95c5\nEnd time       : Mon Dec 14 21:35:48 2026 (1 seconds)\nEnd rpmdb      : 2f4e81d94cb6e99987e516650ae4021d7ce4912f3c3e02202901eb9cbaf1845e **\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q install katana-1.0\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Install katana-1.0-1.noarch    @dojo\n    Install shuriken-1.0-1.noarch  @dojo\n    Install whetstone-1.0-1.noarch @dojo\nScriptlet output:\n   1 The blade is drawn.\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -612,7 +612,7 @@
         "exitCode": 2
       },
       "alma": {
-        "stdout": "Packages installed by user\nalmalinux-release-10.3-15.el10.x86_64\nbash-5.2.26-6.el10.x86_64\nbinutils-2.41-66.el10_3.alma.1.x86_64\ncoreutils-single-9.5-14.el10_3.x86_64\ncpio-2.15-3.el10.x86_64\ncreaterepo_c-1.1.2-4.el10.x86_64\ncrypto-policies-scripts-20260811-1.git4dcd294.el10.alma.1.noarch\ncurl-8.12.1-6.el10.x86_64\ndnf-plugins-core-4.7.0-12.el10.noarch\ndojo-scroll-1.0-1.noarch\nfindutils-1:4.10.0-5.el10.x86_64\nglibc-minimal-langpack-2.39-147.el10_3.alma.1.x86_64\ngnupg2-2.4.5-5.el10.x86_64\ngzip-1.13-4.el10_2.x86_64\nhostname-3.23-14.el10.x86_64\nink-stone-2.0-1.noarch\niputils-20240905-5.el10.x86_64\nkatana-2.0-1.noarch\nkrb5-libs-1.21.3-11.el10.x86_64\nlantern-1.0-1.noarch\nless-661-3.el10.x86_64\nlibcurl-minimal-8.12.1-6.el10.x86_64\nninja-polish-1.0-1.noarch\nopenssh-server-9.9p1-34.el10_3.alma.1.x86_64\npython3-dnf-plugins-core-4.7.0-12.el10.noarch\nrootfiles-8.1-54.el10.noarch\nrpm-build-4.19.1.1-29.el10_3.alma.1.x86_64\nrpm-sign-4.19.1.1-29.el10_3.alma.1.x86_64\nsmoke-bomb-3.1-4.noarch\nsystemd-257-33.el10.alma.2.x86_64\ntar-2:1.35-13.el10_2.x86_64\ntraining-dummy-1.0-1.noarch\nvim-minimal-2:9.1.083-25.el10_3.x86_64\nxz-1:5.6.2-5.el10.x86_64\nyum-4.20.0-28.el10.alma.1.noarch\n",
+        "stdout": "Packages installed by user\nalmalinux-release-10.3-15.el10.x86_64\nbash-5.2.26-6.el10.x86_64\nbinutils-2.41-66.el10_3.alma.1.x86_64\ncoreutils-single-9.5-14.el10_3.x86_64\ncpio-2.15-3.el10.x86_64\ncreaterepo_c-1.1.2-4.el10.x86_64\ncrypto-policies-scripts-20260811-1.git4dcd294.el10.alma.1.noarch\ncurl-8.12.1-6.el10.x86_64\ndnf-plugins-core-4.7.0-12.el10.noarch\ndojo-scroll-1.0-1.noarch\nfindutils-1:4.10.0-5.el10.x86_64\nglibc-minimal-langpack-2.39-147.el10_3.alma.1.x86_64\ngnupg2-2.4.5-5.el10.x86_64\ngzip-1.13-4.el10_2.x86_64\nhostname-3.23-14.el10.x86_64\niputils-20240905-5.el10.x86_64\nkatana-2.0-1.noarch\nkrb5-libs-1.21.3-11.el10.x86_64\nless-661-3.el10.x86_64\nlibcurl-minimal-8.12.1-6.el10.x86_64\nninja-polish-1.0-1.noarch\nopenssh-server-9.9p1-34.el10_3.alma.1.x86_64\npython3-dnf-plugins-core-4.7.0-12.el10.noarch\nrootfiles-8.1-54.el10.noarch\nrpm-build-4.19.1.1-29.el10_3.alma.1.x86_64\nrpm-sign-4.19.1.1-29.el10_3.alma.1.x86_64\nsmoke-bomb-3.1-4.noarch\nsystemd-257-33.el10.alma.2.x86_64\ntar-2:1.35-13.el10_2.x86_64\ntraining-dummy-1.0-1.noarch\nvim-minimal-2:9.1.083-25.el10_3.x86_64\nxz-1:5.6.2-5.el10.x86_64\nyum-4.20.0-28.el10.alma.1.noarch\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -621,12 +621,12 @@
       "id": "repoquery-userinstalled",
       "command": "dnf repoquery --userinstalled",
       "fedora": {
-        "stdout": "bash-0:5.3.15-2.fc45.x86_64\nbzip2-0:1.0.8-24.fc45.x86_64\ncoreutils-0:9.11-6.fc45.x86_64\ncpio-0:2.15-10.fc45.x86_64\ncreaterepo_c-0:1.2.6-1.fc45.x86_64\ndnf5-0:5.4.9.0-1.fc45.x86_64\ndnf5-plugins-0:5.4.9.0-1.fc45.x86_64\ndojo-scroll-0:1.0-1.noarch\nfedora-release-container-0:45-14.noarch\nfilesystem-0:3.18-59.fc45.x86_64\ngawk-0:5.4.1-1.fc45.x86_64\nglibc-minimal-langpack-0:2.44-2.fc45.x86_64\ngzip-0:1.14-4.fc45.x86_64\nink-stone-0:2.0-1.noarch\nkatana-0:2.0-1.noarch\nlantern-0:1.0-1.noarch\nninja-polish-0:1.0-1.noarch\nopenssh-server-0:10.6p1-1.fc45.x86_64\nrootfiles-0:9.0-8.fc45.noarch\nrpm-0:6.1.0-1.fc45.x86_64\nrpm-build-0:6.1.0-1.fc45.x86_64\nrpm-sign-0:6.1.0-1.fc45.x86_64\nshadow-utils-2:4.20.0-2.fc45.x86_64\nsmoke-bomb-0:3.1-4.noarch\nsudo-0:1.9.17-18.p2.fc45.x86_64\nsystemd-standalone-sysusers-0:262.2-1.fc45.x86_64\ntar-2:1.35-10.fc45.x86_64\ntraining-dummy-0:1.0-1.noarch\ntzdata-0:2026f-1.fc45.noarch\nutil-linux-core-0:2.42.4-1.fc45.x86_64\nvim-minimal-2:9.2.1514-1.fc45.x86_64\nxz-1:5.8.3-2.fc45.x86_64\nzstd-0:1.6.0-1.fc45.x86_64\n",
+        "stdout": "bash-0:5.3.15-2.fc45.x86_64\nbzip2-0:1.0.8-24.fc45.x86_64\ncoreutils-0:9.11-6.fc45.x86_64\ncpio-0:2.15-10.fc45.x86_64\ncreaterepo_c-0:1.2.6-1.fc45.x86_64\ndnf5-0:5.4.9.0-1.fc45.x86_64\ndnf5-plugins-0:5.4.9.0-1.fc45.x86_64\ndojo-scroll-0:1.0-1.noarch\nfedora-release-container-0:45-14.noarch\nfilesystem-0:3.18-59.fc45.x86_64\ngawk-0:5.4.1-1.fc45.x86_64\nglibc-minimal-langpack-0:2.44-2.fc45.x86_64\ngzip-0:1.14-4.fc45.x86_64\nkatana-0:2.0-1.noarch\nninja-polish-0:1.0-1.noarch\nopenssh-server-0:10.6p1-1.fc45.x86_64\nrootfiles-0:9.0-8.fc45.noarch\nrpm-0:6.1.0-1.fc45.x86_64\nrpm-build-0:6.1.0-1.fc45.x86_64\nrpm-sign-0:6.1.0-1.fc45.x86_64\nshadow-utils-2:4.20.0-2.fc45.x86_64\nsmoke-bomb-0:3.1-4.noarch\nsudo-0:1.9.17-18.p2.fc45.x86_64\nsystemd-standalone-sysusers-0:262.2-1.fc45.x86_64\ntar-2:1.35-10.fc45.x86_64\ntraining-dummy-0:1.0-1.noarch\ntzdata-0:2026f-1.fc45.noarch\nutil-linux-core-0:2.42.4-1.fc45.x86_64\nvim-minimal-2:9.2.1514-1.fc45.x86_64\nxz-1:5.8.3-2.fc45.x86_64\nzstd-0:1.6.0-1.fc45.x86_64\n",
         "stderr": "",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "almalinux-release-0:10.3-15.el10.x86_64\nbash-0:5.2.26-6.el10.x86_64\nbinutils-0:2.41-66.el10_3.alma.1.x86_64\ncoreutils-single-0:9.5-14.el10_3.x86_64\ncpio-0:2.15-3.el10.x86_64\ncreaterepo_c-0:1.1.2-4.el10.x86_64\ncrypto-policies-scripts-0:20260811-1.git4dcd294.el10.alma.1.noarch\ncurl-0:8.12.1-6.el10.x86_64\ndnf-plugins-core-0:4.7.0-12.el10.noarch\ndojo-scroll-0:1.0-1.noarch\nfindutils-1:4.10.0-5.el10.x86_64\nglibc-minimal-langpack-0:2.39-147.el10_3.alma.1.x86_64\ngnupg2-0:2.4.5-5.el10.x86_64\ngzip-0:1.13-4.el10_2.x86_64\nhostname-0:3.23-14.el10.x86_64\nink-stone-0:2.0-1.noarch\niputils-0:20240905-5.el10.x86_64\nkatana-0:2.0-1.noarch\nkrb5-libs-0:1.21.3-11.el10.x86_64\nlantern-0:1.0-1.noarch\nless-0:661-3.el10.x86_64\nlibcurl-minimal-0:8.12.1-6.el10.x86_64\nninja-polish-0:1.0-1.noarch\nopenssh-server-0:9.9p1-34.el10_3.alma.1.x86_64\npython3-dnf-plugins-core-0:4.7.0-12.el10.noarch\nrootfiles-0:8.1-54.el10.noarch\nrpm-build-0:4.19.1.1-29.el10_3.alma.1.x86_64\nrpm-sign-0:4.19.1.1-29.el10_3.alma.1.x86_64\nsmoke-bomb-0:3.1-4.noarch\nsystemd-0:257-33.el10.alma.2.x86_64\ntar-2:1.35-13.el10_2.x86_64\ntraining-dummy-0:1.0-1.noarch\nvim-minimal-2:9.1.083-25.el10_3.x86_64\nxz-1:5.6.2-5.el10.x86_64\nyum-0:4.20.0-28.el10.alma.1.noarch\n",
+        "stdout": "almalinux-release-0:10.3-15.el10.x86_64\nbash-0:5.2.26-6.el10.x86_64\nbinutils-0:2.41-66.el10_3.alma.1.x86_64\ncoreutils-single-0:9.5-14.el10_3.x86_64\ncpio-0:2.15-3.el10.x86_64\ncreaterepo_c-0:1.1.2-4.el10.x86_64\ncrypto-policies-scripts-0:20260811-1.git4dcd294.el10.alma.1.noarch\ncurl-0:8.12.1-6.el10.x86_64\ndnf-plugins-core-0:4.7.0-12.el10.noarch\ndojo-scroll-0:1.0-1.noarch\nfindutils-1:4.10.0-5.el10.x86_64\nglibc-minimal-langpack-0:2.39-147.el10_3.alma.1.x86_64\ngnupg2-0:2.4.5-5.el10.x86_64\ngzip-0:1.13-4.el10_2.x86_64\nhostname-0:3.23-14.el10.x86_64\niputils-0:20240905-5.el10.x86_64\nkatana-0:2.0-1.noarch\nkrb5-libs-0:1.21.3-11.el10.x86_64\nless-0:661-3.el10.x86_64\nlibcurl-minimal-0:8.12.1-6.el10.x86_64\nninja-polish-0:1.0-1.noarch\nopenssh-server-0:9.9p1-34.el10_3.alma.1.x86_64\npython3-dnf-plugins-core-0:4.7.0-12.el10.noarch\nrootfiles-0:8.1-54.el10.noarch\nrpm-build-0:4.19.1.1-29.el10_3.alma.1.x86_64\nrpm-sign-0:4.19.1.1-29.el10_3.alma.1.x86_64\nsmoke-bomb-0:3.1-4.noarch\nsystemd-0:257-33.el10.alma.2.x86_64\ntar-2:1.35-13.el10_2.x86_64\ntraining-dummy-0:1.0-1.noarch\nvim-minimal-2:9.1.083-25.el10_3.x86_64\nxz-1:5.6.2-5.el10.x86_64\nyum-0:4.20.0-28.el10.alma.1.noarch\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -635,12 +635,12 @@
       "id": "qa-last",
       "command": "rpm -qa --last",
       "fedora": {
-        "stdout": "gpg-pubkey-4f50a6114cd5c6976a7f1179655a4b02f577861e-6888bc98 Mon Dec 14 06:48:00 2026\ntzdata-2026f-1.fc45.noarch                    Mon Dec 14 06:47:57 2026\nrootfiles-9.0-8.fc45.noarch                   Mon Dec 14 06:47:57 2026\nzstd-1.6.0-1.fc45.x86_64                      Mon Dec 14 06:47:56 2026\nxz-5.8.3-2.fc45.x86_64                        Mon Dec 14 06:47:56 2026\nvim-minimal-9.2.1514-1.fc45.x86_64            Mon Dec 14 06:47:56 2026\nvim-data-9.2.1514-1.fc45.noarch               Mon Dec 14 06:47:56 2026\nutil-linux-core-2.42.4-1.fc45.x86_64          Mon Dec 14 06:47:56 2026\ntar-1.35-10.fc45.x86_64                       Mon Dec 14 06:47:56 2026\nsudo-1.9.17-18.p2.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nshadow-utils-4.20.0-2.fc45.x86_64             Mon Dec 14 06:47:56 2026\nrpm-sign-libs-6.1.0-1.fc45.x86_64             Mon Dec 14 06:47:56 2026\nrpm-sequoia-1.10.3-2.fc45.x86_64              Mon Dec 14 06:47:56 2026\nrpm-libs-6.1.0-1.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nrpm-build-libs-6.1.0-1.fc45.x86_64            Mon Dec 14 06:47:56 2026\nrpm-6.1.0-1.fc45.x86_64                       Mon Dec 14 06:47:56 2026\npam-1.7.2-4.fc45.x86_64                       Mon Dec 14 06:47:56 2026\nngtcp2-crypto-ossl-1.22.1-3.fc45.x86_64       Mon Dec 14 06:47:56 2026\nlibverto-0.3.2-13.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nlibtirpc-1.3.8-0.rc1.fc45.x86_64              Mon Dec 14 06:47:56 2026\nlibssh-0.12.2-1.fc45.x86_64                   Mon Dec 14 06:47:56 2026\nlibsolv-0.7.41-1.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nlibsemanage-3.11-4.fc45.x86_64                Mon Dec 14 06:47:56 2026\nlibrepo-1.22.1-1.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nlibnsl2-2.0.1-6.fc45.x86_64                   Mon Dec 14 06:47:56 2026\nlibnghttp3-1.19.0-1.fc45.x86_64               Mon Dec 14 06:47:56 2026\nlibnghttp2-1.69.0-6.fc45.x86_64               Mon Dec 14 06:47:56 2026\nlibmodulemd-2.15.4-1.fc45.x86_64              Mon Dec 14 06:47:56 2026\nlibgomp-16.2.1-3.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nlibfido2-1.17.0-6.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nlibdnf5-cli-5.4.9.0-1.fc45.x86_64             Mon Dec 14 06:47:56 2026\nlibdnf5-5.4.9.0-1.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nlibcurl-8.21.0-13.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nlibcbor-0.14.0-3.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nlibbrotli-1.2.1-1.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nkrb5-libs-1.22.3-1.fc45.x86_64                Mon Dec 14 06:47:56 2026\nkeyutils-libs-1.6.3-8.fc45.x86_64             Mon Dec 14 06:47:56 2026\ngnupg2-2.4.9-18.fc45.x86_64                   Mon Dec 14 06:47:56 2026\ngawk-5.4.1-1.fc45.x86_64                      Mon Dec 14 06:47:56 2026\ndnf5-plugins-5.4.9.0-1.fc45.x86_64            Mon Dec 14 06:47:56 2026\ndnf5-5.4.9.0-1.fc45.x86_64                    Mon Dec 14 06:47:56 2026\ncurl-8.21.0-13.fc45.x86_64                    Mon Dec 14 06:47:56 2026\nbzip2-1.0.8-24.fc45.x86_64                    Mon Dec 14 06:47:56 2026\nauthselect-1.8.0-1.fc45.x86_64                Mon Dec 14 06:47:56 2026\nzchunk-libs-1.5.5-1.fc45.x86_64               Mon Dec 14 06:47:55 2026\ntpm2-tss-4.2.3-1.fc45.x86_64                  Mon Dec 14 06:47:55 2026\nopenldap-2.6.16-1.fc45.x86_64                 Mon Dec 14 06:47:55 2026\nlibpwquality-1.4.5-18.fc45.x86_64             Mon Dec 14 06:47:55 2026\nlibfsverity-1.7-4.fc45.x86_64                 Mon Dec 14 06:47:55 2026\nlibevent-2.1.13-1.fc45.x86_64                 Mon Dec 14 06:47:55 2026\nlibarchive-3.8.9-2.fc45.x86_64                Mon Dec 14 06:47:55 2026\nima-evm-utils-libs-1.7-1.fc45.x86_64          Mon Dec 14 06:47:55 2026\ngzip-1.14-4.fc45.x86_64                       Mon Dec 14 06:47:55 2026\ngnupg2-gpg-agent-2.4.9-18.fc45.x86_64         Mon Dec 14 06:47:55 2026\ngnupg2-dirmngr-2.4.9-18.fc45.x86_64           Mon Dec 14 06:47:55 2026\ncracklib-2.10.3-2.fc45.x86_64                 Mon Dec 14 06:47:55 2026\nauthselect-libs-1.8.0-1.fc45.x86_64           Mon Dec 14 06:47:55 2026\nsystemd-standalone-sysusers-262.2-1.fc45.x86_64 Mon Dec 14 06:47:53 2026\nsed-4.10-2.fc45.x86_64                        Mon Dec 14 06:47:53 2026\nsdbus-cpp-2.3.1-3.fc45.x86_64                 Mon Dec 14 06:47:53 2026\npcre2-10.49-1.fc45.x86_64                     Mon Dec 14 06:47:53 2026\npam-libs-1.7.2-4.fc45.x86_64                  Mon Dec 14 06:47:53 2026\np11-kit-trust-0.26.6-1.fc45.x86_64            Mon Dec 14 06:47:53 2026\nopenssl-libs-4.0.4-1.fc45.x86_64              Mon Dec 14 06:47:53 2026\nngtcp2-1.22.1-3.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nnettle-4.0-5.fc45.x86_64                      Mon Dec 14 06:47:53 2026\nmpfr-4.2.2-4.fc45.x86_64                      Mon Dec 14 06:47:53 2026\nlz4-libs-1.10.0-5.fc45.x86_64                 Mon Dec 14 06:47:53 2026\nlua-libs-5.5.1-2.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nlibyaml-0.2.5-19.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nlibusb1-1.0.30-2.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nlibunistring-1.1-12.fc45.x86_64               Mon Dec 14 06:47:53 2026\nlibtool-ltdl-2.5.4-11.fc45.x86_64             Mon Dec 14 06:47:53 2026\nlibsmartcols-2.42.4-1.fc45.x86_64             Mon Dec 14 06:47:53 2026\nlibsepol-3.11-2.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibselinux-3.11-5.fc45.x86_64                 Mon Dec 14 06:47:53 2026\nlibpsl-0.23.1-1.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibmount-2.42.4-1.fc45.x86_64                 Mon Dec 14 06:47:53 2026\nlibksba-1.8.0-3.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibidn2-2.3.8-4.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibcom_err-1.47.4-2.fc45.x86_64               Mon Dec 14 06:47:53 2026\nlibcap-ng-1.0-1.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibcap-2.78-2.fc45.x86_64                     Mon Dec 14 06:47:53 2026\nlibblkid-2.42.4-1.fc45.x86_64                 Mon Dec 14 06:47:53 2026\nlibattr-2.6.0-2.fc45.x86_64                   Mon Dec 14 06:47:53 2026\ngrep-3.12-4.fc45.x86_64                       Mon Dec 14 06:47:53 2026\ngnutls-3.8.14-1.fc45.x86_64                   Mon Dec 14 06:47:53 2026\ngnupg2-verify-2.4.9-18.fc45.x86_64            Mon Dec 14 06:47:53 2026\ngnupg2-keyboxd-2.4.9-18.fc45.x86_64           Mon Dec 14 06:47:53 2026\nglib2-2.90.2-1.fc45.x86_64                    Mon Dec 14 06:47:53 2026\ngdbm-1.23-12.fc45.x86_64                      Mon Dec 14 06:47:53 2026\nfips-provider-1.5.3-2.fc45.x86_64             Mon Dec 14 06:47:53 2026\nfindutils-4.11.0-2.fc45.x86_64                Mon Dec 14 06:47:53 2026\nfile-libs-5.48-3.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nelfutils-libs-0.197-1.fc45.x86_64             Mon Dec 14 06:47:53 2026\nelfutils-libelf-0.197-1.fc45.x86_64           Mon Dec 14 06:47:53 2026\ncyrus-sasl-lib-2.1.28-37.fc45.x86_64          Mon Dec 14 06:47:53 2026\ncrypto-policies-20260713-2.gitc42da77.fc45.noarch Mon Dec 14 06:47:53 2026\ncoreutils-9.11-6.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nca-certificates-2026.2.94_v10.0.405-1.fc45.noarch Mon Dec 14 06:47:53 2026\naudit-libs-4.2.2-2.fc45.x86_64                Mon Dec 14 06:47:53 2026\nalternatives-1.33-6.fc45.x86_64               Mon Dec 14 06:47:53 2026\nzlib-ng-compat-2.3.3-6.fc45.x86_64            Mon Dec 14 06:47:52 2026\nxz-libs-5.8.3-2.fc45.x86_64                   Mon Dec 14 06:47:52 2026\nsystemd-libs-262.2-1.fc45.x86_64              Mon Dec 14 06:47:52 2026\nsqlite-libs-3.54.1-2.fc45.x86_64              Mon Dec 14 06:47:52 2026\nsetup-2.15.1-2.fc45.noarch                    Mon Dec 14 06:47:52 2026\nredhat-systemd-presets-common-102-4.fc45.noarch Mon Dec 14 06:47:52 2026\nredhat-systemd-presets-102-4.fc45.noarch      Mon Dec 14 06:47:52 2026\nreadline-8.3-6.fc45.x86_64                    Mon Dec 14 06:47:52 2026\npublicsuffix-list-dafsa-20260624-2.fc45.noarch Mon Dec 14 06:47:52 2026\npopt-1.19-11.fc45.x86_64                      Mon Dec 14 06:47:52 2026\npcre2-syntax-10.49-1.fc45.noarch              Mon Dec 14 06:47:52 2026\np11-kit-0.26.6-1.fc45.x86_64                  Mon Dec 14 06:47:52 2026\nnpth-1.8-5.fc45.x86_64                        Mon Dec 14 06:47:52 2026\nncurses-libs-6.6-3.fc45.x86_64                Mon Dec 14 06:47:52 2026\nncurses-base-6.6-3.fc45.noarch                Mon Dec 14 06:47:52 2026\nlibzstd-1.6.0-1.fc45.x86_64                   Mon Dec 14 06:47:52 2026\nlibxml2-2.15.4-1.fc45.x86_64                  Mon Dec 14 06:47:52 2026\nlibxcrypt-4.5.2-4.fc45.x86_64                 Mon Dec 14 06:47:52 2026\nlibuuid-2.42.4-1.fc45.x86_64                  Mon Dec 14 06:47:52 2026\nlibtasn1-4.21.0-2.fc45.x86_64                 Mon Dec 14 06:47:52 2026\nlibstdc++-16.2.1-3.fc45.x86_64                Mon Dec 14 06:47:52 2026\nlibssh-config-0.12.2-1.fc45.noarch            Mon Dec 14 06:47:52 2026\nlibgpg-error-1.61-2.fc45.x86_64               Mon Dec 14 06:47:52 2026\nlibgcrypt-1.12.2-2.fc45.x86_64                Mon Dec 14 06:47:52 2026\nlibgcc-16.2.1-3.fc45.x86_64                   Mon Dec 14 06:47:52 2026\nlibffi-3.5.2-3.fc45.x86_64                    Mon Dec 14 06:47:52 2026\nlibeconf-0.7.9-4.fc45.x86_64                  Mon Dec 14 06:47:52 2026\nlibassuan-2.5.7-6.fc45.x86_64                 Mon Dec 14 06:47:52 2026\nlibacl-2.4.0-2.fc45.x86_64                    Mon Dec 14 06:47:52 2026\njson-c-0.18-9.fc45.x86_64                     Mon Dec 14 06:47:52 2026\ngnupg2-gpgconf-2.4.9-18.fc45.x86_64           Mon Dec 14 06:47:52 2026\ngnulib-l10n-20241231-4.fc45.noarch            Mon Dec 14 06:47:52 2026\ngmp-6.3.0-6.fc45.x86_64                       Mon Dec 14 06:47:52 2026\nglibc-minimal-langpack-2.44-2.fc45.x86_64     Mon Dec 14 06:47:52 2026\nglibc-common-2.44-2.fc45.x86_64               Mon Dec 14 06:47:52 2026\nglibc-2.44-2.fc45.x86_64                      Mon Dec 14 06:47:52 2026\ngdbm-libs-1.23-12.fc45.x86_64                 Mon Dec 14 06:47:52 2026\nfmt-12.1.0-3.fc45.x86_64                      Mon Dec 14 06:47:52 2026\nfilesystem-3.18-59.fc45.x86_64                Mon Dec 14 06:47:52 2026\nfedora-repos-45-1.noarch                      Mon Dec 14 06:47:52 2026\nfedora-release-identity-container-45-14.noarch Mon Dec 14 06:47:52 2026\nfedora-release-container-45-14.noarch         Mon Dec 14 06:47:52 2026\nfedora-release-common-45-14.noarch            Mon Dec 14 06:47:52 2026\nfedora-gpg-keys-45-1.noarch                   Mon Dec 14 06:47:52 2026\ncoreutils-common-9.11-6.fc45.x86_64           Mon Dec 14 06:47:52 2026\nbzip2-libs-1.0.8-24.fc45.x86_64               Mon Dec 14 06:47:52 2026\nbash-5.3.15-2.fc45.x86_64                     Mon Dec 14 06:47:52 2026\nninja-polish-1.0-1.noarch                     Sat Mar 21 04:00:00 2026\ndojo-scroll-1.0-1.noarch                      Fri Mar 20 12:00:00 2026\nkatana-2.0-1.noarch                           Sat Mar 14 10:00:00 2026\nsmoke-bomb-3.1-4.noarch                       Thu Feb 12 03:00:00 2026\nshuriken-1.0-1.noarch                         Sat Jan 10 09:00:00 2026\nink-stone-2.0-1.noarch                        Tue Jan  6 00:00:00 2026\ntraining-dummy-1.0-1.noarch                   Mon Jan  5 00:00:00 2026\nlantern-1.0-1.noarch                          Mon Jan  5 00:00:00 2026\nglibc-gconv-extra-2.44-2.fc45.x86_64          Thu Jan  1 00:01:32 2026\nrpm-plugin-selinux-6.1.0-1.fc45.x86_64        Thu Jan  1 00:01:31 2026\nrpm-sign-6.1.0-1.fc45.x86_64                  Thu Jan  1 00:01:30 2026\nsystemd-rpm-macros-262.2-1.fc45.noarch        Thu Jan  1 00:01:29 2026\nyama-ptrace-enable-0.197-1.fc45.noarch        Thu Jan  1 00:01:28 2026\nsystemd-resolved-262.2-1.fc45.x86_64          Thu Jan  1 00:01:27 2026\nsystemd-pam-262.2-1.fc45.x86_64               Thu Jan  1 00:01:26 2026\nsystemd-networkd-262.2-1.fc45.x86_64          Thu Jan  1 00:01:25 2026\nopenssh-server-10.6p1-1.fc45.x86_64           Thu Jan  1 00:01:24 2026\nsystemd-udev-262.2-1.fc45.x86_64              Thu Jan  1 00:01:23 2026\nkbd-2.10.0-3.fc45.x86_64                      Thu Jan  1 00:01:22 2026\ndbus-1.16.6-1.fc45.x86_64                     Thu Jan  1 00:01:21 2026\ncreaterepo_c-1.2.6-1.fc45.x86_64              Thu Jan  1 00:01:20 2026\npython-srpm-macros-3.15-2.fc45.noarch         Thu Jan  1 00:01:19 2026\ngo-srpm-macros-3.8.0-3.fc45.noarch            Thu Jan  1 00:01:18 2026\nfonts-srpm-macros-5.0.0-4.fc45.noarch         Thu Jan  1 00:01:17 2026\npyproject-srpm-macros-1.24.2-1.fc45.noarch    Thu Jan  1 00:01:16 2026\nerlang-srpm-macros-0.4.2-1.fc45.noarch        Thu Jan  1 00:01:15 2026\nrpm-build-6.1.0-1.fc45.x86_64                 Thu Jan  1 00:01:14 2026\nforge-srpm-macros-0.4.0-5.fc45.noarch         Thu Jan  1 00:01:13 2026\nredhat-rpm-config-345-5.fc45.noarch           Thu Jan  1 00:01:12 2026\nR-srpm-macros-1.3.7-3.fc45.noarch             Thu Jan  1 00:01:11 2026\nbuild-reproducibility-srpm-macros-0.7.3-3.fc45.noarch Thu Jan  1 00:01:10 2026\nadd-determinism-0.7.3-3.fc45.x86_64           Thu Jan  1 00:01:09 2026\nansible-srpm-macros-1-22.fc45.noarch          Thu Jan  1 00:01:08 2026\ncmake-srpm-macros-4.3.0-7.fc45.noarch         Thu Jan  1 00:01:07 2026\ncpio-2.15-10.fc45.x86_64                      Thu Jan  1 00:01:06 2026\ncreaterepo_c-libs-1.2.6-1.fc45.x86_64         Thu Jan  1 00:01:05 2026\ndbus-broker-37-9.fc45.x86_64                  Thu Jan  1 00:01:04 2026\ndbus-common-1.16.6-1.fc45.noarch              Thu Jan  1 00:01:03 2026\npatch-2.8.1-1.fc45.x86_64                     Thu Jan  1 00:01:02 2026\ned-1.22.6-1.fc45.x86_64                       Thu Jan  1 00:01:01 2026\nefi-srpm-macros-6-9.fc45.noarch               Thu Jan  1 00:01:00 2026\nexpat-2.11.0-1.fc45.x86_64                    Thu Jan  1 00:00:59 2026\nfilesystem-srpm-macros-3.18-59.fc45.noarch    Thu Jan  1 00:00:58 2026\nfpc-srpm-macros-1.3-17.fc45.noarch            Thu Jan  1 00:00:57 2026\ngap-srpm-macros-2-3.fc45.noarch               Thu Jan  1 00:00:56 2026\nghc-srpm-macros-1.10-2.fc45.noarch            Thu Jan  1 00:00:55 2026\ngnat-srpm-macros-7-3.fc45.noarch              Thu Jan  1 00:00:54 2026\ngnome-srpm-macros-1.0-2.fc45.noarch           Thu Jan  1 00:00:53 2026\ngpgverify-2.2-5.fc45.noarch                   Thu Jan  1 00:00:52 2026\ndebugedit-5.4-1.fc45.x86_64                   Thu Jan  1 00:00:51 2026\nbinutils-2.47-1.fc45.x86_64                   Thu Jan  1 00:00:50 2026\njansson-2.14-5.fc45.x86_64                    Thu Jan  1 00:00:49 2026\njava-srpm-macros-1-9.fc45.noarch              Thu Jan  1 00:00:48 2026\nkbd-legacy-2.10.0-3.fc45.noarch               Thu Jan  1 00:00:47 2026\nkbd-misc-2.10.0-3.fc45.noarch                 Thu Jan  1 00:00:46 2026\nkernel-srpm-macros-1.0-30.fc45.noarch         Thu Jan  1 00:00:45 2026\nkmod-libs-34.2-6.fc45.x86_64                  Thu Jan  1 00:00:44 2026\ncryptsetup-libs-2.8.9-1.fc45.x86_64           Thu Jan  1 00:00:43 2026\ndevice-mapper-libs-1.02.217-2.fc45.x86_64     Thu Jan  1 00:00:42 2026\ndevice-mapper-1.02.217-2.fc45.x86_64          Thu Jan  1 00:00:41 2026\nsystemd-262.2-1.fc45.x86_64                   Thu Jan  1 00:00:40 2026\nlibbpf-1.7.0-2.fc45.x86_64                    Thu Jan  1 00:00:39 2026\nselinux-policy-targeted-45.28-1.fc45.noarch   Thu Jan  1 00:00:38 2026\nselinux-policy-45.28-1.fc45.noarch            Thu Jan  1 00:00:37 2026\npolicycoreutils-3.11-2.fc45.x86_64            Thu Jan  1 00:00:36 2026\nutil-linux-2.42.4-1.fc45.x86_64               Thu Jan  1 00:00:35 2026\nliblastlog2-2.42.4-1.fc45.x86_64              Thu Jan  1 00:00:34 2026\nelfutils-0.197-1.fc45.x86_64                  Thu Jan  1 00:00:33 2026\nlibpfm-4.14.1-2.fc45.x86_64                   Thu Jan  1 00:00:32 2026\nkmod-34.2-6.fc45.x86_64                       Thu Jan  1 00:00:31 2026\npkgconf-pkg-config-2.5.1-2.fc45.x86_64        Thu Jan  1 00:00:30 2026\npkgconf-2.5.1-2.fc45.x86_64                   Thu Jan  1 00:00:29 2026\nlibpkgconf-2.5.1-2.fc45.x86_64                Thu Jan  1 00:00:28 2026\nlibseccomp-2.6.1-3.fc45.x86_64                Thu Jan  1 00:00:27 2026\nlibselinux-utils-3.11-5.fc45.x86_64           Thu Jan  1 00:00:26 2026\nlinkdupes-0.7.3-3.fc45.x86_64                 Thu Jan  1 00:00:25 2026\nlua-srpm-macros-1-18.fc45.noarch              Thu Jan  1 00:00:24 2026\nmeson-srpm-macros-1.12.1-3.fc45.noarch        Thu Jan  1 00:00:23 2026\nocaml-srpm-macros-11-4.fc45.noarch            Thu Jan  1 00:00:22 2026\nopenblas-srpm-macros-2-22.fc45.noarch         Thu Jan  1 00:00:21 2026\nopenssh-10.6p1-1.fc45.x86_64                  Thu Jan  1 00:00:20 2026\npackage-notes-srpm-macros-0.20-2.fc45.noarch  Thu Jan  1 00:00:19 2026\nperl-srpm-macros-1-65.fc45.noarch             Thu Jan  1 00:00:18 2026\npkgconf-m4-2.5.1-2.fc45.noarch                Thu Jan  1 00:00:17 2026\nqt5-srpm-macros-5.15.18-3.fc45.noarch         Thu Jan  1 00:00:16 2026\nqt6-srpm-macros-6.12.1-1.fc45.noarch          Thu Jan  1 00:00:15 2026\nrust-srpm-macros-28.5-2.fc45.noarch           Thu Jan  1 00:00:14 2026\ntree-sitter-srpm-macros-0.4.6-2.fc45.noarch   Thu Jan  1 00:00:13 2026\nlibxkbcommon-1.13.1-4.fc45.x86_64             Thu Jan  1 00:00:12 2026\nxkeyboard-config-2.48-4.fc45.noarch           Thu Jan  1 00:00:11 2026\ngdb-minimal-18.1-1.fc45.x86_64                Thu Jan  1 00:00:10 2026\nxxhash-libs-0.8.4-2.fc45.x86_64               Thu Jan  1 00:00:09 2026\nzig-srpm-macros-1-9.fc45.noarch               Thu Jan  1 00:00:08 2026\nzip-3.0-46.fc45.x86_64                        Thu Jan  1 00:00:07 2026\ndiffutils-3.12-6.fc45.x86_64                  Thu Jan  1 00:00:06 2026\ndwz-0.17-3.fc45.x86_64                        Thu Jan  1 00:00:05 2026\nfile-5.48-3.fc45.x86_64                       Thu Jan  1 00:00:04 2026\nlibfdisk-2.42.4-1.fc45.x86_64                 Thu Jan  1 00:00:03 2026\nunzip-6.0-71.fc45.x86_64                      Thu Jan  1 00:00:02 2026\nelfutils-debuginfod-client-0.197-1.fc45.x86_64 Thu Jan  1 00:00:01 2026\nsystemd-shared-262.2-1.fc45.x86_64            Thu Jan  1 00:00:00 2026\ngpg-pubkey-9c5d0872a1df9b41c41e52e567af728a791641a6-6b205b3f Thu Jan  1 00:00:00 2026\n",
+        "stdout": "gpg-pubkey-4f50a6114cd5c6976a7f1179655a4b02f577861e-6888bc98 Mon Dec 14 06:48:00 2026\ntzdata-2026f-1.fc45.noarch                    Mon Dec 14 06:47:57 2026\nrootfiles-9.0-8.fc45.noarch                   Mon Dec 14 06:47:57 2026\nzstd-1.6.0-1.fc45.x86_64                      Mon Dec 14 06:47:56 2026\nxz-5.8.3-2.fc45.x86_64                        Mon Dec 14 06:47:56 2026\nvim-minimal-9.2.1514-1.fc45.x86_64            Mon Dec 14 06:47:56 2026\nvim-data-9.2.1514-1.fc45.noarch               Mon Dec 14 06:47:56 2026\nutil-linux-core-2.42.4-1.fc45.x86_64          Mon Dec 14 06:47:56 2026\ntar-1.35-10.fc45.x86_64                       Mon Dec 14 06:47:56 2026\nsudo-1.9.17-18.p2.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nshadow-utils-4.20.0-2.fc45.x86_64             Mon Dec 14 06:47:56 2026\nrpm-sign-libs-6.1.0-1.fc45.x86_64             Mon Dec 14 06:47:56 2026\nrpm-sequoia-1.10.3-2.fc45.x86_64              Mon Dec 14 06:47:56 2026\nrpm-libs-6.1.0-1.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nrpm-build-libs-6.1.0-1.fc45.x86_64            Mon Dec 14 06:47:56 2026\nrpm-6.1.0-1.fc45.x86_64                       Mon Dec 14 06:47:56 2026\npam-1.7.2-4.fc45.x86_64                       Mon Dec 14 06:47:56 2026\nngtcp2-crypto-ossl-1.22.1-3.fc45.x86_64       Mon Dec 14 06:47:56 2026\nlibverto-0.3.2-13.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nlibtirpc-1.3.8-0.rc1.fc45.x86_64              Mon Dec 14 06:47:56 2026\nlibssh-0.12.2-1.fc45.x86_64                   Mon Dec 14 06:47:56 2026\nlibsolv-0.7.41-1.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nlibsemanage-3.11-4.fc45.x86_64                Mon Dec 14 06:47:56 2026\nlibrepo-1.22.1-1.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nlibnsl2-2.0.1-6.fc45.x86_64                   Mon Dec 14 06:47:56 2026\nlibnghttp3-1.19.0-1.fc45.x86_64               Mon Dec 14 06:47:56 2026\nlibnghttp2-1.69.0-6.fc45.x86_64               Mon Dec 14 06:47:56 2026\nlibmodulemd-2.15.4-1.fc45.x86_64              Mon Dec 14 06:47:56 2026\nlibgomp-16.2.1-3.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nlibfido2-1.17.0-6.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nlibdnf5-cli-5.4.9.0-1.fc45.x86_64             Mon Dec 14 06:47:56 2026\nlibdnf5-5.4.9.0-1.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nlibcurl-8.21.0-13.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nlibcbor-0.14.0-3.fc45.x86_64                  Mon Dec 14 06:47:56 2026\nlibbrotli-1.2.1-1.fc45.x86_64                 Mon Dec 14 06:47:56 2026\nkrb5-libs-1.22.3-1.fc45.x86_64                Mon Dec 14 06:47:56 2026\nkeyutils-libs-1.6.3-8.fc45.x86_64             Mon Dec 14 06:47:56 2026\ngnupg2-2.4.9-18.fc45.x86_64                   Mon Dec 14 06:47:56 2026\ngawk-5.4.1-1.fc45.x86_64                      Mon Dec 14 06:47:56 2026\ndnf5-plugins-5.4.9.0-1.fc45.x86_64            Mon Dec 14 06:47:56 2026\ndnf5-5.4.9.0-1.fc45.x86_64                    Mon Dec 14 06:47:56 2026\ncurl-8.21.0-13.fc45.x86_64                    Mon Dec 14 06:47:56 2026\nbzip2-1.0.8-24.fc45.x86_64                    Mon Dec 14 06:47:56 2026\nauthselect-1.8.0-1.fc45.x86_64                Mon Dec 14 06:47:56 2026\nzchunk-libs-1.5.5-1.fc45.x86_64               Mon Dec 14 06:47:55 2026\ntpm2-tss-4.2.3-1.fc45.x86_64                  Mon Dec 14 06:47:55 2026\nopenldap-2.6.16-1.fc45.x86_64                 Mon Dec 14 06:47:55 2026\nlibpwquality-1.4.5-18.fc45.x86_64             Mon Dec 14 06:47:55 2026\nlibfsverity-1.7-4.fc45.x86_64                 Mon Dec 14 06:47:55 2026\nlibevent-2.1.13-1.fc45.x86_64                 Mon Dec 14 06:47:55 2026\nlibarchive-3.8.9-2.fc45.x86_64                Mon Dec 14 06:47:55 2026\nima-evm-utils-libs-1.7-1.fc45.x86_64          Mon Dec 14 06:47:55 2026\ngzip-1.14-4.fc45.x86_64                       Mon Dec 14 06:47:55 2026\ngnupg2-gpg-agent-2.4.9-18.fc45.x86_64         Mon Dec 14 06:47:55 2026\ngnupg2-dirmngr-2.4.9-18.fc45.x86_64           Mon Dec 14 06:47:55 2026\ncracklib-2.10.3-2.fc45.x86_64                 Mon Dec 14 06:47:55 2026\nauthselect-libs-1.8.0-1.fc45.x86_64           Mon Dec 14 06:47:55 2026\nsystemd-standalone-sysusers-262.2-1.fc45.x86_64 Mon Dec 14 06:47:53 2026\nsed-4.10-2.fc45.x86_64                        Mon Dec 14 06:47:53 2026\nsdbus-cpp-2.3.1-3.fc45.x86_64                 Mon Dec 14 06:47:53 2026\npcre2-10.49-1.fc45.x86_64                     Mon Dec 14 06:47:53 2026\npam-libs-1.7.2-4.fc45.x86_64                  Mon Dec 14 06:47:53 2026\np11-kit-trust-0.26.6-1.fc45.x86_64            Mon Dec 14 06:47:53 2026\nopenssl-libs-4.0.4-1.fc45.x86_64              Mon Dec 14 06:47:53 2026\nngtcp2-1.22.1-3.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nnettle-4.0-5.fc45.x86_64                      Mon Dec 14 06:47:53 2026\nmpfr-4.2.2-4.fc45.x86_64                      Mon Dec 14 06:47:53 2026\nlz4-libs-1.10.0-5.fc45.x86_64                 Mon Dec 14 06:47:53 2026\nlua-libs-5.5.1-2.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nlibyaml-0.2.5-19.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nlibusb1-1.0.30-2.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nlibunistring-1.1-12.fc45.x86_64               Mon Dec 14 06:47:53 2026\nlibtool-ltdl-2.5.4-11.fc45.x86_64             Mon Dec 14 06:47:53 2026\nlibsmartcols-2.42.4-1.fc45.x86_64             Mon Dec 14 06:47:53 2026\nlibsepol-3.11-2.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibselinux-3.11-5.fc45.x86_64                 Mon Dec 14 06:47:53 2026\nlibpsl-0.23.1-1.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibmount-2.42.4-1.fc45.x86_64                 Mon Dec 14 06:47:53 2026\nlibksba-1.8.0-3.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibidn2-2.3.8-4.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibcom_err-1.47.4-2.fc45.x86_64               Mon Dec 14 06:47:53 2026\nlibcap-ng-1.0-1.fc45.x86_64                   Mon Dec 14 06:47:53 2026\nlibcap-2.78-2.fc45.x86_64                     Mon Dec 14 06:47:53 2026\nlibblkid-2.42.4-1.fc45.x86_64                 Mon Dec 14 06:47:53 2026\nlibattr-2.6.0-2.fc45.x86_64                   Mon Dec 14 06:47:53 2026\ngrep-3.12-4.fc45.x86_64                       Mon Dec 14 06:47:53 2026\ngnutls-3.8.14-1.fc45.x86_64                   Mon Dec 14 06:47:53 2026\ngnupg2-verify-2.4.9-18.fc45.x86_64            Mon Dec 14 06:47:53 2026\ngnupg2-keyboxd-2.4.9-18.fc45.x86_64           Mon Dec 14 06:47:53 2026\nglib2-2.90.2-1.fc45.x86_64                    Mon Dec 14 06:47:53 2026\ngdbm-1.23-12.fc45.x86_64                      Mon Dec 14 06:47:53 2026\nfips-provider-1.5.3-2.fc45.x86_64             Mon Dec 14 06:47:53 2026\nfindutils-4.11.0-2.fc45.x86_64                Mon Dec 14 06:47:53 2026\nfile-libs-5.48-3.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nelfutils-libs-0.197-1.fc45.x86_64             Mon Dec 14 06:47:53 2026\nelfutils-libelf-0.197-1.fc45.x86_64           Mon Dec 14 06:47:53 2026\ncyrus-sasl-lib-2.1.28-37.fc45.x86_64          Mon Dec 14 06:47:53 2026\ncrypto-policies-20260713-2.gitc42da77.fc45.noarch Mon Dec 14 06:47:53 2026\ncoreutils-9.11-6.fc45.x86_64                  Mon Dec 14 06:47:53 2026\nca-certificates-2026.2.94_v10.0.405-1.fc45.noarch Mon Dec 14 06:47:53 2026\naudit-libs-4.2.2-2.fc45.x86_64                Mon Dec 14 06:47:53 2026\nalternatives-1.33-6.fc45.x86_64               Mon Dec 14 06:47:53 2026\nzlib-ng-compat-2.3.3-6.fc45.x86_64            Mon Dec 14 06:47:52 2026\nxz-libs-5.8.3-2.fc45.x86_64                   Mon Dec 14 06:47:52 2026\nsystemd-libs-262.2-1.fc45.x86_64              Mon Dec 14 06:47:52 2026\nsqlite-libs-3.54.1-2.fc45.x86_64              Mon Dec 14 06:47:52 2026\nsetup-2.15.1-2.fc45.noarch                    Mon Dec 14 06:47:52 2026\nredhat-systemd-presets-common-102-4.fc45.noarch Mon Dec 14 06:47:52 2026\nredhat-systemd-presets-102-4.fc45.noarch      Mon Dec 14 06:47:52 2026\nreadline-8.3-6.fc45.x86_64                    Mon Dec 14 06:47:52 2026\npublicsuffix-list-dafsa-20260624-2.fc45.noarch Mon Dec 14 06:47:52 2026\npopt-1.19-11.fc45.x86_64                      Mon Dec 14 06:47:52 2026\npcre2-syntax-10.49-1.fc45.noarch              Mon Dec 14 06:47:52 2026\np11-kit-0.26.6-1.fc45.x86_64                  Mon Dec 14 06:47:52 2026\nnpth-1.8-5.fc45.x86_64                        Mon Dec 14 06:47:52 2026\nncurses-libs-6.6-3.fc45.x86_64                Mon Dec 14 06:47:52 2026\nncurses-base-6.6-3.fc45.noarch                Mon Dec 14 06:47:52 2026\nlibzstd-1.6.0-1.fc45.x86_64                   Mon Dec 14 06:47:52 2026\nlibxml2-2.15.4-1.fc45.x86_64                  Mon Dec 14 06:47:52 2026\nlibxcrypt-4.5.2-4.fc45.x86_64                 Mon Dec 14 06:47:52 2026\nlibuuid-2.42.4-1.fc45.x86_64                  Mon Dec 14 06:47:52 2026\nlibtasn1-4.21.0-2.fc45.x86_64                 Mon Dec 14 06:47:52 2026\nlibstdc++-16.2.1-3.fc45.x86_64                Mon Dec 14 06:47:52 2026\nlibssh-config-0.12.2-1.fc45.noarch            Mon Dec 14 06:47:52 2026\nlibgpg-error-1.61-2.fc45.x86_64               Mon Dec 14 06:47:52 2026\nlibgcrypt-1.12.2-2.fc45.x86_64                Mon Dec 14 06:47:52 2026\nlibgcc-16.2.1-3.fc45.x86_64                   Mon Dec 14 06:47:52 2026\nlibffi-3.5.2-3.fc45.x86_64                    Mon Dec 14 06:47:52 2026\nlibeconf-0.7.9-4.fc45.x86_64                  Mon Dec 14 06:47:52 2026\nlibassuan-2.5.7-6.fc45.x86_64                 Mon Dec 14 06:47:52 2026\nlibacl-2.4.0-2.fc45.x86_64                    Mon Dec 14 06:47:52 2026\njson-c-0.18-9.fc45.x86_64                     Mon Dec 14 06:47:52 2026\ngnupg2-gpgconf-2.4.9-18.fc45.x86_64           Mon Dec 14 06:47:52 2026\ngnulib-l10n-20241231-4.fc45.noarch            Mon Dec 14 06:47:52 2026\ngmp-6.3.0-6.fc45.x86_64                       Mon Dec 14 06:47:52 2026\nglibc-minimal-langpack-2.44-2.fc45.x86_64     Mon Dec 14 06:47:52 2026\nglibc-common-2.44-2.fc45.x86_64               Mon Dec 14 06:47:52 2026\nglibc-2.44-2.fc45.x86_64                      Mon Dec 14 06:47:52 2026\ngdbm-libs-1.23-12.fc45.x86_64                 Mon Dec 14 06:47:52 2026\nfmt-12.1.0-3.fc45.x86_64                      Mon Dec 14 06:47:52 2026\nfilesystem-3.18-59.fc45.x86_64                Mon Dec 14 06:47:52 2026\nfedora-repos-45-1.noarch                      Mon Dec 14 06:47:52 2026\nfedora-release-identity-container-45-14.noarch Mon Dec 14 06:47:52 2026\nfedora-release-container-45-14.noarch         Mon Dec 14 06:47:52 2026\nfedora-release-common-45-14.noarch            Mon Dec 14 06:47:52 2026\nfedora-gpg-keys-45-1.noarch                   Mon Dec 14 06:47:52 2026\ncoreutils-common-9.11-6.fc45.x86_64           Mon Dec 14 06:47:52 2026\nbzip2-libs-1.0.8-24.fc45.x86_64               Mon Dec 14 06:47:52 2026\nbash-5.3.15-2.fc45.x86_64                     Mon Dec 14 06:47:52 2026\nninja-polish-1.0-1.noarch                     Sat Mar 21 04:00:00 2026\ndojo-scroll-1.0-1.noarch                      Fri Mar 20 12:00:00 2026\nkatana-2.0-1.noarch                           Sat Mar 14 10:00:00 2026\nsmoke-bomb-3.1-4.noarch                       Thu Feb 12 03:00:00 2026\nshuriken-1.0-1.noarch                         Sat Jan 10 09:00:00 2026\ntraining-dummy-1.0-1.noarch                   Mon Jan  5 00:00:00 2026\nglibc-gconv-extra-2.44-2.fc45.x86_64          Thu Jan  1 00:01:32 2026\nrpm-plugin-selinux-6.1.0-1.fc45.x86_64        Thu Jan  1 00:01:31 2026\nrpm-sign-6.1.0-1.fc45.x86_64                  Thu Jan  1 00:01:30 2026\nsystemd-rpm-macros-262.2-1.fc45.noarch        Thu Jan  1 00:01:29 2026\nyama-ptrace-enable-0.197-1.fc45.noarch        Thu Jan  1 00:01:28 2026\nsystemd-resolved-262.2-1.fc45.x86_64          Thu Jan  1 00:01:27 2026\nsystemd-pam-262.2-1.fc45.x86_64               Thu Jan  1 00:01:26 2026\nsystemd-networkd-262.2-1.fc45.x86_64          Thu Jan  1 00:01:25 2026\nopenssh-server-10.6p1-1.fc45.x86_64           Thu Jan  1 00:01:24 2026\nsystemd-udev-262.2-1.fc45.x86_64              Thu Jan  1 00:01:23 2026\nkbd-2.10.0-3.fc45.x86_64                      Thu Jan  1 00:01:22 2026\ndbus-1.16.6-1.fc45.x86_64                     Thu Jan  1 00:01:21 2026\ncreaterepo_c-1.2.6-1.fc45.x86_64              Thu Jan  1 00:01:20 2026\npython-srpm-macros-3.15-2.fc45.noarch         Thu Jan  1 00:01:19 2026\ngo-srpm-macros-3.8.0-3.fc45.noarch            Thu Jan  1 00:01:18 2026\nfonts-srpm-macros-5.0.0-4.fc45.noarch         Thu Jan  1 00:01:17 2026\npyproject-srpm-macros-1.24.2-1.fc45.noarch    Thu Jan  1 00:01:16 2026\nerlang-srpm-macros-0.4.2-1.fc45.noarch        Thu Jan  1 00:01:15 2026\nrpm-build-6.1.0-1.fc45.x86_64                 Thu Jan  1 00:01:14 2026\nforge-srpm-macros-0.4.0-5.fc45.noarch         Thu Jan  1 00:01:13 2026\nredhat-rpm-config-345-5.fc45.noarch           Thu Jan  1 00:01:12 2026\nR-srpm-macros-1.3.7-3.fc45.noarch             Thu Jan  1 00:01:11 2026\nbuild-reproducibility-srpm-macros-0.7.3-3.fc45.noarch Thu Jan  1 00:01:10 2026\nadd-determinism-0.7.3-3.fc45.x86_64           Thu Jan  1 00:01:09 2026\nansible-srpm-macros-1-22.fc45.noarch          Thu Jan  1 00:01:08 2026\ncmake-srpm-macros-4.3.0-7.fc45.noarch         Thu Jan  1 00:01:07 2026\ncpio-2.15-10.fc45.x86_64                      Thu Jan  1 00:01:06 2026\ncreaterepo_c-libs-1.2.6-1.fc45.x86_64         Thu Jan  1 00:01:05 2026\ndbus-broker-37-9.fc45.x86_64                  Thu Jan  1 00:01:04 2026\ndbus-common-1.16.6-1.fc45.noarch              Thu Jan  1 00:01:03 2026\npatch-2.8.1-1.fc45.x86_64                     Thu Jan  1 00:01:02 2026\ned-1.22.6-1.fc45.x86_64                       Thu Jan  1 00:01:01 2026\nefi-srpm-macros-6-9.fc45.noarch               Thu Jan  1 00:01:00 2026\nexpat-2.11.0-1.fc45.x86_64                    Thu Jan  1 00:00:59 2026\nfilesystem-srpm-macros-3.18-59.fc45.noarch    Thu Jan  1 00:00:58 2026\nfpc-srpm-macros-1.3-17.fc45.noarch            Thu Jan  1 00:00:57 2026\ngap-srpm-macros-2-3.fc45.noarch               Thu Jan  1 00:00:56 2026\nghc-srpm-macros-1.10-2.fc45.noarch            Thu Jan  1 00:00:55 2026\ngnat-srpm-macros-7-3.fc45.noarch              Thu Jan  1 00:00:54 2026\ngnome-srpm-macros-1.0-2.fc45.noarch           Thu Jan  1 00:00:53 2026\ngpgverify-2.2-5.fc45.noarch                   Thu Jan  1 00:00:52 2026\ndebugedit-5.4-1.fc45.x86_64                   Thu Jan  1 00:00:51 2026\nbinutils-2.47-1.fc45.x86_64                   Thu Jan  1 00:00:50 2026\njansson-2.14-5.fc45.x86_64                    Thu Jan  1 00:00:49 2026\njava-srpm-macros-1-9.fc45.noarch              Thu Jan  1 00:00:48 2026\nkbd-legacy-2.10.0-3.fc45.noarch               Thu Jan  1 00:00:47 2026\nkbd-misc-2.10.0-3.fc45.noarch                 Thu Jan  1 00:00:46 2026\nkernel-srpm-macros-1.0-30.fc45.noarch         Thu Jan  1 00:00:45 2026\nkmod-libs-34.2-6.fc45.x86_64                  Thu Jan  1 00:00:44 2026\ncryptsetup-libs-2.8.9-1.fc45.x86_64           Thu Jan  1 00:00:43 2026\ndevice-mapper-libs-1.02.217-2.fc45.x86_64     Thu Jan  1 00:00:42 2026\ndevice-mapper-1.02.217-2.fc45.x86_64          Thu Jan  1 00:00:41 2026\nsystemd-262.2-1.fc45.x86_64                   Thu Jan  1 00:00:40 2026\nlibbpf-1.7.0-2.fc45.x86_64                    Thu Jan  1 00:00:39 2026\nselinux-policy-targeted-45.28-1.fc45.noarch   Thu Jan  1 00:00:38 2026\nselinux-policy-45.28-1.fc45.noarch            Thu Jan  1 00:00:37 2026\npolicycoreutils-3.11-2.fc45.x86_64            Thu Jan  1 00:00:36 2026\nutil-linux-2.42.4-1.fc45.x86_64               Thu Jan  1 00:00:35 2026\nliblastlog2-2.42.4-1.fc45.x86_64              Thu Jan  1 00:00:34 2026\nelfutils-0.197-1.fc45.x86_64                  Thu Jan  1 00:00:33 2026\nlibpfm-4.14.1-2.fc45.x86_64                   Thu Jan  1 00:00:32 2026\nkmod-34.2-6.fc45.x86_64                       Thu Jan  1 00:00:31 2026\npkgconf-pkg-config-2.5.1-2.fc45.x86_64        Thu Jan  1 00:00:30 2026\npkgconf-2.5.1-2.fc45.x86_64                   Thu Jan  1 00:00:29 2026\nlibpkgconf-2.5.1-2.fc45.x86_64                Thu Jan  1 00:00:28 2026\nlibseccomp-2.6.1-3.fc45.x86_64                Thu Jan  1 00:00:27 2026\nlibselinux-utils-3.11-5.fc45.x86_64           Thu Jan  1 00:00:26 2026\nlinkdupes-0.7.3-3.fc45.x86_64                 Thu Jan  1 00:00:25 2026\nlua-srpm-macros-1-18.fc45.noarch              Thu Jan  1 00:00:24 2026\nmeson-srpm-macros-1.12.1-3.fc45.noarch        Thu Jan  1 00:00:23 2026\nocaml-srpm-macros-11-4.fc45.noarch            Thu Jan  1 00:00:22 2026\nopenblas-srpm-macros-2-22.fc45.noarch         Thu Jan  1 00:00:21 2026\nopenssh-10.6p1-1.fc45.x86_64                  Thu Jan  1 00:00:20 2026\npackage-notes-srpm-macros-0.20-2.fc45.noarch  Thu Jan  1 00:00:19 2026\nperl-srpm-macros-1-65.fc45.noarch             Thu Jan  1 00:00:18 2026\npkgconf-m4-2.5.1-2.fc45.noarch                Thu Jan  1 00:00:17 2026\nqt5-srpm-macros-5.15.18-3.fc45.noarch         Thu Jan  1 00:00:16 2026\nqt6-srpm-macros-6.12.1-1.fc45.noarch          Thu Jan  1 00:00:15 2026\nrust-srpm-macros-28.5-2.fc45.noarch           Thu Jan  1 00:00:14 2026\ntree-sitter-srpm-macros-0.4.6-2.fc45.noarch   Thu Jan  1 00:00:13 2026\nlibxkbcommon-1.13.1-4.fc45.x86_64             Thu Jan  1 00:00:12 2026\nxkeyboard-config-2.48-4.fc45.noarch           Thu Jan  1 00:00:11 2026\ngdb-minimal-18.1-1.fc45.x86_64                Thu Jan  1 00:00:10 2026\nxxhash-libs-0.8.4-2.fc45.x86_64               Thu Jan  1 00:00:09 2026\nzig-srpm-macros-1-9.fc45.noarch               Thu Jan  1 00:00:08 2026\nzip-3.0-46.fc45.x86_64                        Thu Jan  1 00:00:07 2026\ndiffutils-3.12-6.fc45.x86_64                  Thu Jan  1 00:00:06 2026\ndwz-0.17-3.fc45.x86_64                        Thu Jan  1 00:00:05 2026\nfile-5.48-3.fc45.x86_64                       Thu Jan  1 00:00:04 2026\nlibfdisk-2.42.4-1.fc45.x86_64                 Thu Jan  1 00:00:03 2026\nunzip-6.0-71.fc45.x86_64                      Thu Jan  1 00:00:02 2026\nelfutils-debuginfod-client-0.197-1.fc45.x86_64 Thu Jan  1 00:00:01 2026\nsystemd-shared-262.2-1.fc45.x86_64            Thu Jan  1 00:00:00 2026\ngpg-pubkey-304a117145014780809e614491cc4899af11ffc5-6b206142 Thu Jan  1 00:00:00 2026\n",
         "stderr": "",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "krb5-libs-1.21.3-11.el10.x86_64               Mon Nov 16 17:33:25 2026\nyum-4.20.0-28.el10.alma.1.noarch              Mon Nov 16 17:33:15 2026\nxz-5.6.2-5.el10.x86_64                        Mon Nov 16 17:33:15 2026\nvim-minimal-9.1.083-25.el10_3.x86_64          Mon Nov 16 17:33:15 2026\ntar-1.35-13.el10_2.x86_64                     Mon Nov 16 17:33:15 2026\nrpm-plugin-syslog-4.19.1.1-29.el10_3.alma.1.x86_64 Mon Nov 16 17:33:15 2026\nrpm-4.19.1.1-29.el10_3.alma.1.x86_64          Mon Nov 16 17:33:15 2026\nrootfiles-8.1-54.el10.noarch                  Mon Nov 16 17:33:15 2026\npython3-systemd-235-11.el10.x86_64            Mon Nov 16 17:33:15 2026\npython3-dnf-plugins-core-4.7.0-12.el10.noarch Mon Nov 16 17:33:15 2026\nless-661-3.el10.x86_64                        Mon Nov 16 17:33:15 2026\niputils-20240905-5.el10.x86_64                Mon Nov 16 17:33:15 2026\nhostname-3.23-14.el10.x86_64                  Mon Nov 16 17:33:15 2026\ngzip-1.13-4.el10_2.x86_64                     Mon Nov 16 17:33:15 2026\ncrypto-policies-scripts-20260811-1.git4dcd294.el10.alma.1.noarch Mon Nov 16 17:33:15 2026\npython3-six-1.16.0-16.el10.noarch             Mon Nov 16 17:33:14 2026\npython3-rpm-4.19.1.1-29.el10_3.alma.1.x86_64  Mon Nov 16 17:33:14 2026\npython3-libs-3.12.16-2.el10_3.x86_64          Mon Nov 16 17:33:14 2026\npython3-libdnf-0.73.1-17.el10.alma.1.x86_64   Mon Nov 16 17:33:14 2026\npython3-libcomps-0.1.21-3.el10.x86_64         Mon Nov 16 17:33:14 2026\npython3-hawkey-0.73.1-17.el10.alma.1.x86_64   Mon Nov 16 17:33:14 2026\npython3-dnf-4.20.0-28.el10.alma.1.noarch      Mon Nov 16 17:33:14 2026\npython3-dbus-1.3.2-8.el10.x86_64              Mon Nov 16 17:33:14 2026\npython3-dateutil-2.9.0.post0-1.el10_0.noarch  Mon Nov 16 17:33:14 2026\ndnf-4.20.0-28.el10.alma.1.noarch              Mon Nov 16 17:33:14 2026\nrpm-build-libs-4.19.1.1-29.el10_3.alma.1.x86_64 Mon Nov 16 17:33:13 2026\npython3-3.12.16-2.el10_3.x86_64               Mon Nov 16 17:33:13 2026\nmpdecimal-2.5.1-12.el10.x86_64                Mon Nov 16 17:33:13 2026\nbinutils-2.41-66.el10_3.alma.1.x86_64         Mon Nov 16 17:33:13 2026\nsystemd-257-33.el10.alma.2.x86_64             Mon Nov 16 17:33:12 2026\nelfutils-libs-0.195-1.el10.x86_64             Mon Nov 16 17:33:12 2026\nelfutils-debuginfod-client-0.195-1.el10.x86_64 Mon Nov 16 17:33:12 2026\nbinutils-gold-2.41-66.el10_3.alma.1.x86_64    Mon Nov 16 17:33:12 2026\nsystemd-pam-257-33.el10.alma.2.x86_64         Mon Nov 16 17:33:11 2026\nlz4-libs-1.9.4-8.el10.x86_64                  Mon Nov 16 17:33:11 2026\nlibdnf-0.73.1-17.el10.alma.1.x86_64           Mon Nov 16 17:33:11 2026\nlibarchive-3.7.7-11.el10_2.x86_64             Mon Nov 16 17:33:11 2026\nelfutils-default-yama-scope-0.195-1.el10.noarch Mon Nov 16 17:33:11 2026\nrpm-sign-libs-4.19.1.1-29.el10_3.alma.1.x86_64 Mon Nov 16 17:33:10 2026\nlibyaml-0.2.5-16.el10.x86_64                  Mon Nov 16 17:33:10 2026\nlibverto-0.3.2-10.el10.x86_64                 Mon Nov 16 17:33:10 2026\nlibseccomp-2.5.6-1.el10.x86_64                Mon Nov 16 17:33:10 2026\nlibrepo-1.19.0-1.el10.x86_64                  Mon Nov 16 17:33:10 2026\nlibnghttp2-1.68.0-6.el10.x86_64               Mon Nov 16 17:33:10 2026\nlibmodulemd-2.15.0-12.el10.x86_64             Mon Nov 16 17:33:10 2026\nlibgomp-14.4.1-5.el10_3.alma.3.x86_64         Mon Nov 16 17:33:10 2026\nlibfdisk-2.40.2-24.el10_3.24.x86_64           Mon Nov 16 17:33:10 2026\nlibcurl-minimal-8.12.1-6.el10.x86_64          Mon Nov 16 17:33:10 2026\nlibcomps-0.1.21-3.el10.x86_64                 Mon Nov 16 17:33:10 2026\nlibcom_err-1.47.1-5.el10.x86_64               Mon Nov 16 17:33:10 2026\nkeyutils-1.6.3-5.el10.x86_64                  Mon Nov 16 17:33:10 2026\nima-evm-utils-1.6.2-6.el10.x86_64             Mon Nov 16 17:33:10 2026\ngdbm-libs-1.23-12.el10_0.x86_64               Mon Nov 16 17:33:10 2026\nfile-libs-5.45-12.el10.x86_64                 Mon Nov 16 17:33:10 2026\ndbus-common-1.14.10-6.el10.noarch             Mon Nov 16 17:33:10 2026\ndbus-broker-36-5.el10_3.x86_64                Mon Nov 16 17:33:10 2026\ndbus-1.14.10-6.el10.x86_64                    Mon Nov 16 17:33:10 2026\ncurl-8.12.1-6.el10.x86_64                     Mon Nov 16 17:33:10 2026\nutil-linux-core-2.40.2-24.el10_3.24.x86_64    Mon Nov 16 17:33:09 2026\ntpm2-tss-4.1.3-6.el10.x86_64                  Mon Nov 16 17:33:09 2026\nshadow-utils-4.15.0-13.el10.x86_64            Mon Nov 16 17:33:09 2026\nrpm-sequoia-1.10.2.3-1.el10.x86_64            Mon Nov 16 17:33:09 2026\nrpm-libs-4.19.1.1-29.el10_3.alma.1.x86_64     Mon Nov 16 17:33:09 2026\npython3-pip-wheel-23.3.2-11.el10_2.noarch     Mon Nov 16 17:33:09 2026\nmpfr-4.2.1-8.el10.x86_64                      Mon Nov 16 17:33:09 2026\nlibsolv-0.7.33-5.el10_2.alma.1.x86_64         Mon Nov 16 17:33:09 2026\nlibsemanage-3.11-1.el10.x86_64                Mon Nov 16 17:33:09 2026\nglib2-2.80.4-22.el10_3.23.x86_64              Mon Nov 16 17:33:09 2026\ngawk-5.3.0-7.el10.x86_64                      Mon Nov 16 17:33:09 2026\ndbus-libs-1.14.10-6.el10.x86_64               Mon Nov 16 17:33:09 2026\nattr-2.6.0-2.el10.x86_64                      Mon Nov 16 17:33:09 2026\nreadline-8.2-11.el10.x86_64                   Mon Nov 16 17:33:08 2026\nopenssl-libs-3.5.9-1.el10_3.alma.1.x86_64     Mon Nov 16 17:33:08 2026\nopenssl-fips-provider-3.5.9-1.el10_3.alma.1.x86_64 Mon Nov 16 17:33:08 2026\nlua-libs-5.4.8-1.el10.x86_64                  Mon Nov 16 17:33:08 2026\nlibunistring-1.1-10.el10.x86_64               Mon Nov 16 17:33:08 2026\nlibidn2-2.3.7-3.el10.x86_64                   Mon Nov 16 17:33:08 2026\ngnutls-3.8.10-5.el10_2.x86_64                 Mon Nov 16 17:33:08 2026\nsystemd-libs-257-33.el10.alma.2.x86_64        Mon Nov 16 17:33:04 2026\nsed-4.9-5.el10.x86_64                         Mon Nov 16 17:33:04 2026\npam-libs-1.6.1-11.el10.x86_64                 Mon Nov 16 17:33:04 2026\np11-kit-trust-0.26.4-1.el10_2.x86_64          Mon Nov 16 17:33:04 2026\np11-kit-0.26.4-1.el10_2.x86_64                Mon Nov 16 17:33:04 2026\nlibtasn1-4.20.0-5.el10_2.x86_64               Mon Nov 16 17:33:04 2026\nlibsmartcols-2.40.2-24.el10_3.24.x86_64       Mon Nov 16 17:33:04 2026\nlibsepol-3.11-2.el10.x86_64                   Mon Nov 16 17:33:04 2026\nlibselinux-3.11-2.el10.x86_64                 Mon Nov 16 17:33:04 2026\nlibmount-2.40.2-24.el10_3.24.x86_64           Mon Nov 16 17:33:04 2026\nlibeconf-0.6.2-4.el10.x86_64                  Mon Nov 16 17:33:04 2026\nlibcap-ng-0.9.3-2.el10.x86_64                 Mon Nov 16 17:33:04 2026\nlibcap-2.69-7.el10_2.1.x86_64                 Mon Nov 16 17:33:04 2026\nlibattr-2.6.0-2.el10.x86_64                   Mon Nov 16 17:33:04 2026\nkeyutils-libs-1.6.3-5.el10.x86_64             Mon Nov 16 17:33:04 2026\njson-c-0.18-3.el10.x86_64                     Mon Nov 16 17:33:04 2026\njansson-2.14-3.el10.x86_64                    Mon Nov 16 17:33:04 2026\ngmp-6.2.1-12.el10.x86_64                      Mon Nov 16 17:33:04 2026\nfindutils-4.10.0-5.el10.x86_64                Mon Nov 16 17:33:04 2026\nexpat-2.7.3-2.el10_3.4.x86_64                 Mon Nov 16 17:33:04 2026\ncoreutils-single-9.5-14.el10_3.x86_64         Mon Nov 16 17:33:04 2026\nca-certificates-2026.2.92_v9.0.319-100.3.el10_2.noarch Mon Nov 16 17:33:04 2026\naudit-libs-4.2.1-3.el10.x86_64                Mon Nov 16 17:33:04 2026\nalternatives-1.30-2.el10.x86_64               Mon Nov 16 17:33:04 2026\nzlib-ng-compat-2.2.3-3.el10_1.x86_64          Mon Nov 16 17:33:03 2026\nxz-libs-5.6.2-5.el10.x86_64                   Mon Nov 16 17:33:03 2026\nvim-data-9.1.083-25.el10_3.noarch             Mon Nov 16 17:33:03 2026\ntzdata-2026f-1.el10_3.noarch                  Mon Nov 16 17:33:03 2026\nsqlite-libs-3.46.1-6.el10_2.x86_64            Mon Nov 16 17:33:03 2026\nsetup-2.14.5-7.el10.noarch                    Mon Nov 16 17:33:03 2026\npopt-1.19-8.el10.x86_64                       Mon Nov 16 17:33:03 2026\npcre2-syntax-10.44-1.5.el10_2.noarch          Mon Nov 16 17:33:03 2026\npcre2-10.44-1.5.el10_2.x86_64                 Mon Nov 16 17:33:03 2026\nncurses-libs-6.4-15.20240127.el10_1.x86_64    Mon Nov 16 17:33:03 2026\nncurses-base-6.4-15.20240127.el10_1.noarch    Mon Nov 16 17:33:03 2026\nlibzstd-1.5.5-9.el10.x86_64                   Mon Nov 16 17:33:03 2026\nlibxml2-2.12.5-15.el10_3.2.x86_64             Mon Nov 16 17:33:03 2026\nlibxcrypt-4.4.36-10.el10.x86_64               Mon Nov 16 17:33:03 2026\nlibuuid-2.40.2-24.el10_3.24.x86_64            Mon Nov 16 17:33:03 2026\nlibstdc++-14.4.1-5.el10_3.alma.3.x86_64       Mon Nov 16 17:33:03 2026\nlibgcc-14.4.1-5.el10_3.alma.3.x86_64          Mon Nov 16 17:33:03 2026\nlibffi-3.4.4-10.el10.x86_64                   Mon Nov 16 17:33:03 2026\nlibblkid-2.40.2-24.el10_3.24.x86_64           Mon Nov 16 17:33:03 2026\nlibacl-2.4.0-2.el10.x86_64                    Mon Nov 16 17:33:03 2026\ngrep-3.11-10.el10.x86_64                      Mon Nov 16 17:33:03 2026\nglibc-minimal-langpack-2.39-147.el10_3.alma.1.x86_64 Mon Nov 16 17:33:03 2026\nglibc-common-2.39-147.el10_3.alma.1.x86_64    Mon Nov 16 17:33:03 2026\nglibc-2.39-147.el10_3.alma.1.x86_64           Mon Nov 16 17:33:03 2026\nfilesystem-3.18-17.el10.x86_64                Mon Nov 16 17:33:03 2026\nelfutils-libelf-0.195-1.el10.x86_64           Mon Nov 16 17:33:03 2026\ndnf-data-4.20.0-28.el10.alma.1.noarch         Mon Nov 16 17:33:03 2026\ncrypto-policies-20260811-1.git4dcd294.el10.alma.1.noarch Mon Nov 16 17:33:03 2026\nbzip2-libs-1.0.8-25.el10.x86_64               Mon Nov 16 17:33:03 2026\nbash-5.2.26-6.el10.x86_64                     Mon Nov 16 17:33:03 2026\nbasesystem-11-22.el10.noarch                  Mon Nov 16 17:33:03 2026\nalmalinux-repos-10.3-15.el10.x86_64           Mon Nov 16 17:33:03 2026\nalmalinux-release-10.3-15.el10.x86_64         Mon Nov 16 17:33:03 2026\nalmalinux-gpg-keys-10.3-15.el10.x86_64        Mon Nov 16 17:33:03 2026\ngpg-pubkey-c2a1e572-668fe8ef                  Mon Nov 16 17:32:58 2026\nninja-polish-1.0-1.noarch                     Sat Mar 21 04:00:00 2026\ndojo-scroll-1.0-1.noarch                      Fri Mar 20 12:00:00 2026\nkatana-2.0-1.noarch                           Sat Mar 14 10:00:00 2026\nsmoke-bomb-3.1-4.noarch                       Thu Feb 12 03:00:00 2026\nshuriken-1.0-1.noarch                         Sat Jan 10 09:00:01 2026\nink-stone-2.0-1.noarch                        Tue Jan  6 00:00:00 2026\ntraining-dummy-1.0-1.noarch                   Mon Jan  5 00:00:00 2026\nlantern-1.0-1.noarch                          Mon Jan  5 00:00:00 2026\ndnf-plugins-core-4.7.0-12.el10.noarch         Thu Jan  1 00:00:58 2026\nglibc-gconv-extra-2.39-147.el10_3.alma.1.x86_64 Thu Jan  1 00:00:57 2026\nrpm-sign-4.19.1.1-29.el10_3.alma.1.x86_64     Thu Jan  1 00:00:56 2026\nsystemd-rpm-macros-257-33.el10.alma.2.noarch  Thu Jan  1 00:00:55 2026\nauthselect-1.5.3-1.el10.x86_64                Thu Jan  1 00:00:54 2026\nopenssh-server-9.9p1-34.el10_3.alma.1.x86_64  Thu Jan  1 00:00:53 2026\ngnupg2-2.4.5-5.el10.x86_64                    Thu Jan  1 00:00:52 2026\ncreaterepo_c-1.1.2-4.el10.x86_64              Thu Jan  1 00:00:51 2026\ncreaterepo_c-libs-1.1.2-4.el10.x86_64         Thu Jan  1 00:00:50 2026\npyproject-srpm-macros-1.23.2-1.el10.noarch    Thu Jan  1 00:00:49 2026\nrpm-build-4.19.1.1-29.el10_3.alma.1.x86_64    Thu Jan  1 00:00:48 2026\nredhat-rpm-config-296-1.el10.alma.2.noarch    Thu Jan  1 00:00:47 2026\npython-srpm-macros-3.12-11.el10.noarch        Thu Jan  1 00:00:46 2026\ngo-srpm-macros-3.8.0-1.el10.noarch            Thu Jan  1 00:00:45 2026\nforge-srpm-macros-0.4.0-6.el10.noarch         Thu Jan  1 00:00:44 2026\nfonts-srpm-macros-2.0.5-18.el10.noarch        Thu Jan  1 00:00:43 2026\nefi-srpm-macros-6-8.el10.alma.2.noarch        Thu Jan  1 00:00:42 2026\nkernel-srpm-macros-1.0-29.el10.noarch         Thu Jan  1 00:00:41 2026\nlua-srpm-macros-1-15.el10.noarch              Thu Jan  1 00:00:40 2026\nocaml-srpm-macros-10-4.el10.noarch            Thu Jan  1 00:00:39 2026\nopenblas-srpm-macros-2-19.el10.noarch         Thu Jan  1 00:00:38 2026\npackage-notes-srpm-macros-0.5-13.el10.noarch  Thu Jan  1 00:00:37 2026\nperl-srpm-macros-1-57.el10.noarch             Thu Jan  1 00:00:36 2026\nqt6-srpm-macros-6.10.1-1.el10.noarch          Thu Jan  1 00:00:35 2026\nrust-toolset-srpm-macros-1.97.1-5.el10_3.alma.1.noarch Thu Jan  1 00:00:34 2026\nbzip2-1.0.8-25.el10.x86_64                    Thu Jan  1 00:00:33 2026\ncpio-2.15-3.el10.x86_64                       Thu Jan  1 00:00:32 2026\nopenldap-2.6.13-1.el10.x86_64                 Thu Jan  1 00:00:31 2026\ncyrus-sasl-lib-2.1.28-30.el10_2.x86_64        Thu Jan  1 00:00:30 2026\ndiffutils-3.10-8.el10.x86_64                  Thu Jan  1 00:00:29 2026\npatch-2.7.6-26.el10_3.1.x86_64                Thu Jan  1 00:00:28 2026\ned-1.20-5.el10.x86_64                         Thu Jan  1 00:00:27 2026\nopenssh-9.9p1-34.el10_3.alma.1.x86_64         Thu Jan  1 00:00:26 2026\nutil-linux-2.40.2-24.el10_3.24.x86_64         Thu Jan  1 00:00:25 2026\npam-1.6.1-11.el10.x86_64                      Thu Jan  1 00:00:24 2026\ngdbm-1.23-12.el10_0.x86_64                    Thu Jan  1 00:00:23 2026\nlibevent-2.1.13-1.el10_2.x86_64               Thu Jan  1 00:00:22 2026\npkgconf-pkg-config-2.1.0-3.el10.x86_64        Thu Jan  1 00:00:21 2026\npkgconf-2.1.0-3.el10.x86_64                   Thu Jan  1 00:00:20 2026\nlibpkgconf-2.1.0-3.el10.x86_64                Thu Jan  1 00:00:19 2026\nlibutempter-1.2.1-15.el10.x86_64              Thu Jan  1 00:00:18 2026\nnpth-1.6-21.el10.x86_64                       Thu Jan  1 00:00:17 2026\npkgconf-m4-2.1.0-3.el10.noarch                Thu Jan  1 00:00:16 2026\nzstd-1.5.5-9.el10_3.1.x86_64                  Thu Jan  1 00:00:15 2026\nlibksba-1.6.7-2.el10.x86_64                   Thu Jan  1 00:00:14 2026\nlibgcrypt-1.11.0-7.el10_2.x86_64              Thu Jan  1 00:00:13 2026\nlibassuan-2.5.6-6.el10.x86_64                 Thu Jan  1 00:00:12 2026\nzip-3.0-45.el10.x86_64                        Thu Jan  1 00:00:11 2026\nlibpwquality-1.4.5-13.el10.x86_64             Thu Jan  1 00:00:10 2026\ncracklib-dicts-2.9.11-8.el10.x86_64           Thu Jan  1 00:00:09 2026\ndebugedit-5.3-2.el10.x86_64                   Thu Jan  1 00:00:08 2026\ndwz-0.16-1.el10.x86_64                        Thu Jan  1 00:00:07 2026\ngdb-minimal-17.2-4.el10_3.x86_64              Thu Jan  1 00:00:06 2026\nauthselect-libs-1.5.3-1.el10.x86_64           Thu Jan  1 00:00:05 2026\ncracklib-2.9.11-8.el10.x86_64                 Thu Jan  1 00:00:04 2026\nelfutils-0.195-1.el10.x86_64                  Thu Jan  1 00:00:03 2026\nfile-5.45-12.el10.x86_64                      Thu Jan  1 00:00:02 2026\nunzip-6.0-69.el10.x86_64                      Thu Jan  1 00:00:01 2026\nlibgpg-error-1.50-2.el10.x86_64               Thu Jan  1 00:00:00 2026\ngpg-pubkey-3c6eed62-6b205b35                  Thu Jan  1 00:00:00 2026\n",
+        "stdout": "krb5-libs-1.21.3-11.el10.x86_64               Mon Nov 16 17:33:25 2026\nyum-4.20.0-28.el10.alma.1.noarch              Mon Nov 16 17:33:15 2026\nxz-5.6.2-5.el10.x86_64                        Mon Nov 16 17:33:15 2026\nvim-minimal-9.1.083-25.el10_3.x86_64          Mon Nov 16 17:33:15 2026\ntar-1.35-13.el10_2.x86_64                     Mon Nov 16 17:33:15 2026\nrpm-plugin-syslog-4.19.1.1-29.el10_3.alma.1.x86_64 Mon Nov 16 17:33:15 2026\nrpm-4.19.1.1-29.el10_3.alma.1.x86_64          Mon Nov 16 17:33:15 2026\nrootfiles-8.1-54.el10.noarch                  Mon Nov 16 17:33:15 2026\npython3-systemd-235-11.el10.x86_64            Mon Nov 16 17:33:15 2026\npython3-dnf-plugins-core-4.7.0-12.el10.noarch Mon Nov 16 17:33:15 2026\nless-661-3.el10.x86_64                        Mon Nov 16 17:33:15 2026\niputils-20240905-5.el10.x86_64                Mon Nov 16 17:33:15 2026\nhostname-3.23-14.el10.x86_64                  Mon Nov 16 17:33:15 2026\ngzip-1.13-4.el10_2.x86_64                     Mon Nov 16 17:33:15 2026\ncrypto-policies-scripts-20260811-1.git4dcd294.el10.alma.1.noarch Mon Nov 16 17:33:15 2026\npython3-six-1.16.0-16.el10.noarch             Mon Nov 16 17:33:14 2026\npython3-rpm-4.19.1.1-29.el10_3.alma.1.x86_64  Mon Nov 16 17:33:14 2026\npython3-libs-3.12.16-2.el10_3.x86_64          Mon Nov 16 17:33:14 2026\npython3-libdnf-0.73.1-17.el10.alma.1.x86_64   Mon Nov 16 17:33:14 2026\npython3-libcomps-0.1.21-3.el10.x86_64         Mon Nov 16 17:33:14 2026\npython3-hawkey-0.73.1-17.el10.alma.1.x86_64   Mon Nov 16 17:33:14 2026\npython3-dnf-4.20.0-28.el10.alma.1.noarch      Mon Nov 16 17:33:14 2026\npython3-dbus-1.3.2-8.el10.x86_64              Mon Nov 16 17:33:14 2026\npython3-dateutil-2.9.0.post0-1.el10_0.noarch  Mon Nov 16 17:33:14 2026\ndnf-4.20.0-28.el10.alma.1.noarch              Mon Nov 16 17:33:14 2026\nrpm-build-libs-4.19.1.1-29.el10_3.alma.1.x86_64 Mon Nov 16 17:33:13 2026\npython3-3.12.16-2.el10_3.x86_64               Mon Nov 16 17:33:13 2026\nmpdecimal-2.5.1-12.el10.x86_64                Mon Nov 16 17:33:13 2026\nbinutils-2.41-66.el10_3.alma.1.x86_64         Mon Nov 16 17:33:13 2026\nsystemd-257-33.el10.alma.2.x86_64             Mon Nov 16 17:33:12 2026\nelfutils-libs-0.195-1.el10.x86_64             Mon Nov 16 17:33:12 2026\nelfutils-debuginfod-client-0.195-1.el10.x86_64 Mon Nov 16 17:33:12 2026\nbinutils-gold-2.41-66.el10_3.alma.1.x86_64    Mon Nov 16 17:33:12 2026\nsystemd-pam-257-33.el10.alma.2.x86_64         Mon Nov 16 17:33:11 2026\nlz4-libs-1.9.4-8.el10.x86_64                  Mon Nov 16 17:33:11 2026\nlibdnf-0.73.1-17.el10.alma.1.x86_64           Mon Nov 16 17:33:11 2026\nlibarchive-3.7.7-11.el10_2.x86_64             Mon Nov 16 17:33:11 2026\nelfutils-default-yama-scope-0.195-1.el10.noarch Mon Nov 16 17:33:11 2026\nrpm-sign-libs-4.19.1.1-29.el10_3.alma.1.x86_64 Mon Nov 16 17:33:10 2026\nlibyaml-0.2.5-16.el10.x86_64                  Mon Nov 16 17:33:10 2026\nlibverto-0.3.2-10.el10.x86_64                 Mon Nov 16 17:33:10 2026\nlibseccomp-2.5.6-1.el10.x86_64                Mon Nov 16 17:33:10 2026\nlibrepo-1.19.0-1.el10.x86_64                  Mon Nov 16 17:33:10 2026\nlibnghttp2-1.68.0-6.el10.x86_64               Mon Nov 16 17:33:10 2026\nlibmodulemd-2.15.0-12.el10.x86_64             Mon Nov 16 17:33:10 2026\nlibgomp-14.4.1-5.el10_3.alma.3.x86_64         Mon Nov 16 17:33:10 2026\nlibfdisk-2.40.2-24.el10_3.24.x86_64           Mon Nov 16 17:33:10 2026\nlibcurl-minimal-8.12.1-6.el10.x86_64          Mon Nov 16 17:33:10 2026\nlibcomps-0.1.21-3.el10.x86_64                 Mon Nov 16 17:33:10 2026\nlibcom_err-1.47.1-5.el10.x86_64               Mon Nov 16 17:33:10 2026\nkeyutils-1.6.3-5.el10.x86_64                  Mon Nov 16 17:33:10 2026\nima-evm-utils-1.6.2-6.el10.x86_64             Mon Nov 16 17:33:10 2026\ngdbm-libs-1.23-12.el10_0.x86_64               Mon Nov 16 17:33:10 2026\nfile-libs-5.45-12.el10.x86_64                 Mon Nov 16 17:33:10 2026\ndbus-common-1.14.10-6.el10.noarch             Mon Nov 16 17:33:10 2026\ndbus-broker-36-5.el10_3.x86_64                Mon Nov 16 17:33:10 2026\ndbus-1.14.10-6.el10.x86_64                    Mon Nov 16 17:33:10 2026\ncurl-8.12.1-6.el10.x86_64                     Mon Nov 16 17:33:10 2026\nutil-linux-core-2.40.2-24.el10_3.24.x86_64    Mon Nov 16 17:33:09 2026\ntpm2-tss-4.1.3-6.el10.x86_64                  Mon Nov 16 17:33:09 2026\nshadow-utils-4.15.0-13.el10.x86_64            Mon Nov 16 17:33:09 2026\nrpm-sequoia-1.10.2.3-1.el10.x86_64            Mon Nov 16 17:33:09 2026\nrpm-libs-4.19.1.1-29.el10_3.alma.1.x86_64     Mon Nov 16 17:33:09 2026\npython3-pip-wheel-23.3.2-11.el10_2.noarch     Mon Nov 16 17:33:09 2026\nmpfr-4.2.1-8.el10.x86_64                      Mon Nov 16 17:33:09 2026\nlibsolv-0.7.33-5.el10_2.alma.1.x86_64         Mon Nov 16 17:33:09 2026\nlibsemanage-3.11-1.el10.x86_64                Mon Nov 16 17:33:09 2026\nglib2-2.80.4-22.el10_3.23.x86_64              Mon Nov 16 17:33:09 2026\ngawk-5.3.0-7.el10.x86_64                      Mon Nov 16 17:33:09 2026\ndbus-libs-1.14.10-6.el10.x86_64               Mon Nov 16 17:33:09 2026\nattr-2.6.0-2.el10.x86_64                      Mon Nov 16 17:33:09 2026\nreadline-8.2-11.el10.x86_64                   Mon Nov 16 17:33:08 2026\nopenssl-libs-3.5.9-1.el10_3.alma.1.x86_64     Mon Nov 16 17:33:08 2026\nopenssl-fips-provider-3.5.9-1.el10_3.alma.1.x86_64 Mon Nov 16 17:33:08 2026\nlua-libs-5.4.8-1.el10.x86_64                  Mon Nov 16 17:33:08 2026\nlibunistring-1.1-10.el10.x86_64               Mon Nov 16 17:33:08 2026\nlibidn2-2.3.7-3.el10.x86_64                   Mon Nov 16 17:33:08 2026\ngnutls-3.8.10-5.el10_2.x86_64                 Mon Nov 16 17:33:08 2026\nsystemd-libs-257-33.el10.alma.2.x86_64        Mon Nov 16 17:33:04 2026\nsed-4.9-5.el10.x86_64                         Mon Nov 16 17:33:04 2026\npam-libs-1.6.1-11.el10.x86_64                 Mon Nov 16 17:33:04 2026\np11-kit-trust-0.26.4-1.el10_2.x86_64          Mon Nov 16 17:33:04 2026\np11-kit-0.26.4-1.el10_2.x86_64                Mon Nov 16 17:33:04 2026\nlibtasn1-4.20.0-5.el10_2.x86_64               Mon Nov 16 17:33:04 2026\nlibsmartcols-2.40.2-24.el10_3.24.x86_64       Mon Nov 16 17:33:04 2026\nlibsepol-3.11-2.el10.x86_64                   Mon Nov 16 17:33:04 2026\nlibselinux-3.11-2.el10.x86_64                 Mon Nov 16 17:33:04 2026\nlibmount-2.40.2-24.el10_3.24.x86_64           Mon Nov 16 17:33:04 2026\nlibeconf-0.6.2-4.el10.x86_64                  Mon Nov 16 17:33:04 2026\nlibcap-ng-0.9.3-2.el10.x86_64                 Mon Nov 16 17:33:04 2026\nlibcap-2.69-7.el10_2.1.x86_64                 Mon Nov 16 17:33:04 2026\nlibattr-2.6.0-2.el10.x86_64                   Mon Nov 16 17:33:04 2026\nkeyutils-libs-1.6.3-5.el10.x86_64             Mon Nov 16 17:33:04 2026\njson-c-0.18-3.el10.x86_64                     Mon Nov 16 17:33:04 2026\njansson-2.14-3.el10.x86_64                    Mon Nov 16 17:33:04 2026\ngmp-6.2.1-12.el10.x86_64                      Mon Nov 16 17:33:04 2026\nfindutils-4.10.0-5.el10.x86_64                Mon Nov 16 17:33:04 2026\nexpat-2.7.3-2.el10_3.4.x86_64                 Mon Nov 16 17:33:04 2026\ncoreutils-single-9.5-14.el10_3.x86_64         Mon Nov 16 17:33:04 2026\nca-certificates-2026.2.92_v9.0.319-100.3.el10_2.noarch Mon Nov 16 17:33:04 2026\naudit-libs-4.2.1-3.el10.x86_64                Mon Nov 16 17:33:04 2026\nalternatives-1.30-2.el10.x86_64               Mon Nov 16 17:33:04 2026\nzlib-ng-compat-2.2.3-3.el10_1.x86_64          Mon Nov 16 17:33:03 2026\nxz-libs-5.6.2-5.el10.x86_64                   Mon Nov 16 17:33:03 2026\nvim-data-9.1.083-25.el10_3.noarch             Mon Nov 16 17:33:03 2026\ntzdata-2026f-1.el10_3.noarch                  Mon Nov 16 17:33:03 2026\nsqlite-libs-3.46.1-6.el10_2.x86_64            Mon Nov 16 17:33:03 2026\nsetup-2.14.5-7.el10.noarch                    Mon Nov 16 17:33:03 2026\npopt-1.19-8.el10.x86_64                       Mon Nov 16 17:33:03 2026\npcre2-syntax-10.44-1.5.el10_2.noarch          Mon Nov 16 17:33:03 2026\npcre2-10.44-1.5.el10_2.x86_64                 Mon Nov 16 17:33:03 2026\nncurses-libs-6.4-15.20240127.el10_1.x86_64    Mon Nov 16 17:33:03 2026\nncurses-base-6.4-15.20240127.el10_1.noarch    Mon Nov 16 17:33:03 2026\nlibzstd-1.5.5-9.el10.x86_64                   Mon Nov 16 17:33:03 2026\nlibxml2-2.12.5-15.el10_3.2.x86_64             Mon Nov 16 17:33:03 2026\nlibxcrypt-4.4.36-10.el10.x86_64               Mon Nov 16 17:33:03 2026\nlibuuid-2.40.2-24.el10_3.24.x86_64            Mon Nov 16 17:33:03 2026\nlibstdc++-14.4.1-5.el10_3.alma.3.x86_64       Mon Nov 16 17:33:03 2026\nlibgcc-14.4.1-5.el10_3.alma.3.x86_64          Mon Nov 16 17:33:03 2026\nlibffi-3.4.4-10.el10.x86_64                   Mon Nov 16 17:33:03 2026\nlibblkid-2.40.2-24.el10_3.24.x86_64           Mon Nov 16 17:33:03 2026\nlibacl-2.4.0-2.el10.x86_64                    Mon Nov 16 17:33:03 2026\ngrep-3.11-10.el10.x86_64                      Mon Nov 16 17:33:03 2026\nglibc-minimal-langpack-2.39-147.el10_3.alma.1.x86_64 Mon Nov 16 17:33:03 2026\nglibc-common-2.39-147.el10_3.alma.1.x86_64    Mon Nov 16 17:33:03 2026\nglibc-2.39-147.el10_3.alma.1.x86_64           Mon Nov 16 17:33:03 2026\nfilesystem-3.18-17.el10.x86_64                Mon Nov 16 17:33:03 2026\nelfutils-libelf-0.195-1.el10.x86_64           Mon Nov 16 17:33:03 2026\ndnf-data-4.20.0-28.el10.alma.1.noarch         Mon Nov 16 17:33:03 2026\ncrypto-policies-20260811-1.git4dcd294.el10.alma.1.noarch Mon Nov 16 17:33:03 2026\nbzip2-libs-1.0.8-25.el10.x86_64               Mon Nov 16 17:33:03 2026\nbash-5.2.26-6.el10.x86_64                     Mon Nov 16 17:33:03 2026\nbasesystem-11-22.el10.noarch                  Mon Nov 16 17:33:03 2026\nalmalinux-repos-10.3-15.el10.x86_64           Mon Nov 16 17:33:03 2026\nalmalinux-release-10.3-15.el10.x86_64         Mon Nov 16 17:33:03 2026\nalmalinux-gpg-keys-10.3-15.el10.x86_64        Mon Nov 16 17:33:03 2026\ngpg-pubkey-c2a1e572-668fe8ef                  Mon Nov 16 17:32:58 2026\nninja-polish-1.0-1.noarch                     Sat Mar 21 04:00:00 2026\ndojo-scroll-1.0-1.noarch                      Fri Mar 20 12:00:00 2026\nkatana-2.0-1.noarch                           Sat Mar 14 10:00:00 2026\nsmoke-bomb-3.1-4.noarch                       Thu Feb 12 03:00:00 2026\nshuriken-1.0-1.noarch                         Sat Jan 10 09:00:01 2026\ntraining-dummy-1.0-1.noarch                   Mon Jan  5 00:00:00 2026\ndnf-plugins-core-4.7.0-12.el10.noarch         Thu Jan  1 00:00:58 2026\nglibc-gconv-extra-2.39-147.el10_3.alma.1.x86_64 Thu Jan  1 00:00:57 2026\nrpm-sign-4.19.1.1-29.el10_3.alma.1.x86_64     Thu Jan  1 00:00:56 2026\nsystemd-rpm-macros-257-33.el10.alma.2.noarch  Thu Jan  1 00:00:55 2026\nauthselect-1.5.3-1.el10.x86_64                Thu Jan  1 00:00:54 2026\nopenssh-server-9.9p1-34.el10_3.alma.1.x86_64  Thu Jan  1 00:00:53 2026\ngnupg2-2.4.5-5.el10.x86_64                    Thu Jan  1 00:00:52 2026\ncreaterepo_c-1.1.2-4.el10.x86_64              Thu Jan  1 00:00:51 2026\ncreaterepo_c-libs-1.1.2-4.el10.x86_64         Thu Jan  1 00:00:50 2026\npyproject-srpm-macros-1.23.2-1.el10.noarch    Thu Jan  1 00:00:49 2026\nrpm-build-4.19.1.1-29.el10_3.alma.1.x86_64    Thu Jan  1 00:00:48 2026\nredhat-rpm-config-296-1.el10.alma.2.noarch    Thu Jan  1 00:00:47 2026\npython-srpm-macros-3.12-11.el10.noarch        Thu Jan  1 00:00:46 2026\ngo-srpm-macros-3.8.0-1.el10.noarch            Thu Jan  1 00:00:45 2026\nforge-srpm-macros-0.4.0-6.el10.noarch         Thu Jan  1 00:00:44 2026\nfonts-srpm-macros-2.0.5-18.el10.noarch        Thu Jan  1 00:00:43 2026\nefi-srpm-macros-6-8.el10.alma.2.noarch        Thu Jan  1 00:00:42 2026\nkernel-srpm-macros-1.0-29.el10.noarch         Thu Jan  1 00:00:41 2026\nlua-srpm-macros-1-15.el10.noarch              Thu Jan  1 00:00:40 2026\nocaml-srpm-macros-10-4.el10.noarch            Thu Jan  1 00:00:39 2026\nopenblas-srpm-macros-2-19.el10.noarch         Thu Jan  1 00:00:38 2026\npackage-notes-srpm-macros-0.5-13.el10.noarch  Thu Jan  1 00:00:37 2026\nperl-srpm-macros-1-57.el10.noarch             Thu Jan  1 00:00:36 2026\nqt6-srpm-macros-6.10.1-1.el10.noarch          Thu Jan  1 00:00:35 2026\nrust-toolset-srpm-macros-1.97.1-5.el10_3.alma.1.noarch Thu Jan  1 00:00:34 2026\nbzip2-1.0.8-25.el10.x86_64                    Thu Jan  1 00:00:33 2026\ncpio-2.15-3.el10.x86_64                       Thu Jan  1 00:00:32 2026\nopenldap-2.6.13-1.el10.x86_64                 Thu Jan  1 00:00:31 2026\ncyrus-sasl-lib-2.1.28-30.el10_2.x86_64        Thu Jan  1 00:00:30 2026\ndiffutils-3.10-8.el10.x86_64                  Thu Jan  1 00:00:29 2026\npatch-2.7.6-26.el10_3.1.x86_64                Thu Jan  1 00:00:28 2026\ned-1.20-5.el10.x86_64                         Thu Jan  1 00:00:27 2026\nopenssh-9.9p1-34.el10_3.alma.1.x86_64         Thu Jan  1 00:00:26 2026\nutil-linux-2.40.2-24.el10_3.24.x86_64         Thu Jan  1 00:00:25 2026\npam-1.6.1-11.el10.x86_64                      Thu Jan  1 00:00:24 2026\ngdbm-1.23-12.el10_0.x86_64                    Thu Jan  1 00:00:23 2026\nlibevent-2.1.13-1.el10_2.x86_64               Thu Jan  1 00:00:22 2026\npkgconf-pkg-config-2.1.0-3.el10.x86_64        Thu Jan  1 00:00:21 2026\npkgconf-2.1.0-3.el10.x86_64                   Thu Jan  1 00:00:20 2026\nlibpkgconf-2.1.0-3.el10.x86_64                Thu Jan  1 00:00:19 2026\nlibutempter-1.2.1-15.el10.x86_64              Thu Jan  1 00:00:18 2026\nnpth-1.6-21.el10.x86_64                       Thu Jan  1 00:00:17 2026\npkgconf-m4-2.1.0-3.el10.noarch                Thu Jan  1 00:00:16 2026\nzstd-1.5.5-9.el10_3.1.x86_64                  Thu Jan  1 00:00:15 2026\nlibksba-1.6.7-2.el10.x86_64                   Thu Jan  1 00:00:14 2026\nlibgcrypt-1.11.0-7.el10_2.x86_64              Thu Jan  1 00:00:13 2026\nlibassuan-2.5.6-6.el10.x86_64                 Thu Jan  1 00:00:12 2026\nzip-3.0-45.el10.x86_64                        Thu Jan  1 00:00:11 2026\nlibpwquality-1.4.5-13.el10.x86_64             Thu Jan  1 00:00:10 2026\ncracklib-dicts-2.9.11-8.el10.x86_64           Thu Jan  1 00:00:09 2026\ndebugedit-5.3-2.el10.x86_64                   Thu Jan  1 00:00:08 2026\ndwz-0.16-1.el10.x86_64                        Thu Jan  1 00:00:07 2026\ngdb-minimal-17.2-4.el10_3.x86_64              Thu Jan  1 00:00:06 2026\nauthselect-libs-1.5.3-1.el10.x86_64           Thu Jan  1 00:00:05 2026\ncracklib-2.9.11-8.el10.x86_64                 Thu Jan  1 00:00:04 2026\nelfutils-0.195-1.el10.x86_64                  Thu Jan  1 00:00:03 2026\nfile-5.45-12.el10.x86_64                      Thu Jan  1 00:00:02 2026\nunzip-6.0-69.el10.x86_64                      Thu Jan  1 00:00:01 2026\nlibgpg-error-1.50-2.el10.x86_64               Thu Jan  1 00:00:00 2026\ngpg-pubkey-fd30b4fa-6b206137                  Thu Jan  1 00:00:00 2026\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -692,11 +692,11 @@
       "command": "dnf info dark-scroll",
       "fedora": {
         "stdout": "Available packages\nName           : dark-scroll\nEpoch          : 0\nVersion        : 6.6.6\nRelease        : 1\nArchitecture   : noarch\nDownload size  : 7.4 KiB\nInstalled size : 45.0   B\nSource         : dark-scroll-6.6.6-1.src.rpm\nRepository     : dojo\nSummary        : Forbidden techniques of the Dependency Hell Clan\nURL            : https://dojo.example/dark-scroll\nLicense        : MIT\nDescription    : Do not install. Inspect first.\nVendor         : \n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:08 ago on 2026-12-14 21:10:21.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:07 ago on 2026-12-14 21:36:02.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Last metadata expiration check: 0:00:08 ago on Mon Dec 14 21:10:11 2026.\nAvailable Packages\nName         : dark-scroll\nVersion      : 6.6.6\nRelease      : 1\nArchitecture : noarch\nSize         : 7.5 k\nSource       : dark-scroll-6.6.6-1.src.rpm\nRepository   : dojo\nSummary      : Forbidden techniques of the Dependency Hell Clan\nURL          : https://dojo.example/dark-scroll\nLicense      : MIT\nDescription  : Do not install. Inspect first.\n\n",
+        "stdout": "Last metadata expiration check: 0:00:09 ago on Mon Dec 14 21:35:50 2026.\nAvailable Packages\nName         : dark-scroll\nVersion      : 6.6.6\nRelease      : 1\nArchitecture : noarch\nSize         : 7.5 k\nSource       : dark-scroll-6.6.6-1.src.rpm\nRepository   : dojo\nSummary      : Forbidden techniques of the Dependency Hell Clan\nURL          : https://dojo.example/dark-scroll\nLicense      : MIT\nDescription  : Do not install. Inspect first.\n\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -725,7 +725,7 @@
       },
       "alma": {
         "stdout": "/etc/dark-scroll\n/etc/dark-scroll/curse.conf\n/usr/bin/dark-scroll\n",
-        "stderr": "The Dojo                                        484 kB/s | 2.5 kB     00:00    \n",
+        "stderr": "The Dojo                                        444 kB/s | 2.5 kB     00:00    \n",
         "exitCode": 0
       }
     },
@@ -734,7 +734,7 @@
       "command": "dnf provides /usr/bin/dark-scroll",
       "fedora": {
         "stdout": "dark-scroll-6.6.6-1.noarch : Forbidden techniques of the Dependency Hell Clan\nRepo         : dojo\nMatched From : \nFilename     : /usr/bin/dark-scroll\n\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:00 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
@@ -748,7 +748,7 @@
       "command": "dnf repoquery --requires dark-scroll",
       "fedora": {
         "stdout": "/bin/sh\n/usr/bin/sh\nshuriken\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
@@ -762,12 +762,12 @@
       "command": "dnf repoquery --whatrequires shuriken",
       "fedora": {
         "stdout": "dark-scroll-0:6.6.6-1.noarch\nkatana-0:1.0-1.noarch\nkatana-0:2.0-1.noarch\nsmoke-bomb-0:3.1-4.noarch\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "dark-scroll-0:6.6.6-1.noarch\nkatana-0:1.0-1.noarch\nkatana-0:2.0-1.noarch\nsmoke-bomb-0:3.1-4.noarch\n",
-        "stderr": "Last metadata expiration check: 0:00:01 ago on Mon Dec 14 21:10:20 2026.\n",
+        "stderr": "Last metadata expiration check: 0:00:01 ago on Mon Dec 14 21:36:00 2026.\n",
         "exitCode": 0
       }
     },
@@ -804,11 +804,11 @@
       "command": "dnf list --available",
       "fedora": {
         "stdout": "Available packages\ndark-scroll.noarch  6.6.6-1 dojo\ndojo-scroll.noarch  1.0-1   dojo\nkatana.noarch       2.0-1   dojo\nninja-polish.noarch 1.0-1   dojo\nshuriken.noarch     1.0-1   dojo\nsmoke-bomb.noarch   3.1-4   dojo\nwhetstone.noarch    1.0-1   dojo\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Last metadata expiration check: 0:00:02 ago on Mon Dec 14 21:10:20 2026.\nAvailable Packages\ndark-scroll.noarch                         6.6.6-1                          dojo\nwhetstone.noarch                           1.0-1                            dojo\n",
+        "stdout": "Last metadata expiration check: 0:00:02 ago on Mon Dec 14 21:36:00 2026.\nAvailable Packages\ndark-scroll.noarch                         6.6.6-1                          dojo\nwhetstone.noarch                           1.0-1                            dojo\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -818,12 +818,12 @@
       "command": "dnf search smoke",
       "fedora": {
         "stdout": "Matched fields: name, summary\n smoke-bomb.noarch\tVanish in a puff of smoke\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "======================== Name & Summary Matched: smoke =========================\nsmoke-bomb.noarch : Vanish in a puff of smoke\n",
-        "stderr": "Last metadata expiration check: 0:00:02 ago on Mon Dec 14 21:10:20 2026.\n",
+        "stderr": "Last metadata expiration check: 0:00:02 ago on Mon Dec 14 21:36:00 2026.\n",
         "exitCode": 0
       }
     },
@@ -846,12 +846,12 @@
       "command": "dnf repoquery --info dark-scroll",
       "fedora": {
         "stdout": "Name           : dark-scroll\nEpoch          : 0\nVersion        : 6.6.6\nRelease        : 1\nArchitecture   : noarch\nDownload size  : 7.4 KiB\nInstalled size : 45.0   B\nSource         : dark-scroll-6.6.6-1.src.rpm\nRepository     : dojo\nSummary        : Forbidden techniques of the Dependency Hell Clan\nURL            : https://dojo.example/dark-scroll\nLicense        : MIT\nDescription    : Do not install. Inspect first.\nVendor         : \n\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:02 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:02 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "Name         : dark-scroll\nVersion      : 6.6.6\nRelease      : 1\nArchitecture : noarch\nSize         : 7.5 k\nSource       : dark-scroll-6.6.6-1.src.rpm\nRepository   : dojo\nSummary      : Forbidden techniques of the Dependency Hell Clan\nURL          : https://dojo.example/dark-scroll\nLicense      : MIT\nDescription  : Do not install. Inspect first.\n",
-        "stderr": "Last metadata expiration check: 0:00:02 ago on Mon Dec 14 21:10:20 2026.\n",
+        "stderr": "Last metadata expiration check: 0:00:03 ago on Mon Dec 14 21:36:00 2026.\n",
         "exitCode": 0
       }
     },
@@ -1279,12 +1279,12 @@
       "id": "q-gpg-pubkey",
       "command": "rpm -q gpg-pubkey",
       "fedora": {
-        "stdout": "gpg-pubkey-4f50a6114cd5c6976a7f1179655a4b02f577861e-6888bc98\ngpg-pubkey-9c5d0872a1df9b41c41e52e567af728a791641a6-6b205b3f\n",
+        "stdout": "gpg-pubkey-4f50a6114cd5c6976a7f1179655a4b02f577861e-6888bc98\ngpg-pubkey-304a117145014780809e614491cc4899af11ffc5-6b206142\n",
         "stderr": "",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "gpg-pubkey-c2a1e572-668fe8ef\ngpg-pubkey-3c6eed62-6b205b35\n",
+        "stdout": "gpg-pubkey-c2a1e572-668fe8ef\ngpg-pubkey-fd30b4fa-6b206137\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -1321,12 +1321,12 @@
       "id": "qip-sealed-signature",
       "command": "rpm -qip sealed/katana-2.0-1.noarch.rpm | grep -A1 Signature",
       "fedora": {
-        "stdout": "Signature    :\n               RSA/SHA512, Mon Dec 14 21:10:23 2026, Key ID 67af728a791641a6\n",
+        "stdout": "Signature    :\n               RSA/SHA512, Mon Dec 14 21:36:03 2026, Key ID 91cc4899af11ffc5\n",
         "stderr": "",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Signature   :\n              RSA/SHA256, Mon Dec 14 21:10:13 2026, Key ID 4392bbf33c6eed62\n",
+        "stdout": "Signature   :\n              RSA/SHA256, Mon Dec 14 21:35:51 2026, Key ID ac880d85fd30b4fa\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -1868,12 +1868,12 @@
       "command": "dnf repoquery --location dark-scroll",
       "fedora": {
         "stdout": "file:///srv/dojo-repo/dark-scroll-6.6.6-1.noarch.rpm\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:12 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:13 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "file:///srv/dojo-repo/dark-scroll-6.6.6-1.noarch.rpm\n",
-        "stderr": "Last metadata expiration check: 0:00:12 ago on Mon Dec 14 21:10:20 2026.\n",
+        "stderr": "Last metadata expiration check: 0:00:13 ago on Mon Dec 14 21:36:00 2026.\n",
         "exitCode": 0
       }
     },
@@ -1938,12 +1938,12 @@
       "command": "dnf repoquery --whatsupplements katana",
       "fedora": {
         "stdout": "ninja-polish-0:1.0-1.noarch\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:13 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:14 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "ninja-polish-0:1.0-1.noarch\n",
-        "stderr": "Last metadata expiration check: 0:00:13 ago on Mon Dec 14 21:10:20 2026.\n",
+        "stderr": "Last metadata expiration check: 0:00:14 ago on Mon Dec 14 21:36:00 2026.\n",
         "exitCode": 0
       }
     },
@@ -1952,12 +1952,12 @@
       "command": "dnf repoquery --whatrecommends whetstone",
       "fedora": {
         "stdout": "katana-0:1.0-1.noarch\nkatana-0:2.0-1.noarch\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:13 ago on 2026-12-14 21:10:29.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:14 ago on 2026-12-14 21:36:09.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "katana-0:1.0-1.noarch\nkatana-0:2.0-1.noarch\n",
-        "stderr": "Last metadata expiration check: 0:00:14 ago on Mon Dec 14 21:10:20 2026.\n",
+        "stderr": "Last metadata expiration check: 0:00:14 ago on Mon Dec 14 21:36:00 2026.\n",
         "exitCode": 0
       }
     },
@@ -2133,12 +2133,12 @@
       "id": "ex-verify-all",
       "command": "rpm -Va",
       "fedora": {
-        "stdout": ".....UG..  g /proc\n.....UG..  g /sys\nS.5....T.  c /etc/dnf/dnf.conf\n........P    /usr/bin/newgidmap\n........P    /usr/bin/newuidmap\n.M.......  c /etc/machine-id\nS.5....T.  c /etc/ssh/sshd_config\nmissing     /usr/share/shuriken/stars\n.M.......    /usr/bin/smoke-bomb\nS.5....T.  c /etc/katana.conf\nS.5....T.  c /etc/training-dummy.conf\n........P    /usr/share/dummy/caps\n..5......    /usr/share/dummy/digest\nmissing     /usr/share/dummy/gone\n......G..    /usr/share/dummy/group\n....L....    /usr/share/dummy/link\n.M.......    /usr/share/dummy/mode\n.......T.    /usr/share/dummy/mtime\n.....U...    /usr/share/dummy/owner\nS.5......    /usr/share/dummy/size\nmissing     /usr/bin/lantern\n",
+        "stdout": ".....UG..  g /proc\n.....UG..  g /sys\nS.5....T.  c /etc/dnf/dnf.conf\n........P    /usr/bin/newgidmap\n........P    /usr/bin/newuidmap\n.M.......  c /etc/machine-id\nmissing     /usr/share/shuriken/stars\n.M.......    /usr/bin/smoke-bomb\nS.5....T.  c /etc/katana.conf\nS.5....T.  c /etc/training-dummy.conf\n........P    /usr/share/dummy/caps\n..5......    /usr/share/dummy/digest\nmissing     /usr/share/dummy/gone\n......G..    /usr/share/dummy/group\n....L....    /usr/share/dummy/link\n.M.......    /usr/share/dummy/mode\n.......T.    /usr/share/dummy/mtime\n.....U...    /usr/share/dummy/owner\nS.5......    /usr/share/dummy/size\n",
         "stderr": "",
         "exitCode": 1
       },
       "alma": {
-        "stdout": "S.5....T.  c /etc/dnf/dnf.conf\n..5....T.  c /etc/yum.repos.d/almalinux-appstream.repo\n..5....T.  c /etc/yum.repos.d/almalinux-baseos.repo\n..5....T.  c /etc/yum.repos.d/almalinux-crb.repo\n..5....T.  c /etc/yum.repos.d/almalinux-extras.repo\n.......T.  c /etc/yum.repos.d/almalinux-highavailability.repo\n.......T.  c /etc/yum.repos.d/almalinux-nfv.repo\n.......T.  c /etc/yum.repos.d/almalinux-rt.repo\n.......T.  c /etc/yum.repos.d/almalinux-sap.repo\n.......T.  c /etc/yum.repos.d/almalinux-saphana.repo\nmissing     /boot\n.....UG..  g /proc\n.....UG..  g /sys\nmissing     /usr/share/i18n/charmaps\nmissing     /usr/share/i18n/locales\n.M.......  c /etc/machine-id\nS.5....T.  c /etc/ssh/sshd_config\nmissing     /usr/share/shuriken/stars\n.M.......    /usr/bin/smoke-bomb\nS.5....T.  c /etc/katana.conf\nS.5....T.  c /etc/training-dummy.conf\n........P    /usr/share/dummy/caps\n..5......    /usr/share/dummy/digest\nmissing     /usr/share/dummy/gone\n......G..    /usr/share/dummy/group\n....L....    /usr/share/dummy/link\n.M.......    /usr/share/dummy/mode\n.......T.    /usr/share/dummy/mtime\n.....U...    /usr/share/dummy/owner\nS.5......    /usr/share/dummy/size\nmissing     /usr/bin/lantern\n",
+        "stdout": "S.5....T.  c /etc/dnf/dnf.conf\n..5....T.  c /etc/yum.repos.d/almalinux-appstream.repo\n..5....T.  c /etc/yum.repos.d/almalinux-baseos.repo\n..5....T.  c /etc/yum.repos.d/almalinux-crb.repo\n..5....T.  c /etc/yum.repos.d/almalinux-extras.repo\n.......T.  c /etc/yum.repos.d/almalinux-highavailability.repo\n.......T.  c /etc/yum.repos.d/almalinux-nfv.repo\n.......T.  c /etc/yum.repos.d/almalinux-rt.repo\n.......T.  c /etc/yum.repos.d/almalinux-sap.repo\n.......T.  c /etc/yum.repos.d/almalinux-saphana.repo\nmissing     /boot\n.....UG..  g /proc\n.....UG..  g /sys\nmissing     /usr/share/i18n/charmaps\nmissing     /usr/share/i18n/locales\n.M.......  c /etc/machine-id\nmissing     /usr/share/shuriken/stars\n.M.......    /usr/bin/smoke-bomb\nS.5....T.  c /etc/katana.conf\nS.5....T.  c /etc/training-dummy.conf\n........P    /usr/share/dummy/caps\n..5......    /usr/share/dummy/digest\nmissing     /usr/share/dummy/gone\n......G..    /usr/share/dummy/group\n....L....    /usr/share/dummy/link\n.M.......    /usr/share/dummy/mode\n.......T.    /usr/share/dummy/mtime\n.....U...    /usr/share/dummy/owner\nS.5......    /usr/share/dummy/size\n",
         "stderr": "",
         "exitCode": 1
       }
@@ -2334,7 +2334,7 @@
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Transaction ID : 4\nBegin time     : Mon Dec 14 21:10:09 2026\nBegin rpmdb    : 550683d479501addf2f3c8edcd3c5e267dd18f7a05a1a9770e17ea5540fe95c5\nEnd time       : Mon Dec 14 21:10:09 2026 (0 seconds)\nEnd rpmdb      : 2f4e81d94cb6e99987e516650ae4021d7ce4912f3c3e02202901eb9cbaf1845e\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q install katana-1.0\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Install katana-1.0-1.noarch    @dojo\n    Install shuriken-1.0-1.noarch  @dojo\n    Install whetstone-1.0-1.noarch @dojo\nScriptlet output:\n   1 The blade is drawn.\n",
+        "stdout": "Transaction ID : 4\nBegin time     : Mon Dec 14 21:35:47 2026\nBegin rpmdb    : 550683d479501addf2f3c8edcd3c5e267dd18f7a05a1a9770e17ea5540fe95c5\nEnd time       : Mon Dec 14 21:35:48 2026 (1 seconds)\nEnd rpmdb      : 2f4e81d94cb6e99987e516650ae4021d7ce4912f3c3e02202901eb9cbaf1845e\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q install katana-1.0\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Install katana-1.0-1.noarch    @dojo\n    Install shuriken-1.0-1.noarch  @dojo\n    Install whetstone-1.0-1.noarch @dojo\nScriptlet output:\n   1 The blade is drawn.\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -2385,12 +2385,12 @@
       "id": "ex-checksig-sealed-verbose",
       "command": "rpm -Kv sealed/katana-2.0-1.noarch.rpm",
       "fedora": {
-        "stdout": "sealed/katana-2.0-1.noarch.rpm:\n    Header OpenPGP V4 RSA/SHA512 signature, key fingerprint: 9c5d0872a1df9b41c41e52e567af728a791641a6: OK\n    Header SHA256 digest: OK\n    Payload SHA256 digest: OK\n",
+        "stdout": "sealed/katana-2.0-1.noarch.rpm:\n    Header OpenPGP V4 RSA/SHA512 signature, key fingerprint: 304a117145014780809e614491cc4899af11ffc5: OK\n    Header SHA256 digest: OK\n    Payload SHA256 digest: OK\n",
         "stderr": "",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "sealed/katana-2.0-1.noarch.rpm:\n    Header V4 RSA/SHA256 Signature, key ID 3c6eed62: OK\n    Header SHA256 digest: OK\n    Header SHA1 digest: OK\n    Payload SHA256 digest: OK\n    MD5 digest: OK\n",
+        "stdout": "sealed/katana-2.0-1.noarch.rpm:\n    Header V4 RSA/SHA256 Signature, key ID fd30b4fa: OK\n    Header SHA256 digest: OK\n    Header SHA1 digest: OK\n    Payload SHA256 digest: OK\n    MD5 digest: OK\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -2399,12 +2399,12 @@
       "id": "ex-checksig-tampered-verbose",
       "command": "rpm -Kv tampered/katana-2.0-1.noarch.rpm",
       "fedora": {
-        "stdout": "tampered/katana-2.0-1.noarch.rpm:\n    Header OpenPGP V4 RSA/SHA512 signature, key fingerprint: 9c5d0872a1df9b41c41e52e567af728a791641a6: OK\n    Header SHA256 digest: OK\n    Payload SHA3-256 digest: NOTFOUND\n    Payload SHA3-256 ALT digest: NOTFOUND\n    Payload SHA512 digest: NOTFOUND\n    Payload SHA512 ALT digest: NOTFOUND\n    Payload SHA256 ALT digest: BAD (Expected 801b6ad3829aebb85308365d44bfc3e764a4e5f54af77e74ec0426f97b307a8c != bd3fc161715de52247d68a673cdeb7a91f24e9c6469933db31b9c29a51d739e2)\n    Payload SHA256 digest: BAD (Expected 8bb74d0b6b9b5e7185d1cfd98696ae98b6168f15bfe9c58ecfc17e7898fe66be != bd3fc161715de52247d68a673cdeb7a91f24e9c6469933db31b9c29a51d739e2)\n    Legacy OpenPGP DSA signature: NOTFOUND\n    Legacy OpenPGP RSA signature: NOTFOUND\n",
+        "stdout": "tampered/katana-2.0-1.noarch.rpm:\n    Header OpenPGP V4 RSA/SHA512 signature, key fingerprint: 304a117145014780809e614491cc4899af11ffc5: OK\n    Header SHA256 digest: OK\n    Payload SHA3-256 digest: NOTFOUND\n    Payload SHA3-256 ALT digest: NOTFOUND\n    Payload SHA512 digest: NOTFOUND\n    Payload SHA512 ALT digest: NOTFOUND\n    Payload SHA256 ALT digest: BAD (Expected 801b6ad3829aebb85308365d44bfc3e764a4e5f54af77e74ec0426f97b307a8c != bd3fc161715de52247d68a673cdeb7a91f24e9c6469933db31b9c29a51d739e2)\n    Payload SHA256 digest: BAD (Expected 8bb74d0b6b9b5e7185d1cfd98696ae98b6168f15bfe9c58ecfc17e7898fe66be != bd3fc161715de52247d68a673cdeb7a91f24e9c6469933db31b9c29a51d739e2)\n    Legacy OpenPGP DSA signature: NOTFOUND\n    Legacy OpenPGP RSA signature: NOTFOUND\n",
         "stderr": "",
         "exitCode": 1
       },
       "alma": {
-        "stdout": "tampered/katana-2.0-1.noarch.rpm:\n    Header V4 RSA/SHA256 Signature, key ID 3c6eed62: OK\n    Header SHA256 digest: OK\n    Header SHA1 digest: OK\n    Payload SHA256 ALT digest: BAD (Expected 801b6ad3829aebb85308365d44bfc3e764a4e5f54af77e74ec0426f97b307a8c != bd3fc161715de52247d68a673cdeb7a91f24e9c6469933db31b9c29a51d739e2)\n    Payload SHA256 digest: BAD (Expected 8bb74d0b6b9b5e7185d1cfd98696ae98b6168f15bfe9c58ecfc17e7898fe66be != bd3fc161715de52247d68a673cdeb7a91f24e9c6469933db31b9c29a51d739e2)\n    DSA signature: NOTFOUND\n    RSA signature: NOTFOUND\n    MD5 digest: BAD (Expected c480ae6ca388995002a81c1f2ba50644 != 572da989d259e7e76685d4ed0cfda203)\n",
+        "stdout": "tampered/katana-2.0-1.noarch.rpm:\n    Header V4 RSA/SHA256 Signature, key ID fd30b4fa: OK\n    Header SHA256 digest: OK\n    Header SHA1 digest: OK\n    Payload SHA256 ALT digest: BAD (Expected 801b6ad3829aebb85308365d44bfc3e764a4e5f54af77e74ec0426f97b307a8c != bd3fc161715de52247d68a673cdeb7a91f24e9c6469933db31b9c29a51d739e2)\n    Payload SHA256 digest: BAD (Expected 8bb74d0b6b9b5e7185d1cfd98696ae98b6168f15bfe9c58ecfc17e7898fe66be != bd3fc161715de52247d68a673cdeb7a91f24e9c6469933db31b9c29a51d739e2)\n    DSA signature: NOTFOUND\n    RSA signature: NOTFOUND\n    MD5 digest: BAD (Expected c480ae6ca388995002a81c1f2ba50644 != 572da989d259e7e76685d4ed0cfda203)\n",
         "stderr": "",
         "exitCode": 1
       }
@@ -2413,12 +2413,12 @@
       "id": "ex-gpg-pubkey-qi",
       "command": "rpm -qi gpg-pubkey | grep -E '^(Name|Version|Summary)'",
       "fedora": {
-        "stdout": "Name         : gpg-pubkey\nVersion      : 4f50a6114cd5c6976a7f1179655a4b02f577861e\nSummary      : Fedora (45) <fedora-45-primary@fedoraproject.org> public key\nName         : gpg-pubkey\nVersion      : 9c5d0872a1df9b41c41e52e567af728a791641a6\nSummary      : Dojo Sensei <sensei@dojo.example> public key\n",
+        "stdout": "Name         : gpg-pubkey\nVersion      : 4f50a6114cd5c6976a7f1179655a4b02f577861e\nSummary      : Fedora (45) <fedora-45-primary@fedoraproject.org> public key\nName         : gpg-pubkey\nVersion      : 304a117145014780809e614491cc4899af11ffc5\nSummary      : Dojo Sensei <sensei@dojo.example> public key\n",
         "stderr": "",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Name        : gpg-pubkey\nVersion     : c2a1e572\nSummary     : AlmaLinux OS 10 <packager@almalinux.org> public key\nName        : gpg-pubkey\nVersion     : 3c6eed62\nSummary     : Dojo Sensei <sensei@dojo.example> public key\n",
+        "stdout": "Name        : gpg-pubkey\nVersion     : c2a1e572\nSummary     : AlmaLinux OS 10 <packager@almalinux.org> public key\nName        : gpg-pubkey\nVersion     : fd30b4fa\nSummary     : Dojo Sensei <sensei@dojo.example> public key\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -2433,426 +2433,6 @@
       },
       "alma": {
         "stdout": "[dojo]\nname=The Dojo\nbaseurl=file:///srv/dojo-repo\nenabled=1\ngpgcheck=0\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-verify-sshd": {
-      "id": "dx-verify-sshd",
-      "command": "rpm -V openssh-server",
-      "fedora": {
-        "stdout": "S.5....T.  c /etc/ssh/sshd_config\n",
-        "stderr": "",
-        "exitCode": 1
-      },
-      "alma": {
-        "stdout": "S.5....T.  c /etc/ssh/sshd_config\n",
-        "stderr": "",
-        "exitCode": 1
-      }
-    },
-    "dx-whatrequires-sshd": {
-      "id": "dx-whatrequires-sshd",
-      "command": "rpm -q --whatrequires openssh-server",
-      "fedora": {
-        "stdout": "no package requires openssh-server\n",
-        "stderr": "",
-        "exitCode": 1
-      },
-      "alma": {
-        "stdout": "no package requires openssh-server\n",
-        "stderr": "",
-        "exitCode": 1
-      }
-    },
-    "dx-qd-sshd": {
-      "id": "dx-qd-sshd",
-      "command": "rpm -qd openssh-server",
-      "fedora": {
-        "stdout": "/usr/share/man/man5/moduli.5.gz\n/usr/share/man/man5/sshd_config.5.gz\n/usr/share/man/man8/sftp-server.8.gz\n/usr/share/man/man8/sshd.8.gz\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "/usr/share/man/man5/moduli.5.gz\n/usr/share/man/man5/sshd_config.5.gz\n/usr/share/man/man8/sftp-server.8.gz\n/usr/share/man/man8/sshd.8.gz\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-tail-sshd-config": {
-      "id": "dx-tail-sshd-config",
-      "command": "tail -n 1 /etc/ssh/sshd_config",
-      "fedora": {
-        "stdout": "PermitRootLogin ninja\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "PermitRootLogin ninja\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-changelog-sshd": {
-      "id": "dx-changelog-sshd",
-      "command": "rpm -q --changelog openssh-server | head -n 3",
-      "fedora": {
-        "stdout": "* Wed Oct 21 2026 Dmitry Belyavskiy <dbelyavs@redhat.com> - 10.6p1-1\n- Rebasing OpenSSH to 10.6p1\n\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "* Mon Nov 23 2026 Koichiro Iwao <meta@almalinux.org> - 9.9p1-34.alma.1\n- Unpatch Red Hat help message\n\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-qf-sshd-config": {
-      "id": "dx-qf-sshd-config",
-      "command": "rpm -qf /etc/ssh/sshd_config",
-      "fedora": {
-        "stdout": "openssh-server-10.6p1-1.fc45.x86_64\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "openssh-server-9.9p1-34.el10_3.alma.1.x86_64\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-q-dojo-scroll": {
-      "id": "dx-q-dojo-scroll",
-      "command": "rpm -q dojo-scroll",
-      "fedora": {
-        "stdout": "dojo-scroll-1.0-1.noarch\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "dojo-scroll-1.0-1.noarch\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-whatrequires-dojo-scroll": {
-      "id": "dx-whatrequires-dojo-scroll",
-      "command": "rpm -q --whatrequires dojo-scroll",
-      "fedora": {
-        "stdout": "no package requires dojo-scroll\n",
-        "stderr": "",
-        "exitCode": 1
-      },
-      "alma": {
-        "stdout": "no package requires dojo-scroll\n",
-        "stderr": "",
-        "exitCode": 1
-      }
-    },
-    "dx-ql-dojo-scroll": {
-      "id": "dx-ql-dojo-scroll",
-      "command": "rpm -ql dojo-scroll",
-      "fedora": {
-        "stdout": "/usr/share/dojo-scroll\n/usr/share/dojo-scroll/wisdom.txt\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "/usr/share/dojo-scroll\n/usr/share/dojo-scroll/wisdom.txt\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-changelog-ink": {
-      "id": "dx-changelog-ink",
-      "command": "rpm -q --changelog ink-stone",
-      "fedora": {
-        "stdout": "* Sun Mar 15 2026 Sensei - 2.0-1\n- New default: grind = fast\n\n* Mon Jan 05 2026 Sensei - 1.0-1\n- First stone\n\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "* Sun Mar 15 2026 Sensei - 2.0-1\n- New default: grind = fast\n\n* Mon Jan 05 2026 Sensei - 1.0-1\n- First stone\n\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-verify-ink": {
-      "id": "dx-verify-ink",
-      "command": "rpm -V ink-stone",
-      "fedora": {
-        "stdout": "",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-qi-ink": {
-      "id": "dx-qi-ink",
-      "command": "rpm -qi ink-stone",
-      "fedora": {
-        "stdout": "Name         : ink-stone\nVersion      : 2.0\nRelease      : 1\nArchitecture : noarch\nInstall Date : Tue Jan  6 00:00:00 2026\nGroup        : Unspecified\nSize         : 24\nLicense      : MIT\nSignature    : (none)\nSource RPM   : ink-stone-2.0-1.src.rpm\nBuild Date   : Thu Jan  1 00:00:00 2026\nBuild Host   : dojo.example\nURL          : https://dojo.example/ink-stone\nSummary      : The Sensei's grinding stone for calligraphy ink\nDescription  :\nGrinds ink for the shodo scrolls. Its config file is plain %config, not noreplace.\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "Name        : ink-stone\nVersion     : 2.0\nRelease     : 1\nArchitecture: noarch\nInstall Date: Tue Jan  6 00:00:00 2026\nGroup       : Unspecified\nSize        : 24\nLicense     : MIT\nSignature   : (none)\nSource RPM  : ink-stone-2.0-1.src.rpm\nBuild Date  : Thu Jan  1 00:00:00 2026\nBuild Host  : dojo.example\nURL         : https://dojo.example/ink-stone\nSummary     : The Sensei's grinding stone for calligraphy ink\nDescription :\nGrinds ink for the shodo scrolls. Its config file is plain %config, not noreplace.\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-scripts-ink": {
-      "id": "dx-scripts-ink",
-      "command": "rpm -q --scripts ink-stone",
-      "fedora": {
-        "stdout": "",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-ls-ink": {
-      "id": "dx-ls-ink",
-      "command": "ls /etc/ink-stone/",
-      "fedora": {
-        "stdout": "ink.conf\nink.conf.rpmsave\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "ink.conf\nink.conf.rpmsave\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-qc-ink": {
-      "id": "dx-qc-ink",
-      "command": "rpm -qc ink-stone",
-      "fedora": {
-        "stdout": "/etc/ink-stone/ink.conf\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "/etc/ink-stone/ink.conf\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-tail-ink-rpmsave": {
-      "id": "dx-tail-ink-rpmsave",
-      "command": "tail -n 1 /etc/ink-stone/ink.conf.rpmsave",
-      "fedora": {
-        "stdout": "grind = gentle  # the Sensei likes it slow\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "grind = gentle  # the Sensei likes it slow\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-fflags-ink": {
-      "id": "dx-fflags-ink",
-      "command": "rpm -q --qf '[%{FILEFLAGS:fflags} %{FILENAMES}\\n]' ink-stone katana",
-      "fedora": {
-        "stdout": " /etc/ink-stone\nc /etc/ink-stone/ink.conf\ncn /etc/katana.conf\n /usr/bin/katana\n /usr/share/katana\n /usr/share/katana/moves.txt\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": " /etc/ink-stone\nc /etc/ink-stone/ink.conf\ncn /etc/katana.conf\n /usr/bin/katana\n /usr/share/katana\n /usr/share/katana/moves.txt\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-q-lantern": {
-      "id": "dx-q-lantern",
-      "command": "rpm -q lantern",
-      "fedora": {
-        "stdout": "lantern-1.0-1.noarch\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "lantern-1.0-1.noarch\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-qf-lantern": {
-      "id": "dx-qf-lantern",
-      "command": "rpm -qf /usr/bin/lantern",
-      "fedora": {
-        "stdout": "lantern-1.0-1.noarch\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "lantern-1.0-1.noarch\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-list-installed-lantern": {
-      "id": "dx-list-installed-lantern",
-      "command": "dnf list --installed lantern",
-      "fedora": {
-        "stdout": "Installed packages\nlantern.noarch 1.0-1 <unknown>\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "Installed Packages\nlantern.noarch                           1.0-1                           @System\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-qa-last-head": {
-      "id": "dx-qa-last-head",
-      "command": "rpm -qa --last | head -n 3",
-      "fedora": {
-        "stdout": "gpg-pubkey-4f50a6114cd5c6976a7f1179655a4b02f577861e-6888bc98 Mon Dec 14 06:48:00 2026\ntzdata-2026f-1.fc45.noarch                    Mon Dec 14 06:47:57 2026\nrootfiles-9.0-8.fc45.noarch                   Mon Dec 14 06:47:57 2026\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "krb5-libs-1.21.3-11.el10.x86_64               Mon Nov 16 17:33:25 2026\nyum-4.20.0-28.el10.alma.1.noarch              Mon Nov 16 17:33:15 2026\nxz-5.6.2-5.el10.x86_64                        Mon Nov 16 17:33:15 2026\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-verify-lantern": {
-      "id": "dx-verify-lantern",
-      "command": "rpm -V lantern",
-      "fedora": {
-        "stdout": "missing     /usr/bin/lantern\n",
-        "stderr": "",
-        "exitCode": 1
-      },
-      "alma": {
-        "stdout": "missing     /usr/bin/lantern\n",
-        "stderr": "",
-        "exitCode": 1
-      }
-    },
-    "dx-ql-lantern": {
-      "id": "dx-ql-lantern",
-      "command": "rpm -ql lantern",
-      "fedora": {
-        "stdout": "/usr/bin/lantern\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "/usr/bin/lantern\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-qi-lantern": {
-      "id": "dx-qi-lantern",
-      "command": "rpm -qi lantern",
-      "fedora": {
-        "stdout": "Name         : lantern\nVersion      : 1.0\nRelease      : 1\nArchitecture : noarch\nInstall Date : Mon Jan  5 00:00:00 2026\nGroup        : Unspecified\nSize         : 38\nLicense      : MIT\nSignature    : (none)\nSource RPM   : lantern-1.0-1.src.rpm\nBuild Date   : Thu Jan  1 00:00:00 2026\nBuild Host   : dojo.example\nURL          : https://dojo.example/lantern\nSummary      : Paper lantern that lights the Dojo at night\nDescription  :\nRun lantern to light the Dojo.\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "Name        : lantern\nVersion     : 1.0\nRelease     : 1\nArchitecture: noarch\nInstall Date: Mon Jan  5 00:00:00 2026\nGroup       : Unspecified\nSize        : 38\nLicense     : MIT\nSignature   : (none)\nSource RPM  : lantern-1.0-1.src.rpm\nBuild Date  : Thu Jan  1 00:00:00 2026\nBuild Host  : dojo.example\nURL         : https://dojo.example/lantern\nSummary     : Paper lantern that lights the Dojo at night\nDescription :\nRun lantern to light the Dojo.\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "dx-scripts-lantern": {
-      "id": "dx-scripts-lantern",
-      "command": "rpm -q --scripts lantern",
-      "fedora": {
-        "stdout": "",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "ts-dnf-version": {
-      "id": "ts-dnf-version",
-      "command": "dnf --version | head -n 1",
-      "fedora": {
-        "stdout": "dnf5 version 5.4.9.0\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "4.20.0\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "ts-dnf5-version": {
-      "id": "ts-dnf5-version",
-      "command": "dnf5 --version | head -n 1",
-      "fedora": {
-        "stdout": "dnf5 version 5.4.9.0\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "",
-        "stderr": "bash: line 1: dnf5: command not found\n",
-        "exitCode": 0
-      }
-    },
-    "ts-rpm-version": {
-      "id": "ts-rpm-version",
-      "command": "rpm --version",
-      "fedora": {
-        "stdout": "RPM version 6.1.0\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "RPM version 4.19.1.1\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "ts-qi-katana-head": {
-      "id": "ts-qi-katana-head",
-      "command": "rpm -qi katana | head -n 3",
-      "fedora": {
-        "stdout": "Name         : katana\nVersion      : 2.0\nRelease      : 1\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "Name        : katana\nVersion     : 2.0\nRelease     : 1\n",
-        "stderr": "",
-        "exitCode": 0
-      }
-    },
-    "ts-history-list-head": {
-      "id": "ts-history-list-head",
-      "command": "dnf history list | head -n 3",
-      "fedora": {
-        "stdout": "ID Command line                            Date and time       Action(s) Altered\n 8 dnf -y -q remove whetstone              2026-01-01 00:00:00 E               1\n 7 dnf -y -q install dojo-scroll           2026-03-20 12:00:00 I               1\n",
-        "stderr": "",
-        "exitCode": 0
-      },
-      "alma": {
-        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     8 | -y -q remove whetstone   | 2026-12-14 21:10 | Removed        |    1   \n",
         "stderr": "",
         "exitCode": 0
       }

@@ -93,23 +93,6 @@ rm -f $TD/gone
 ln -sfn digest $TD/link
 echo 'stance = berserk' >> /etc/training-dummy.conf
 
-# Diagnosis (診断 shindan) scenarios: plain rpm installs outside the repository, before the story starts,
-# so dnf history and the Dojo repository stay unchanged.
-rpmbuild -bb "${BUILD_DEFINES[@]}" --define "ink_version 1.0" /dojo/specs/ink-stone.spec >/dev/null 2>&1
-mkdir -p /root/ink && mv /root/rpmbuild/RPMS/noarch/ink-stone-1.0-1.noarch.rpm /root/ink/
-rpmbuild -bb "${BUILD_DEFINES[@]}" --define "ink_version 2.0" /dojo/specs/ink-stone.spec >/dev/null 2>&1
-rpmbuild -bb "${BUILD_DEFINES[@]}" /dojo/specs/lantern.spec >/dev/null 2>&1
-SOURCE_DATE_EPOCH=1767571200 rpm -i --quiet /root/ink/ink-stone-1.0-1.noarch.rpm
-SOURCE_DATE_EPOCH=1767571200 rpm -i --quiet /root/rpmbuild/RPMS/noarch/lantern-1.0-1.noarch.rpm
-# A config change that vanishes on update: plain %config is replaced and the edit moved to .rpmsave.
-echo 'grind = gentle  # the Sensei likes it slow' >> /etc/ink-stone/ink.conf
-SOURCE_DATE_EPOCH=1767657600 rpm -U --quiet /root/rpmbuild/RPMS/noarch/ink-stone-2.0-1.noarch.rpm 2>/dev/null
-rm -rf /root/ink
-# A binary that is missing although its package is installed.
-rm -f /usr/bin/lantern
-# sshd won't start: a broken hand edit of its config.
-echo 'PermitRootLogin ninja' >> /etc/ssh/sshd_config
-
 # Planted anomalies, revealed by rpm -V.
 echo 'mode = berserk' >> /etc/katana.conf
 chmod 0777 /usr/bin/smoke-bomb

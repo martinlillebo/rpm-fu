@@ -226,7 +226,7 @@ Every item follows ADR 0002: only freely licensed or original designs, never mod
 
 ## 12. Arcade side modes (DONE, 2026-12-14)
 
-Continue, Attract mode, Name entry with the High-score table, and Versus. Rule values live in `RULES.continue`, `RULES.attract`, `RULES.highScores` and `RULES.versus` (`src/game/rules.ts`); pure logic in `src/game/continue.ts`, `highScores.ts`, `versus.ts`, `quiz.ts` (tests: `sideModes.test.ts`).
+Continue, Attract mode and Name entry with the High-score table (Versus was removed 2026-12-14). Rule values live in `RULES.continue`, `RULES.attract` and `RULES.highScores` (`src/game/rules.ts`); pure logic in `src/game/continue.ts`, `highScores.ts`, `quiz.ts` (tests: `sideModes.test.ts`).
 
 - **Settled decisions** (assumed, revisit in play test)
   - Continue (コンティニュー): once per Run. Offered after the Haiboku splash; 10 s to accept, then 15 s to answer.
@@ -245,21 +245,11 @@ Continue, Attract mode, Name entry with the High-score table, and Versus. Rule v
   - Name entry: 3 characters from A–Z, 0–9, `.` and `-`.
     - Input: swipe up/down on a letter, tap ▲/▼, or tap a letter to select it. Keyboard: type, ↑/↓, ←/→/Backspace, Enter.
     - The last initials are prefilled during a session.
-  - Versus (対戦 *taisen*): top/bottom split, with the top half (西 *nishi*) rotated 180°. Both halves get the same Challenge with options in the same order.
-    - The first answer decides the point: correct takes it, wrong hands it to the opponent. No answer in 12 s means no point.
-    - First to 3 wins (best of 5). Tier 1–3, no scrolls or Typing Challenges.
-    - Keyboard: 1–4 bottom, 7 8 9 0 top, Esc quits. Nothing is recorded.
-- **Open**: sounds and music for the side modes (only the title/fight cues play now); a Versus handicap; a left/right layout for landscape.
+- **Open**: sounds and music for the side modes (only the title/fight cues play now).
 
-## 13. Diagnosis and Two schools (DONE, 2026-12-14)
+## 13. Diagnosis and Two schools (REMOVED, 2026-12-14)
 
-- **Diagnosis** (診断 *shindan*, ADR 0005): title menu → pick a case → 2 command steps → root cause. 4 cases in `src/content/diagnoses.ts`:
-  - sshd won't start (bad `PermitRootLogin` in `sshd_config`), dnf reports a conflict (dark-scroll vs dojo-scroll),
-    a config edit vanished after an update (`ink-stone`, plain `%config` → `.rpmsave`), a binary is missing (`lantern`, file deleted).
-  - Wrong command: real output shown, −1 Hit, +15 s. 3 Hits = case unsolved. Score is the time; nothing is saved.
-- **Two schools** (二つの流派 *futatsu no ryūha*, ADR 0006): 11 Challenges in `src/content/schools.ts`, "which school printed this?" or "where does this work?". Both outputs shown after answering.
-- Both checked by `src/content/checkModes.ts` in `npm run check:content`, listed in `docs/content-review.md`.
-- **Open**: Diagnosis high scores per case; sounds and fight scenery for both modes (plain screens now); more cases (failed `%post`, unsigned package, `Requires` not satisfiable); hiding the command list in Diagnosis on desktop in favour of typing.
+Both modes and Versus were removed; ADRs 0005 and 0006 are withdrawn.
 
 ## 14. Character life (DONE, 2026-12-14)
 

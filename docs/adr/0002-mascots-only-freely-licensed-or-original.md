@@ -8,6 +8,7 @@ The game pays tribute to the Linux and Free Software community with characters a
 - **The GNU head**: freely licensed by the FSF (check the licence of the specific artwork used and credit it). Our gnu elder is an original drawing inspired by it.
 - **Original designs** in the spirit of a community symbol (e.g. a hermit gnu, a penguin statue, an elephant Enemy), with no copied artwork.
 - **The red straw fedora** worn by some Enemies (2026-12-14): an original kasa-style hat with a sloping straw brim. It evokes the Red Hat community and is not a modified Shadowman or hat logo. Keep it generic: no Shadowman face, no logo shapes, and never put it on a character that represents Red Hat itself.
+- **The Emacs-swirl throwing star** held by about 1 in 4 katana-less Enemies (2026-12-14): an original four-bladed star with a purple hub and a white swirl stroke that evokes the GNU Emacs "E". No traced or copied Emacs icon artwork; credited on the credits screen.
 
 ## Not allowed
 

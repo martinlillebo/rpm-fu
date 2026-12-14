@@ -18,6 +18,8 @@ export interface NinjaLook {
   sash: Sash;
   /** Forearm guards (tekkō). */
   guards: boolean;
+  /** Without a katana: an Emacs-swirl throwing star instead of kunai (ADR 0002, original design). */
+  emacsStar: boolean;
 }
 
 // Straw hats (kasa or the red fedora) are every other Enemy, so consecutive Enemies never share headgear.
@@ -27,7 +29,7 @@ const SASHES: readonly Sash[] = ["accent", "accent", "white", "straw"];
 
 /** The classic hooded ninja (title screen). */
 export const CLASSIC_LOOK: NinjaLook = {
-  headgear: "hood", palette: "indigo", scarf: true, sleeveless: false, katana: false, pack: "none", sash: "accent", guards: false,
+  headgear: "hood", palette: "indigo", scarf: true, sleeveless: false, katana: false, pack: "none", sash: "accent", guards: false, emacsStar: false,
 };
 
 /** A deterministic look for the Enemy at `index` (0-based); neighbours always differ. */
@@ -46,6 +48,7 @@ export function ninjaLook(index: number): NinjaLook {
     pack: PACKS[(bits >>> 13) % PACKS.length]!,
     sash: SASHES[(bits >>> 17) % SASHES.length]!,
     guards: (bits >>> 21) % 2 === 0,
+    emacsStar: (bits >>> 23) % 4 === 0,
   };
 }
 

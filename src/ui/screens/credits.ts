@@ -22,6 +22,7 @@ export function buildCredits(onBack: () => void): HTMLElement {
         "The original Linux penguin by Larry Ewing <lewing@isc.tamu.edu> and The GIMP. Our Tux Mentor (ペンギン師匠 Pengin-shishō) and Tux mode are original drawings inspired by him.",
       ),
       row("GNU", "Our GNU elder (ヌー仙人 Nū-sennin) is an original drawing in honour of the GNU Project and the Free Software Foundation."),
+      row("Emacs", "Some Enemies throw a purple star with a white swirl: an original design in honour of GNU Emacs, not its logo."),
       row("rpm & dnf", "Every command output is a real Capture from Fedora and AlmaLinux. Project names appear as plain text only."),
       row("Fonts", "Dela Gothic One and JetBrains Mono, under the SIL Open Font License."),
     ),
