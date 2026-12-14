@@ -8,8 +8,8 @@ Agreed design. See `GLOSSARY.md` for terms and `docs/adr/` for hard-to-reverse d
 - Audience: somewhere between RHCSA-style exam prep and "fun for 30 seconds".
 - **Run (試合)**: survival until 3 Hits. A Hit is a wrong answer or a timeout.
 - Every Challenge has its own countdown:
-  - "Which technique?" and swipe: 6s at the start, shrinking towards 3s as the Run goes on.
-  - Boss ("Read the scroll"): 10s.
+  - "Which technique?" and swipe: 10s at the start, shrinking towards 5s as the Run goes on.
+  - Boss ("Read the scroll"): 15s.
 - A Boss (強敵) appears every 5th Challenge.
 - The first 3 Challenges are always tier 1 (easy).
 - Topics unlock in order: package contents → header → changelog → dependencies → transaction history → repository metadata → scriptlets → verification.

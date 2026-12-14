@@ -13,11 +13,11 @@ export const RULES = {
   tier2From: 3,
   tier3From: 10,
   timer: {
-    startMs: 6000,
-    minMs: 3000,
+    startMs: 10_000,
+    minMs: 5000,
     /** How much the regular timer shrinks per Challenge. Reaches minMs at index 20. */
-    shrinkPerChallengeMs: 150,
-    bossMs: 10_000,
+    shrinkPerChallengeMs: 250,
+    bossMs: 15_000,
   },
   scoring: {
     correct: 100,

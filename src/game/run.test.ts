@@ -68,13 +68,13 @@ describe("rules", () => {
     expect(bosses).toEqual([4, 9, 14, 19]);
   });
 
-  it("shrinks the regular timer from 6s to 3s and keeps Boss at 10s", () => {
-    expect(timeLimitMs(0, { format: "swipe" })).toBe(6000);
-    expect(timeLimitMs(10, { format: "which-technique" })).toBe(4500);
-    expect(timeLimitMs(20, { format: "swipe" })).toBe(3000);
-    expect(timeLimitMs(99, { format: "swipe" })).toBe(3000);
-    expect(timeLimitMs(0, { format: "scroll" })).toBe(10_000);
-    expect(timeLimitMs(50, { format: "scroll" })).toBe(10_000);
+  it("shrinks the regular timer from 10s to 5s and keeps Boss at 15s", () => {
+    expect(timeLimitMs(0, { format: "swipe" })).toBe(10_000);
+    expect(timeLimitMs(10, { format: "which-technique" })).toBe(7500);
+    expect(timeLimitMs(20, { format: "swipe" })).toBe(5000);
+    expect(timeLimitMs(99, { format: "swipe" })).toBe(5000);
+    expect(timeLimitMs(0, { format: "scroll" })).toBe(15_000);
+    expect(timeLimitMs(50, { format: "scroll" })).toBe(15_000);
   });
 
   it("unlocks topics progressively in TOPIC_ORDER", () => {
