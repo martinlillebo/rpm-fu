@@ -11,4 +11,5 @@ The game must run in a phone browser in under 30 seconds of attention, so it doe
 ## Consequences
 
 - dnf output is never shown for the player to interpret, because its format differs between dnf4 and dnf5. dnf appears only in challenges about which command to use. Interpreting output is limited to rpm output.
+- Examples in the Review scroll may show dnf output, because nothing is scored on them. When the two distros print different output, both are shown and labelled by version.
 - Captured output must be regenerated when either distribution changes its tools.

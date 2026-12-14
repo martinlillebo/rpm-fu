@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { CHALLENGES } from "../src/content/challenges.ts";
 import { checkContent } from "../src/content/check.ts";
+import { EXAMPLES } from "../src/content/examples.ts";
 import type { CaptureFile } from "../src/content/types.ts";
 
 const file = JSON.parse(readFileSync(new URL("../src/content/captures.json", import.meta.url), "utf8")) as CaptureFile;
-const errors = checkContent(CHALLENGES, file);
+const errors = checkContent(CHALLENGES, file, EXAMPLES);
 
 const byTopic = new Map<string, number>();
 for (const c of CHALLENGES) byTopic.set(c.topic, (byTopic.get(c.topic) ?? 0) + 1);

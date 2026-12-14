@@ -82,6 +82,25 @@ export interface ScrollChallenge extends ChallengeBase {
 
 export type Challenge = WhichTechniqueChallenge | SwipeChallenge | ScrollChallenge;
 
+/** Captures shown in the Review scroll to demonstrate a Technique, with fuller output. */
+export interface Example {
+  technique: string;
+  captures: string[];
+  /** One short line explaining what the fuller output shows. */
+  note: string;
+}
+
+/** What the UI renders for an Example. */
+export interface ExampleView {
+  technique: string;
+  note: string;
+  runs: {
+    command: string;
+    /** One entry when both distros print the same; otherwise one per distro, labelled. */
+    outputs: { label: string | null; text: string; exitCode: number }[];
+  }[];
+}
+
 export type Distro = "fedora" | "alma";
 
 export interface CaptureResult {

@@ -1,4 +1,4 @@
-import { LIMITS, TOPIC_ORDER, type CaptureFile, type Challenge, type Distro } from "./types.ts";
+import { LIMITS, TOPIC_ORDER, type CaptureFile, type Challenge, type Distro, type Example } from "./types.ts";
 
 const DISTROS: Distro[] = ["fedora", "alma"];
 const MAX_COMMAND_CHARS = 60;
@@ -12,7 +12,7 @@ export function displayLines(stdout: string): string[] {
 /**
  * Enforces ADR 0001 and the text limits. Returns a list of problems; empty means valid.
  */
-export function checkContent(challenges: Challenge[], file: CaptureFile): string[] {
+export function checkContent(challenges: Challenge[], file: CaptureFile, examples: Example[] = []): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
 
@@ -77,6 +77,21 @@ export function checkContent(challenges: Challenge[], file: CaptureFile): string
   for (const topic of TOPIC_ORDER.slice(0, 2)) {
     if (!challenges.some((c) => c.topic === topic && c.tier === 1 && c.format !== "scroll")) {
       errors.push(`topic ${topic}: needs a tier 1 non-Boss Challenge for the opening of a Run`);
+    }
+  }
+
+  const exampleTechniques = new Set<string>();
+  for (const ex of examples) {
+    if (exampleTechniques.has(ex.technique)) errors.push(`Example ${ex.technique}: duplicate`);
+    exampleTechniques.add(ex.technique);
+    if (ex.captures.length === 0) errors.push(`Example ${ex.technique}: needs at least one Capture`);
+    for (const id of ex.captures) {
+      if (!file.captures[id]) errors.push(`Example ${ex.technique}: unknown capture ${id}`);
+    }
+  }
+  if (examples.length) {
+    for (const t of new Set(challenges.map((c) => c.technique))) {
+      if (!exampleTechniques.has(t)) errors.push(`Technique ${t}: no Example for the Review scroll`);
     }
   }
 

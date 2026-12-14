@@ -92,4 +92,22 @@ export const CAPTURES: { id: string; command: string }[] = [
   { id: "verify-all-dojo", command: "rpm -Va | grep -E 'katana|smoke|shuriken'" },
   { id: "checksig-katana-name", command: "rpm -K katana" },
   { id: "dnf-check", command: "dnf check" },
+
+  // Examples for the Review scroll: fuller, more verbose output per Technique
+  { id: "ex-verify-verbose", command: "rpm -Vv katana" },
+  { id: "ex-verify-all", command: "rpm -Va" },
+  { id: "ex-qf-many", command: "rpm -qf /etc/katana.conf /usr/bin/smoke-bomb /usr/bin/shuriken" },
+  { id: "ex-qif", command: "rpm -qif /usr/bin/katana" },
+  { id: "ex-q-many", command: "rpm -q katana shuriken whetstone smoke-bomb dojo-scroll" },
+  { id: "ex-qlv", command: "rpm -qlv katana" },
+  { id: "ex-qlpv-dark", command: "rpm -qlpv dark-scroll*.rpm" },
+  { id: "ex-qcv", command: "rpm -qcv katana" },
+  { id: "ex-qf-format", command: "rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}  %{LICENSE}  %{URL}\\n' katana shuriken smoke-bomb" },
+  { id: "ex-qa-last-head", command: "rpm -qa --last | head -n 8" },
+  { id: "ex-q-last-dojo", command: "rpm -q --last shuriken smoke-bomb katana dojo-scroll" },
+  { id: "ex-whatprovides-many", command: "rpm -q --whatprovides throwing-star blade /usr/bin/katana" },
+  { id: "ex-weak-katana", command: "rpm -q --recommends --suggests --supplements --enhances katana" },
+  { id: "ex-checksig-verbose", command: "rpm -Kv dark-scroll*.rpm" },
+  { id: "ex-repoquery-installed-whatrequires", command: "dnf repoquery --installed --whatrequires shuriken" },
+  { id: "ex-history-info-4", command: "dnf history info 4" },
 ];

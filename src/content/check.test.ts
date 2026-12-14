@@ -2,13 +2,24 @@ import { describe, expect, it } from "vitest";
 import capturesFile from "./captures.json" with { type: "json" };
 import { CHALLENGES } from "./challenges.ts";
 import { checkContent } from "./check.ts";
+import { EXAMPLES } from "./examples.ts";
+import { getExample } from "./index.ts";
 import type { CaptureFile, Challenge } from "./types.ts";
 
 const file = capturesFile as CaptureFile;
 
 describe("content", () => {
   it("every Challenge is proven on both distros and fits the text limits", () => {
-    expect(checkContent(CHALLENGES, file)).toEqual([]);
+    expect(checkContent(CHALLENGES, file, EXAMPLES)).toEqual([]);
+  });
+
+  it("every Technique has an Example that renders", () => {
+    for (const t of new Set(CHALLENGES.map((c) => c.technique))) {
+      const ex = getExample(t);
+      expect(ex, t).toBeDefined();
+      expect(ex!.runs.length).toBeGreaterThan(0);
+      for (const run of ex!.runs) expect(run.outputs.length === 1 || run.outputs.every((o) => o.label)).toBe(true);
+    }
   });
 
   it("rejects a Challenge whose Evidence only holds on one distro", () => {

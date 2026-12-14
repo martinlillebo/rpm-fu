@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T17:46:45.004Z",
+  "generatedAt": "2026-12-14T18:46:00.287Z",
   "images": {
     "fedora": "registry.fedoraproject.org/fedora:45",
     "alma": "quay.io/almalinuxorg/almalinux:10.3"
@@ -542,7 +542,7 @@
         "exitCode": 0
       },
       "alma": {
-        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     8 | -y -q remove whetstone   | 2026-12-14 17:46 | Removed        |    1   \n     7 | -y -q install dojo-scrol | 2026-12-14 17:46 | Install        |    1   \n     6 | -y -q upgrade katana     | 2026-12-14 17:46 | Upgrade        |    1 EE\n     5 | -y -q install smoke-bomb | 2026-12-14 17:46 | Install        |    1 EE\n     4 | -y -q install katana-1.0 | 2026-12-14 17:46 | Install        |    3 EE\n     3 | -y -q install rpm-build  | 2026-12-14 17:46 | Install        |   37   \n     2 | reinstall -y --installro | 2026-11-16 17:33 | R              |    2   \n     1 | install -y --installroot | 2026-11-16 17:33 | Install        |  136 EE\n",
+        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     8 | -y -q remove whetstone   | 2026-12-14 18:45 | Removed        |    1   \n     7 | -y -q install dojo-scrol | 2026-12-14 18:45 | Install        |    1   \n     6 | -y -q upgrade katana     | 2026-12-14 18:45 | Upgrade        |    1 EE\n     5 | -y -q install smoke-bomb | 2026-12-14 18:45 | Install        |    1 EE\n     4 | -y -q install katana-1.0 | 2026-12-14 18:45 | Install        |    3 EE\n     3 | -y -q install rpm-build  | 2026-12-14 18:45 | Install        |   37   \n     2 | reinstall -y --installro | 2026-11-16 17:33 | R              |    2   \n     1 | install -y --installroot | 2026-11-16 17:33 | Install        |  136 EE\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -556,7 +556,7 @@
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Transaction ID : 8\nBegin time     : Mon Dec 14 17:46:20 2026\nBegin rpmdb    : d3803eed380839583b104a0453263a05cf798adecd480d5922eaebe8a63dc4ac\nEnd time       : Mon Dec 14 17:46:20 2026 (0 seconds)\nEnd rpmdb      : 279e96830f33aa9610fa2597108e02ac0e8d0b70edd9bf493e73f56808c1ebd0\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q remove whetstone\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Removed whetstone-1.0-1.noarch @@System\n",
+        "stdout": "Transaction ID : 8\nBegin time     : Mon Dec 14 18:45:31 2026\nBegin rpmdb    : d3803eed380839583b104a0453263a05cf798adecd480d5922eaebe8a63dc4ac\nEnd time       : Mon Dec 14 18:45:31 2026 (0 seconds)\nEnd rpmdb      : 279e96830f33aa9610fa2597108e02ac0e8d0b70edd9bf493e73f56808c1ebd0\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q remove whetstone\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Removed whetstone-1.0-1.noarch @@System\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -570,7 +570,7 @@
         "exitCode": 1
       },
       "alma": {
-        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     6 | -y -q upgrade katana     | 2026-12-14 17:46 | Upgrade        |    1 E<\n     4 | -y -q install katana-1.0 | 2026-12-14 17:46 | Install        |    3 >E\n",
+        "stdout": "ID     | Command line             | Date and time    | Action(s)      | Altered\n-------------------------------------------------------------------------------\n     6 | -y -q upgrade katana     | 2026-12-14 18:45 | Upgrade        |    1 E<\n     4 | -y -q install katana-1.0 | 2026-12-14 18:45 | Install        |    3 >E\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -584,7 +584,7 @@
         "exitCode": 1
       },
       "alma": {
-        "stdout": "Transaction ID : 6\nBegin time     : Mon Dec 14 17:46:20 2026\nBegin rpmdb    : 640715f047e7fff947c653ca9d5f89d92f3de1fc4cb2a7c245d33ee49e61e11e **\nEnd time       : Mon Dec 14 17:46:20 2026 (0 seconds)\nEnd rpmdb      : bad93c546a1290e119d54803bedbd1d82d50545c9745e9b272523ce30dcce5cb\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q upgrade katana\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Upgrade  katana-2.0-1.noarch @dojo\n    Upgraded katana-1.0-1.noarch @@System\nScriptlet output:\n   1 The blade is drawn.\n   2 smoke-bomb senses a katana\n-------------------------------------------------------------------------------\nTransaction ID : 4\nBegin time     : Mon Dec 14 17:46:19 2026\nBegin rpmdb    : bd6ab52723bf3f0e14bd663a07b713ffada04874e267e21b98e1b725cf7cf286\nEnd time       : Mon Dec 14 17:46:19 2026 (0 seconds)\nEnd rpmdb      : 21d1056e21e7b794264c76ad4ec233c365101f300401c4e7c0b703405dca3b1f **\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q install katana-1.0\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Install katana-1.0-1.noarch    @dojo\n    Install shuriken-1.0-1.noarch  @dojo\n    Install whetstone-1.0-1.noarch @dojo\nScriptlet output:\n   1 The blade is drawn.\n",
+        "stdout": "Transaction ID : 6\nBegin time     : Mon Dec 14 18:45:31 2026\nBegin rpmdb    : 640715f047e7fff947c653ca9d5f89d92f3de1fc4cb2a7c245d33ee49e61e11e **\nEnd time       : Mon Dec 14 18:45:31 2026 (0 seconds)\nEnd rpmdb      : bad93c546a1290e119d54803bedbd1d82d50545c9745e9b272523ce30dcce5cb\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q upgrade katana\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Upgrade  katana-2.0-1.noarch @dojo\n    Upgraded katana-1.0-1.noarch @@System\nScriptlet output:\n   1 The blade is drawn.\n   2 smoke-bomb senses a katana\n-------------------------------------------------------------------------------\nTransaction ID : 4\nBegin time     : Mon Dec 14 18:45:30 2026\nBegin rpmdb    : bd6ab52723bf3f0e14bd663a07b713ffada04874e267e21b98e1b725cf7cf286\nEnd time       : Mon Dec 14 18:45:30 2026 (0 seconds)\nEnd rpmdb      : 21d1056e21e7b794264c76ad4ec233c365101f300401c4e7c0b703405dca3b1f **\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q install katana-1.0\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Install katana-1.0-1.noarch    @dojo\n    Install shuriken-1.0-1.noarch  @dojo\n    Install whetstone-1.0-1.noarch @dojo\nScriptlet output:\n   1 The blade is drawn.\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -692,11 +692,11 @@
       "command": "dnf info dark-scroll",
       "fedora": {
         "stdout": "Available packages\nName           : dark-scroll\nEpoch          : 0\nVersion        : 6.6.6\nRelease        : 1\nArchitecture   : noarch\nDownload size  : 7.4 KiB\nInstalled size : 45.0   B\nSource         : dark-scroll-6.6.6-1.src.rpm\nRepository     : dojo\nSummary        : Forbidden techniques of the Dependency Hell Clan\nURL            : https://dojo.example/dark-scroll\nLicense        : MIT\nDescription    : Do not install. Inspect first.\nVendor         : \n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:05 ago on 2026-12-14 17:46:35.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:06 ago on 2026-12-14 18:45:46.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Last metadata expiration check: 0:00:07 ago on Mon Dec 14 17:46:19 2026.\nAvailable Packages\nName         : dark-scroll\nVersion      : 6.6.6\nRelease      : 1\nArchitecture : noarch\nSize         : 7.4 k\nSource       : dark-scroll-6.6.6-1.src.rpm\nRepository   : dojo\nSummary      : Forbidden techniques of the Dependency Hell Clan\nURL          : https://dojo.example/dark-scroll\nLicense      : MIT\nDescription  : Do not install. Inspect first.\n\n",
+        "stdout": "Last metadata expiration check: 0:00:08 ago on Mon Dec 14 18:45:30 2026.\nAvailable Packages\nName         : dark-scroll\nVersion      : 6.6.6\nRelease      : 1\nArchitecture : noarch\nSize         : 7.4 k\nSource       : dark-scroll-6.6.6-1.src.rpm\nRepository   : dojo\nSummary      : Forbidden techniques of the Dependency Hell Clan\nURL          : https://dojo.example/dark-scroll\nLicense      : MIT\nDescription  : Do not install. Inspect first.\n\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -720,12 +720,12 @@
       "command": "dnf repoquery -l dark-scroll",
       "fedora": {
         "stdout": "/etc/dark-scroll\n/etc/dark-scroll/curse.conf\n/usr/bin/dark-scroll\n",
-        "stderr": "Updating and loading repositories:\n The Dojo                               100% |   1.3 MiB/s |   5.4 KiB |  00m00s\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\n The Dojo                               100% |   1.8 MiB/s |   5.4 KiB |  00m00s\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "/etc/dark-scroll\n/etc/dark-scroll/curse.conf\n/usr/bin/dark-scroll\n",
-        "stderr": "The Dojo                                        787 kB/s | 2.3 kB     00:00    \n",
+        "stderr": "The Dojo                                        375 kB/s | 2.3 kB     00:00    \n",
         "exitCode": 0
       }
     },
@@ -734,7 +734,7 @@
       "command": "dnf provides /usr/bin/dark-scroll",
       "fedora": {
         "stdout": "dark-scroll-6.6.6-1.noarch : Forbidden techniques of the Dependency Hell Clan\nRepo         : dojo\nMatched From : \nFilename     : /usr/bin/dark-scroll\n\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:00 ago on 2026-12-14 17:46:40.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:00 ago on 2026-12-14 18:45:52.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
@@ -748,7 +748,7 @@
       "command": "dnf repoquery --requires dark-scroll",
       "fedora": {
         "stdout": "/bin/sh\n/usr/bin/sh\nshuriken\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:00 ago on 2026-12-14 17:46:40.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:00 ago on 2026-12-14 18:45:52.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
@@ -762,12 +762,12 @@
       "command": "dnf repoquery --whatrequires shuriken",
       "fedora": {
         "stdout": "dark-scroll-0:6.6.6-1.noarch\nkatana-0:1.0-1.noarch\nkatana-0:2.0-1.noarch\nsmoke-bomb-0:3.1-4.noarch\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:00 ago on 2026-12-14 17:46:40.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 18:45:52.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "dark-scroll-0:6.6.6-1.noarch\nkatana-0:1.0-1.noarch\nkatana-0:2.0-1.noarch\nsmoke-bomb-0:3.1-4.noarch\n",
-        "stderr": "",
+        "stderr": "Last metadata expiration check: 0:00:01 ago on Mon Dec 14 18:45:38 2026.\n",
         "exitCode": 0
       }
     },
@@ -804,11 +804,11 @@
       "command": "dnf list --available",
       "fedora": {
         "stdout": "Available packages\ndark-scroll.noarch 6.6.6-1 dojo\ndojo-scroll.noarch 1.0-1   dojo\nkatana.noarch      2.0-1   dojo\nshuriken.noarch    1.0-1   dojo\nsmoke-bomb.noarch  3.1-4   dojo\nwhetstone.noarch   1.0-1   dojo\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 17:46:40.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 18:45:52.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
-        "stdout": "Last metadata expiration check: 0:00:01 ago on Mon Dec 14 17:46:27 2026.\nAvailable Packages\ndark-scroll.noarch                         6.6.6-1                          dojo\nwhetstone.noarch                           1.0-1                            dojo\n",
+        "stdout": "Last metadata expiration check: 0:00:02 ago on Mon Dec 14 18:45:38 2026.\nAvailable Packages\ndark-scroll.noarch                         6.6.6-1                          dojo\nwhetstone.noarch                           1.0-1                            dojo\n",
         "stderr": "",
         "exitCode": 0
       }
@@ -818,12 +818,12 @@
       "command": "dnf search smoke",
       "fedora": {
         "stdout": "Matched fields: name, summary\n smoke-bomb.noarch\tVanish in a puff of smoke\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 17:46:40.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 18:45:52.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "======================== Name & Summary Matched: smoke =========================\nsmoke-bomb.noarch : Vanish in a puff of smoke\n",
-        "stderr": "Last metadata expiration check: 0:00:01 ago on Mon Dec 14 17:46:27 2026.\n",
+        "stderr": "Last metadata expiration check: 0:00:02 ago on Mon Dec 14 18:45:38 2026.\n",
         "exitCode": 0
       }
     },
@@ -846,12 +846,12 @@
       "command": "dnf repoquery --info dark-scroll",
       "fedora": {
         "stdout": "Name           : dark-scroll\nEpoch          : 0\nVersion        : 6.6.6\nRelease        : 1\nArchitecture   : noarch\nDownload size  : 7.4 KiB\nInstalled size : 45.0   B\nSource         : dark-scroll-6.6.6-1.src.rpm\nRepository     : dojo\nSummary        : Forbidden techniques of the Dependency Hell Clan\nURL            : https://dojo.example/dark-scroll\nLicense        : MIT\nDescription    : Do not install. Inspect first.\nVendor         : \n\n",
-        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 17:46:40.\nRepositories loaded.\n",
+        "stderr": "Updating and loading repositories:\nLast metadata expiration check: 0:00:01 ago on 2026-12-14 18:45:52.\nRepositories loaded.\n",
         "exitCode": 0
       },
       "alma": {
         "stdout": "Name         : dark-scroll\nVersion      : 6.6.6\nRelease      : 1\nArchitecture : noarch\nSize         : 7.4 k\nSource       : dark-scroll-6.6.6-1.src.rpm\nRepository   : dojo\nSummary      : Forbidden techniques of the Dependency Hell Clan\nURL          : https://dojo.example/dark-scroll\nLicense      : MIT\nDescription  : Do not install. Inspect first.\n",
-        "stderr": "Last metadata expiration check: 0:00:02 ago on Mon Dec 14 17:46:27 2026.\n",
+        "stderr": "Last metadata expiration check: 0:00:03 ago on Mon Dec 14 18:45:38 2026.\n",
         "exitCode": 0
       }
     },
@@ -1047,6 +1047,230 @@
       },
       "alma": {
         "stdout": "",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-verify-verbose": {
+      "id": "ex-verify-verbose",
+      "command": "rpm -Vv katana",
+      "fedora": {
+        "stdout": "S.5....T.  c /etc/katana.conf\n.........    /usr/bin/katana\n.........    /usr/share/katana\n.........    /usr/share/katana/moves.txt\n",
+        "stderr": "",
+        "exitCode": 1
+      },
+      "alma": {
+        "stdout": "S.5....T.  c /etc/katana.conf\n.........    /usr/bin/katana\n.........    /usr/share/katana\n.........    /usr/share/katana/moves.txt\n",
+        "stderr": "",
+        "exitCode": 1
+      }
+    },
+    "ex-verify-all": {
+      "id": "ex-verify-all",
+      "command": "rpm -Va",
+      "fedora": {
+        "stdout": ".....UG..  g /proc\n.....UG..  g /sys\nS.5....T.  c /etc/dnf/dnf.conf\n........P    /usr/bin/newgidmap\n........P    /usr/bin/newuidmap\n.M.......  c /etc/machine-id\nmissing     /usr/share/shuriken/stars\n.M.......    /usr/bin/smoke-bomb\nS.5....T.  c /etc/katana.conf\n",
+        "stderr": "",
+        "exitCode": 1
+      },
+      "alma": {
+        "stdout": "S.5....T.  c /etc/dnf/dnf.conf\n..5....T.  c /etc/yum.repos.d/almalinux-appstream.repo\n..5....T.  c /etc/yum.repos.d/almalinux-baseos.repo\n..5....T.  c /etc/yum.repos.d/almalinux-crb.repo\n..5....T.  c /etc/yum.repos.d/almalinux-extras.repo\n.......T.  c /etc/yum.repos.d/almalinux-highavailability.repo\n.......T.  c /etc/yum.repos.d/almalinux-nfv.repo\n.......T.  c /etc/yum.repos.d/almalinux-rt.repo\n.......T.  c /etc/yum.repos.d/almalinux-sap.repo\n.......T.  c /etc/yum.repos.d/almalinux-saphana.repo\nmissing     /boot\n.....UG..  g /proc\n.....UG..  g /sys\nmissing     /usr/share/i18n/charmaps\nmissing     /usr/share/i18n/locales\n.M.......  c /etc/machine-id\nmissing     /usr/share/shuriken/stars\n.M.......    /usr/bin/smoke-bomb\nS.5....T.  c /etc/katana.conf\n",
+        "stderr": "",
+        "exitCode": 1
+      }
+    },
+    "ex-qf-many": {
+      "id": "ex-qf-many",
+      "command": "rpm -qf /etc/katana.conf /usr/bin/smoke-bomb /usr/bin/shuriken",
+      "fedora": {
+        "stdout": "katana-2.0-1.noarch\nsmoke-bomb-3.1-4.noarch\nshuriken-1.0-1.noarch\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "katana-2.0-1.noarch\nsmoke-bomb-3.1-4.noarch\nshuriken-1.0-1.noarch\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-qif": {
+      "id": "ex-qif",
+      "command": "rpm -qif /usr/bin/katana",
+      "fedora": {
+        "stdout": "Name         : katana\nVersion      : 2.0\nRelease      : 1\nArchitecture : noarch\nInstall Date : Sat Mar 14 10:00:00 2026\nGroup        : Unspecified\nSize         : 66\nLicense      : MIT\nSignature    : (none)\nSource RPM   : katana-2.0-1.src.rpm\nBuild Date   : Thu Jan  1 00:00:00 2026\nBuild Host   : dojo.example\nURL          : https://dojo.example/katana\nSummary      : The blade of the Dojo\nDescription  :\nOne blade. One cut. Zero unresolved dependencies.\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "Name        : katana\nVersion     : 2.0\nRelease     : 1\nArchitecture: noarch\nInstall Date: Sat Mar 14 10:00:00 2026\nGroup       : Unspecified\nSize        : 66\nLicense     : MIT\nSignature   : (none)\nSource RPM  : katana-2.0-1.src.rpm\nBuild Date  : Thu Jan  1 00:00:00 2026\nBuild Host  : dojo.example\nURL         : https://dojo.example/katana\nSummary     : The blade of the Dojo\nDescription :\nOne blade. One cut. Zero unresolved dependencies.\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-q-many": {
+      "id": "ex-q-many",
+      "command": "rpm -q katana shuriken whetstone smoke-bomb dojo-scroll",
+      "fedora": {
+        "stdout": "katana-2.0-1.noarch\nshuriken-1.0-1.noarch\npackage whetstone is not installed\nsmoke-bomb-3.1-4.noarch\ndojo-scroll-1.0-1.noarch\n",
+        "stderr": "",
+        "exitCode": 1
+      },
+      "alma": {
+        "stdout": "katana-2.0-1.noarch\nshuriken-1.0-1.noarch\npackage whetstone is not installed\nsmoke-bomb-3.1-4.noarch\ndojo-scroll-1.0-1.noarch\n",
+        "stderr": "",
+        "exitCode": 1
+      }
+    },
+    "ex-qlv": {
+      "id": "ex-qlv",
+      "command": "rpm -qlv katana",
+      "fedora": {
+        "stdout": "-rw-r--r--    1 root     root                       25 Jan  1  2026 /etc/katana.conf\n-rwxr-xr-x    1 root     root                       28 Jan  1  2026 /usr/bin/katana\ndrwxr-xr-x    2 root     root                        0 Jan  1  2026 /usr/share/katana\n-rw-r--r--    1 root     root                       13 Jan  1  2026 /usr/share/katana/moves.txt\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "-rw-r--r--    1 root     root                       25 Jan  1  2026 /etc/katana.conf\n-rwxr-xr-x    1 root     root                       28 Jan  1  2026 /usr/bin/katana\ndrwxr-xr-x    2 root     root                        0 Jan  1  2026 /usr/share/katana\n-rw-r--r--    1 root     root                       13 Jan  1  2026 /usr/share/katana/moves.txt\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-qlpv-dark": {
+      "id": "ex-qlpv-dark",
+      "command": "rpm -qlpv dark-scroll*.rpm",
+      "fedora": {
+        "stdout": "drwxr-xr-x    2 root     root                        0 Jan  1  2026 /etc/dark-scroll\n-rw-r--r--    1 root     root                       16 Jan  1  2026 /etc/dark-scroll/curse.conf\n-rwxr-xr-x    1 root     root                       29 Jan  1  2026 /usr/bin/dark-scroll\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "drwxr-xr-x    2 root     root                        0 Jan  1  2026 /etc/dark-scroll\n-rw-r--r--    1 root     root                       16 Jan  1  2026 /etc/dark-scroll/curse.conf\n-rwxr-xr-x    1 root     root                       29 Jan  1  2026 /usr/bin/dark-scroll\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-qcv": {
+      "id": "ex-qcv",
+      "command": "rpm -qcv katana",
+      "fedora": {
+        "stdout": "-rw-r--r--    1 root     root                       25 Jan  1  2026 /etc/katana.conf\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "-rw-r--r--    1 root     root                       25 Jan  1  2026 /etc/katana.conf\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-qf-format": {
+      "id": "ex-qf-format",
+      "command": "rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}  %{LICENSE}  %{URL}\\n' katana shuriken smoke-bomb",
+      "fedora": {
+        "stdout": "katana-2.0-1  MIT  https://dojo.example/katana\nshuriken-1.0-1  MIT  https://dojo.example/shuriken\nsmoke-bomb-3.1-4  MIT  https://dojo.example/smoke-bomb\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "katana-2.0-1  MIT  https://dojo.example/katana\nshuriken-1.0-1  MIT  https://dojo.example/shuriken\nsmoke-bomb-3.1-4  MIT  https://dojo.example/smoke-bomb\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-qa-last-head": {
+      "id": "ex-qa-last-head",
+      "command": "rpm -qa --last | head -n 8",
+      "fedora": {
+        "stdout": "gpg-pubkey-4f50a6114cd5c6976a7f1179655a4b02f577861e-6888bc98 Mon Dec 14 06:48:00 2026\ntzdata-2026f-1.fc45.noarch                    Mon Dec 14 06:47:57 2026\nrootfiles-9.0-8.fc45.noarch                   Mon Dec 14 06:47:57 2026\nzstd-1.6.0-1.fc45.x86_64                      Mon Dec 14 06:47:56 2026\nxz-5.8.3-2.fc45.x86_64                        Mon Dec 14 06:47:56 2026\nvim-minimal-9.2.1514-1.fc45.x86_64            Mon Dec 14 06:47:56 2026\nvim-data-9.2.1514-1.fc45.noarch               Mon Dec 14 06:47:56 2026\nutil-linux-core-2.42.4-1.fc45.x86_64          Mon Dec 14 06:47:56 2026\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "krb5-libs-1.21.3-11.el10.x86_64               Mon Nov 16 17:33:25 2026\nyum-4.20.0-28.el10.alma.1.noarch              Mon Nov 16 17:33:15 2026\nxz-5.6.2-5.el10.x86_64                        Mon Nov 16 17:33:15 2026\nvim-minimal-9.1.083-25.el10_3.x86_64          Mon Nov 16 17:33:15 2026\ntar-1.35-13.el10_2.x86_64                     Mon Nov 16 17:33:15 2026\nrpm-plugin-syslog-4.19.1.1-29.el10_3.alma.1.x86_64 Mon Nov 16 17:33:15 2026\nrpm-4.19.1.1-29.el10_3.alma.1.x86_64          Mon Nov 16 17:33:15 2026\nrootfiles-8.1-54.el10.noarch                  Mon Nov 16 17:33:15 2026\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-q-last-dojo": {
+      "id": "ex-q-last-dojo",
+      "command": "rpm -q --last shuriken smoke-bomb katana dojo-scroll",
+      "fedora": {
+        "stdout": "dojo-scroll-1.0-1.noarch                      Fri Mar 20 12:00:00 2026\nkatana-2.0-1.noarch                           Sat Mar 14 10:00:00 2026\nsmoke-bomb-3.1-4.noarch                       Thu Feb 12 03:00:00 2026\nshuriken-1.0-1.noarch                         Sat Jan 10 09:00:00 2026\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "dojo-scroll-1.0-1.noarch                      Fri Mar 20 12:00:00 2026\nkatana-2.0-1.noarch                           Sat Mar 14 10:00:00 2026\nsmoke-bomb-3.1-4.noarch                       Thu Feb 12 03:00:00 2026\nshuriken-1.0-1.noarch                         Sat Jan 10 09:00:01 2026\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-whatprovides-many": {
+      "id": "ex-whatprovides-many",
+      "command": "rpm -q --whatprovides throwing-star blade /usr/bin/katana",
+      "fedora": {
+        "stdout": "shuriken-1.0-1.noarch\nkatana-2.0-1.noarch\nkatana-2.0-1.noarch\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "shuriken-1.0-1.noarch\nkatana-2.0-1.noarch\nkatana-2.0-1.noarch\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-weak-katana": {
+      "id": "ex-weak-katana",
+      "command": "rpm -q --recommends --suggests --supplements --enhances katana",
+      "fedora": {
+        "stdout": "whetstone\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "whetstone\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-checksig-verbose": {
+      "id": "ex-checksig-verbose",
+      "command": "rpm -Kv dark-scroll*.rpm",
+      "fedora": {
+        "stdout": "dark-scroll-6.6.6-1.noarch.rpm:\n    Header SHA256 digest: OK\n    Payload SHA256 digest: OK\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "dark-scroll-6.6.6-1.noarch.rpm:\n    Header SHA256 digest: OK\n    Header SHA1 digest: OK\n    Payload SHA256 digest: OK\n    MD5 digest: OK\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-repoquery-installed-whatrequires": {
+      "id": "ex-repoquery-installed-whatrequires",
+      "command": "dnf repoquery --installed --whatrequires shuriken",
+      "fedora": {
+        "stdout": "katana-0:2.0-1.noarch\nsmoke-bomb-0:3.1-4.noarch\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "katana-0:2.0-1.noarch\nsmoke-bomb-0:3.1-4.noarch\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    "ex-history-info-4": {
+      "id": "ex-history-info-4",
+      "command": "dnf history info 4",
+      "fedora": {
+        "stdout": "Transaction ID : 4\nBegin time     : 2026-01-10 09:00:00\nBegin rpmdb    : 810adbf40b6f9be19589a0ad713d674df42c5ed352cf285a5d960e7af13607f4\nEnd time       : 2026-01-10 09:00:00\nEnd rpmdb      : 6b7ea72e04fc83f4d963521e8ebba1a899f9052f3187a5762a34ff390d7bc377\nUser           : 0 Super User <root>\nStatus         : Ok\nReleasever     : 45\nDescription    : dnf -y -q install katana-1.0\nComment        : \nPackages altered:\n  Action  Package                  Reason          Repository\n  Install katana-0:1.0-1.noarch    User            dojo\n  Install shuriken-0:1.0-1.noarch  Dependency      dojo\n  Install whetstone-0:1.0-1.noarch Weak Dependency dojo\n\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "alma": {
+        "stdout": "Transaction ID : 4\nBegin time     : Mon Dec 14 18:45:30 2026\nBegin rpmdb    : bd6ab52723bf3f0e14bd663a07b713ffada04874e267e21b98e1b725cf7cf286\nEnd time       : Mon Dec 14 18:45:30 2026 (0 seconds)\nEnd rpmdb      : 21d1056e21e7b794264c76ad4ec233c365101f300401c4e7c0b703405dca3b1f\nUser           : Super User <root>\nReturn-Code    : Success\nReleasever     : 10\nCommand Line   : -y -q install katana-1.0\nPersistence    : Persist\nComment        : \nPackages Altered:\n    Install katana-1.0-1.noarch    @dojo\n    Install shuriken-1.0-1.noarch  @dojo\n    Install whetstone-1.0-1.noarch @dojo\nScriptlet output:\n   1 The blade is drawn.\n",
         "stderr": "",
         "exitCode": 0
       }

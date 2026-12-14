@@ -91,3 +91,7 @@ _Avoid_: Master, teacher, guide
 **Capture**:
 The recorded output of a real `rpm` or `dnf` command run on the Dojo. Everything the player sees as command output comes from a Capture.
 _Avoid_: Fixture, mock output, sample
+
+**Example**:
+One or more Captures that show a Technique in use with fuller output, opened from a card in the Review scroll. Nothing is scored on it.
+_Avoid_: Demo, sample, preview

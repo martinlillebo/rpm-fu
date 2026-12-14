@@ -35,7 +35,7 @@ Agreed design. See `GLOSSARY.md` for terms and `docs/adr/` for hard-to-reverse d
   Thresholds will be tuned after playtesting.
 - Learning:
   - When the player takes a Hit, the correct answer flashes for about 1s.
-  - The Review scroll (巻物) at the end lists every Challenge with the correct answer and a one-line explanation.
+  - The Review scroll (巻物) at the end lists every Challenge with the correct answer and a one-line explanation. Tapping a card opens an Example: the Technique in use, with fuller output (both distros, labelled, when they differ).
 - Text limits:
   - Prompt at most ~10 words.
   - Buttons at most 28 characters.
@@ -64,7 +64,7 @@ Agreed design. See `GLOSSARY.md` for terms and `docs/adr/` for hard-to-reverse d
 ## Tech
 
 - TypeScript + Vite. HTML/CSS for the interface, plus one full-screen canvas for effects.
-- Sound effects are generated with Web Audio after the "PRESS START" tap. There are no audio files.
+- Sound effects and music (title, fight, Boss, game over) are generated with Web Audio after the "PRESS START" tap. There are no audio files. Music has its own on/off toggle.
 - Fonts (OFL), cut down to the characters the game uses:
   - Dela Gothic One for kanji and attack names
   - JetBrains Mono for commands and output
