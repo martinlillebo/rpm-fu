@@ -1,0 +1,109 @@
+# Drift alarm (docs/spec-next.md 8a): re-captures against the pinned and the newest
+# Fedora/AlmaLinux images, runs the content check, and opens or updates one issue.
+# It never commits: src/content/captures.json only changes through a local `npm run capture`.
+#
+# Runner: ubuntu-24.04 ships Podman 4.9.3 and Skopeo 1.13.3 (actions/runner-images
+# Ubuntu2404-Readme, image 20261129). Pinned to 24.04 because ubuntu-latest moved to
+# 26.04 in November 2026; re-check its readme before bumping.
+name: Drift alarm
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drift-alarm
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [pinned, newest]
+    env:
+      RPMFU_CAPTURES_OUT: ${{ runner.temp }}/captures-${{ matrix.target }}.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: podman --version
+      - name: Pick newest tags
+        if: matrix.target == 'newest'
+        run: |
+          fedora=$(skopeo list-tags docker://registry.fedoraproject.org/fedora | jq -r '.Tags[]' | grep -E '^[0-9]+$' | sort -n | tail -n 1)
+          alma=$(skopeo list-tags docker://quay.io/almalinuxorg/almalinux | jq -r '.Tags[]' | grep -E '^[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          echo "RPMFU_FEDORA_IMAGE=registry.fedoraproject.org/fedora:$fedora" >> "$GITHUB_ENV"
+          echo "RPMFU_ALMA_IMAGE=quay.io/almalinuxorg/almalinux:$alma" >> "$GITHUB_ENV"
+      - name: Capture
+        id: capture
+        continue-on-error: true
+        run: npm run capture
+      - name: Content check
+        id: check
+        if: steps.capture.outcome == 'success'
+        continue-on-error: true
+        run: npm run check:content -- "$RPMFU_CAPTURES_OUT" 2>&1 | tee "$RUNNER_TEMP/report.txt"; exit "${PIPESTATUS[0]}"
+      - name: Write report
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.target }} images"
+            echo
+            echo "- Fedora: \`${RPMFU_FEDORA_IMAGE:-pinned}\`, AlmaLinux: \`${RPMFU_ALMA_IMAGE:-pinned}\`"
+            echo "- Capture: ${{ steps.capture.outcome }}, content check: ${{ steps.check.outcome || 'skipped' }}"
+            echo
+            if [ -f "$RUNNER_TEMP/report.txt" ]; then echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; fi
+          } > "$RUNNER_TEMP/section-${{ matrix.target }}.md"
+          if [ "${{ steps.capture.outcome }}" = success ] && [ "${{ steps.check.outcome }}" = success ]; then echo ok > "$RUNNER_TEMP/status-${{ matrix.target }}"; else echo broken > "$RUNNER_TEMP/status-${{ matrix.target }}"; fi
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: drift-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/section-${{ matrix.target }}.md
+            ${{ runner.temp }}/status-${{ matrix.target }}
+            ${{ runner.temp }}/captures-${{ matrix.target }}.json
+          if-no-files-found: ignore
+
+  report:
+    needs: capture
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: "Drift alarm: Challenges broken by distro changes"
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: drift-*
+          merge-multiple: true
+          path: drift
+      - name: Open, update or close the issue
+        run: |
+          broken=$(cat drift/status-* 2>/dev/null | grep -c broken || true)
+          missing=$(( 2 - $(ls drift/status-* 2>/dev/null | wc -l) ))
+          {
+            echo "Weekly drift alarm, run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "**pinned** broken means the repositories drifted under the pinned images; **newest** broken is a warning before a version bump. Fix with \`npm run capture\` locally; this workflow never commits."
+            echo
+            cat drift/section-*.md 2>/dev/null
+          } > body.md
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)
+          if [ "$broken" -gt 0 ] || [ "$missing" -gt 0 ]; then
+            if [ -n "$number" ]; then gh issue edit "$number" --body-file body.md; else gh issue create --title "$TITLE" --body-file body.md; fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "All Challenges hold again on pinned and newest images."
+          fi
