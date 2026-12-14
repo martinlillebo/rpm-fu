@@ -54,6 +54,8 @@ function subset(input: string, output: string, args: string[]): void {
 }
 
 const text = collectText();
+// Manifest read by src/fonts.test.ts so CI fails when new text isn't covered by the subset.
+writeFileSync(join(ROOT, "public/fonts/charset.txt"), text);
 const tmp = mkdtempSync(join(tmpdir(), "rpm-fu-fonts-"));
 const textFile = join(tmp, "chars.txt");
 writeFileSync(textFile, text);
