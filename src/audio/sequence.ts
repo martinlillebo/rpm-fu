@@ -10,6 +10,8 @@ export const SCALES = {
   in: [0, 1, 5, 7, 8],
   /** Japanese iwato scale, the darkest of the lot. */
   iwato: [0, 1, 5, 6, 10],
+  /** Japanese yo scale (folk, min'yō): bright but without a third. */
+  yo: [0, 2, 5, 7, 9],
 } as const satisfies Record<string, readonly number[]>;
 
 export const STEPS_PER_BAR = 16;

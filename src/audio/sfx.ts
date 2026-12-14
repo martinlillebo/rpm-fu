@@ -76,6 +76,27 @@ export class Sfx {
     }, 0.25);
   }
 
+  /** Kick: a fast swish, then a deep body thump with a slap on top. Lower and longer than `punch()`; variants keep repeats fresh. */
+  kick(heavy = false): void {
+    const v = 0.85 + Math.random() * 0.3;
+    this.#play((ctx, out, t) => {
+      const src = this.#noiseSource(ctx);
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.Q.value = 2.5;
+      bp.frequency.setValueAtTime(900 * v, t);
+      bp.frequency.exponentialRampToValueAtTime(5000 * v, t + 0.07);
+      const g = env(ctx, t, 0.45, 0.04, 0.05);
+      src.connect(bp).connect(g).connect(out);
+      src.start(t, Math.random() * 0.5);
+      src.stop(t + 0.12);
+      const hit = t + 0.075;
+      this.#drum(ctx, out, hit, (heavy ? 120 : 150) * v, heavy ? 32 : 42, 1, heavy ? 0.4 : 0.26);
+      this.#noiseHit(ctx, out, hit, 4200 * v, 0.55, 0.035);
+      this.#noiseHit(ctx, out, hit, 350, 0.5, heavy ? 0.2 : 0.12);
+    }, heavy ? 0.45 : 0.3);
+  }
+
   /** Correct answer: bright bell arpeggio. */
   ippon(): void {
     this.#play((ctx, out, t) => {

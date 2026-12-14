@@ -1,6 +1,6 @@
 // Procedural music: a lookahead scheduler driving small synth voices. No audio files.
 import { compileTrack, eventsAt, MAX_INTENSITY, midiToHz, type CompiledTrack, type NoteEvent, type Voice } from "./sequence.ts";
-import { TRACKS, type TrackName } from "./tracks.ts";
+import { TrackPicker, TRACKS, type TrackName } from "./tracks.ts";
 
 export type { TrackName };
 
@@ -117,7 +117,11 @@ class Engine implements Music {
   readonly #gate: GainNode;
   readonly #compiled = new Map<TrackName, CompiledTrack>();
   #player: Player | null = null;
+  /** The track the game asked for (a slot such as "fight"). */
   #want: TrackName | null = null;
+  /** The track actually chosen for #want. */
+  #wantTrack: TrackName | null = null;
+  readonly #picker = new TrackPicker();
   #intensity = 0;
   #enabled = true;
   #hidden = typeof document !== "undefined" && document.hidden;
@@ -147,14 +151,15 @@ class Engine implements Music {
   }
 
   play(name: TrackName): void {
-    if (name === this.#want && (this.#player?.name === name || !this.#active)) return;
+    if (name === this.#want && (this.#player?.name === this.#wantTrack || !this.#active)) return;
     this.#want = name;
-    if (this.#active) this.#start(name, false, CROSSFADE_S);
-    else if (this.#player && this.#player.name !== name) this.#retire(0.1);
+    const track = (this.#wantTrack = this.#picker.pick(name));
+    if (this.#active) this.#start(track, false, CROSSFADE_S);
+    else if (this.#player && this.#player.name !== track) this.#retire(0.1);
   }
 
   stop(fadeMs = 600): void {
-    this.#want = null;
+    this.#want = this.#wantTrack = null;
     this.#retire(fadeMs / 1000);
     this.#syncTimer();
   }
@@ -188,12 +193,12 @@ class Engine implements Music {
       gate.setTargetAtTime(1, now, 0.05);
       if (this.#player) {
         this.#player.reanchor(now + START_DELAY_S);
-      } else if (this.#want) {
-        const def = TRACKS[this.#want];
+      } else if (this.#wantTrack) {
+        const def = TRACKS[this.#wantTrack];
         // A loop picks up after its intro; a sting that was missed is skipped.
-        if (def.loop.length > 0) this.#start(this.#want, true, 0);
-        else if (def.then) this.#start((this.#want = def.then as TrackName), false, 0);
-        else this.#want = null;
+        if (def.loop.length > 0) this.#start(this.#wantTrack, true, 0);
+        else if (def.then) this.#start((this.#want = this.#wantTrack = def.then as TrackName), false, 0);
+        else this.#want = this.#wantTrack = null;
       }
     } else {
       gate.setTargetAtTime(0, now, 0.04);
@@ -246,9 +251,9 @@ class Engine implements Music {
       p.scheduleUntil(now + LOOKAHEAD_S, this.#intensity);
       if (p.finished && now > p.endTime + TAIL_S) {
         const next = p.track.then as TrackName | undefined;
-        if (next && this.#want === p.name) this.#start((this.#want = next), false, 1.5);
+        if (next && this.#wantTrack === p.name) this.#start((this.#want = this.#wantTrack = next), false, 1.5);
         else {
-          if (this.#want === p.name) this.#want = null;
+          if (this.#wantTrack === p.name) this.#want = this.#wantTrack = null;
           this.#retire(1.5);
           this.#syncTimer();
         }

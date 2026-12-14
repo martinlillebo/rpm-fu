@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { compileTrack, MAX_INTENSITY, TONAL_VOICES, DRUM_VOICES, type CompiledTrack, type NoteEvent } from "./sequence.ts";
-import { TRACK_NAMES, TRACKS, type TrackName } from "./tracks.ts";
+import { FIGHT_ROTATION, fightTrack, TRACK_NAMES, TrackPicker, TRACKS, type TrackName } from "./tracks.ts";
 
 const compiled = Object.fromEntries(TRACK_NAMES.map((n) => [n, compileTrack(TRACKS[n])])) as Record<TrackName, CompiledTrack>;
 
@@ -25,13 +25,18 @@ describe("tracks", () => {
   });
 
   it("fight runs at arcade tempo and the Boss is at least as fast", () => {
-    expect(TRACKS.fight.bpm).toBeGreaterThanOrEqual(150);
-    expect(TRACKS.fight.bpm).toBeLessThanOrEqual(160);
-    expect(TRACKS.boss.bpm).toBeGreaterThanOrEqual(TRACKS.fight.bpm);
+    for (const n of FIGHT_ROTATION) {
+      expect(TRACKS[n].bpm).toBeGreaterThanOrEqual(150);
+      expect(TRACKS[n].bpm).toBeLessThanOrEqual(160);
+      expect(TRACKS.boss.bpm).toBeGreaterThanOrEqual(TRACKS[n].bpm);
+    }
   });
 
   it("looping tracks have several Sections and do not repeat too soon", () => {
-    expect(new Set(TRACKS.fight.loop).size).toBeGreaterThanOrEqual(4);
+    for (const n of FIGHT_ROTATION) {
+      expect(new Set(TRACKS[n].loop).size).toBeGreaterThanOrEqual(4);
+      expect(seconds(compiled[n], compiled[n].loopSteps)).toBeGreaterThan(30);
+    }
     expect(new Set(TRACKS.boss.loop).size).toBeGreaterThanOrEqual(3);
     expect(seconds(compiled.fight, compiled.fight.loopSteps)).toBeGreaterThan(30);
     expect(seconds(compiled.boss, compiled.boss.loopSteps)).toBeGreaterThan(15);
@@ -74,7 +79,7 @@ describe("tracks", () => {
   });
 
   it("adds layers at each intensity level in the fight and Boss tracks", () => {
-    for (const n of ["fight", "boss"] as const) {
+    for (const n of [...FIGHT_ROTATION, "boss"] as const) {
       const t = compiled[n];
       const count = (level: number) => allEvents(t).filter((e) => e.min <= level && level <= e.max).length;
       for (let l = 1; l <= MAX_INTENSITY; l++) expect(count(l), `${n} level ${l}`).toBeGreaterThanOrEqual(count(l - 1));
@@ -99,6 +104,28 @@ describe("tracks", () => {
           const line = s.events.flatMap((evs) => evs.filter((e) => e.voice === voice && e.max === MAX_INTENSITY).map((e) => Math.max(...e.notes)));
           expect(hasRiffContour(line), `${n}/${s.name}/${voice}`).toBe(false);
         }
+      }
+    }
+  });
+
+  it("rotates between distinct fight tracks on each entry into the fight slot", () => {
+    expect(new Set(FIGHT_ROTATION).size).toBe(4);
+    expect([0, 1, 2, 3, 4, -1].map(fightTrack)).toEqual(["fight", "fight2", "fight3", "fight4", "fight", "fight4"]);
+    const picker = new TrackPicker(0);
+    const picks = (["title", "fight", "boss", "fight", "boss", "fight", "over"] as const).map((t) => picker.pick(t));
+    expect(picks).toEqual(["title", "fight", "boss", "fight2", "boss", "fight3", "over"]);
+  });
+
+  it("makes every fight track differ in key, scale, tempo and lines", () => {
+    const line = (t: CompiledTrack, voice: string) =>
+      t.loop.flatMap((s) => s.events.flatMap((evs) => evs.filter((e) => e.voice === voice).map((e) => e.notes[0]))).join(",");
+    for (const [i, x] of FIGHT_ROTATION.entries()) {
+      for (const y of FIGHT_ROTATION.slice(i + 1)) {
+        const [a, b] = [TRACKS[x], TRACKS[y]];
+        expect(b.root % 12, `${x}/${y}`).not.toBe(a.root % 12);
+        expect(b.scale, `${x}/${y}`).not.toEqual(a.scale);
+        expect(b.bpm, `${x}/${y}`).not.toBe(a.bpm);
+        for (const v of ["bass", "flute", "pluck"]) expect(line(compiled[y], v)).not.toBe(line(compiled[x], v));
       }
     }
   });
