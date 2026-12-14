@@ -45,8 +45,16 @@ One play session, from the start until the third Hit. Shown as 試合 (*shiai*).
 _Avoid_: Game, round, level
 
 **Challenge**:
-One question with a format, a time limit and exactly one correct answer.
+One question with a format, a time limit and exactly one correct answer. In a Typing Challenge, that one answer may have several accepted spellings.
 _Avoid_: Question, puzzle, task
+
+**Typing Challenge**:
+A desktop-only Challenge where the player types the command instead of choosing it. Shown as 書道 (*shodō*).
+_Avoid_: Type-it round, free input
+
+**Incident**:
+A Boss made of 2–3 linked Challenges that investigate one event on the Dojo. Shown as 事件 (*jiken*).
+_Avoid_: Chain, story mode, multi-boss
 
 **Hit**:
 A wrong answer or a timed-out Challenge.
@@ -75,6 +83,20 @@ _Avoid_: Grade, score (score is the number; Rank is the verdict)
 **Review scroll**:
 The end-of-Run list of every Challenge with its correct answer and a one-line explanation. Shown as 巻物 (*makimono*).
 _Avoid_: Summary, results, feedback
+
+**Practice mode**:
+An untimed, opt-in alternative to a Run that lasts until the player stops. It fills the Technique collection but never affects the high score or Rank. Shown as 稽古 (*keiko*).
+_Avoid_: Training, tutorial, Run (a Run always ends at the third Hit)
+
+## Progress
+
+**Technique collection**:
+The player's record of every Technique, marking which ones they have answered correctly. Shown as 目録 (*mokuroku*), the scroll of techniques a martial-arts student has been granted.
+_Avoid_: Pokédex, achievements, progress
+
+**Weak spot**:
+A Technique whose most recent answer was wrong.
+_Avoid_: Mistake, weakness, error
 
 ## Setting
 
