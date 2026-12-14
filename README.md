@@ -6,8 +6,16 @@ The Dependency Hell Clan has infiltrated the Dojo. Answer fast, chain your 連�
 
 ## Play
 
+- Runs end at the third Hit. Every 5th Challenge is a Boss; every other Boss is an Incident (事件) of linked steps.
+- Practice mode (稽古): untimed, all Techniques or only your Weak spots.
+- Diagnosis (診断): start from a symptom, pick the commands that lead to the root cause.
+- Two schools (二つの流派): where Fedora (dnf5/rpm 6) and AlmaLinux (dnf4/rpm 4) output differs.
+- Technique collection (目録): every Technique you have met, learned or Mastered.
+- On desktop, some Challenges are Typing Challenges (書道): type the command.
+- Share your Run as a 1080×1080 Share card.
+
 - Phone: tap the buttons, or swipe left (嘘, false) / right (真, true).
-- Keyboard: `1`–`4` for answers, `←`/`→` for swipes, `Enter` to start, `M` to mute, `B` to switch the music on or off.
+- Keyboard: `1`–`4` for answers, type and `Enter` in a Typing Challenge, `←`/`→` for swipes, `Enter` to start, `M` to mute, `B` to switch the music on or off.
 
 ## Develop
 
@@ -33,11 +41,26 @@ npm run check:content   # verifies every Challenge against the Captures (also ru
 npm run review:content  # writes docs/content-review.md for human review
 ```
 
+Overrides, used by the Drift alarm (`.github/workflows/drift.yml`, weekly; it opens or updates one issue and never commits):
+
+```sh
+RPMFU_FEDORA_IMAGE=registry.fedoraproject.org/fedora:46 \
+RPMFU_ALMA_IMAGE=quay.io/almalinuxorg/almalinux:10.4 \
+RPMFU_CAPTURES_OUT=/tmp/captures.json npm run capture
+npm run check:content -- /tmp/captures.json   # or set RPMFU_CAPTURES_OUT
+```
+
 - `dojo/`: package specs and the setup script that forges the Dojo
 - `capture/commands.ts`: every captured command
 - `src/content/challenges.ts`: the Challenge pool
+- `src/ui/app.ts`: screen flow and Run pacing; helpers in `src/ui/app/` (sound buttons and music, VS intro, impact effects, Tux mode, toast, timing)
+- `src/ui/screens/fight.ts`: the fight screen; its parts in `src/ui/screens/fight/` (HUD, scenery and kernel temple, GNU elder, Tux Mentor, typing input, prompt and scroll)
+- `src/ui/screens/{attract,continue,highScores,versus,quiz}.ts`: arcade side modes (Attract mode, Continue, Name entry and High-score table, Versus) on a shared quiz card; pure rules in `src/game/{continue,highScores,versus,quiz}.ts`
+- `src/ui/characters/`: SVG fighters (Sensei, ninja, Boss), shared parts (skeleton and limbs, feet, palette, poses) and `ninjaLook.ts` (Enemy looks as data); `src/ui/characters.ts` re-exports them. Art changes show up in `src/ui/__snapshots__/`.
+- `src/ui/choreo.ts`: fight choreography; it cues sound through an injected `ChoreoSound`
+- `src/styles.css`: imports `src/styles/*.css`, one cascade layer per area; the `@layer` line there is the cascade order
 
-Terms are defined in `GLOSSARY.md`; the agreed design is in `docs/design.md`.
+Terms are defined in `GLOSSARY.md`; the agreed design is in `docs/design.md`; the backlog is in `docs/spec-next.md`.
 
 ## Licence
 
