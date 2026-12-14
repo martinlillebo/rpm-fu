@@ -227,8 +227,10 @@
     transform-origin: 100% 0;
     animation: flutter 0.7s ease-in-out infinite alternate;
   }
+  /* Flutter around the scarf's own knot (its left end) so no engine can swing it across the face. */
   .enemy .pose[data-pose="stance"] .scarf {
-    transform-origin: 70px 30px;
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
     animation: flutter 0.5s ease-in-out infinite alternate;
   }
   /* Impact frame: the struck silhouette flashes white for the hit-stop. */
