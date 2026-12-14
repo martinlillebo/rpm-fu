@@ -12,11 +12,14 @@ const pole = (from = 0, to = POLE, colour = "var(--wood)") =>
 const INK = `stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"`;
 
 const PROP_ART: Record<Topic, string> = {
-  // Furoshiki bundle tied to a bō: what is inside the package.
-  contents: `${pole(-4)}
-    <path d="M-9 -2 Q-12 -16 0 -18 Q12 -16 9 -2 Q0 3 -9 -2 Z" fill="#3a8f6a" ${INK}/>
-    <path d="M-6 -12 q6 4 12 0 M-3 -16 q3 6 6 0" fill="none" stroke="#e8e2d2" stroke-width="1.3" stroke-dasharray="1.6 1.4"/>
-    <path d="M-3 -18 l-4 -6 l6 3 l6 -3 l-4 6 z" fill="#3a8f6a" ${INK}/>`,
+  // Furoshiki bundle tied to a bō: what is inside the package. Green karakusa cloth, the classic
+  // "traveller's bundle" look: knot ears on top, hanging from the pole tip.
+  contents: `${pole(-6)}
+    <path d="M0 -6 L4 -10" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-8 -6 Q-14 6 -2 10 Q12 12 16 2 Q18 -8 8 -11 Q-4 -14 -8 -6 Z" fill="#2f8a5e" ${INK}/>
+    <path d="M-4 0 q2 -4 5 -1 q2 3 -1 4 M6 -6 q3 -3 5 0 q1 3 -2 3 M4 5 q3 -2 5 1" fill="none" stroke="#e8e2d2" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M2 -12 l-7 -7 l6 1 l3 -4 l3 4 l6 -1 l-7 7 z" fill="#2f8a5e" ${INK}/>
+    <path d="M1 -12 q3 -2 5 0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`,
   // A wooden name plate (nafuda) on a stick: the header names the package.
   header: `${pole(-2)}
     <rect x="-8" y="-26" width="16" height="24" rx="1.5" fill="#d9b98a" ${INK}/>

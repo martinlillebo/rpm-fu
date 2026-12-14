@@ -3050,7 +3050,7 @@ exports[`character art > ninja SVG for index 0 1`] = `
   <g transform="translate(124 0) scale(-1 1)">
   <circle cx="62" cy="28" r="14" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M51.5 28.3 L65.5 41.3 L73.2 28.3" fill="none" stroke="var(--straw-shade)" stroke-width="1.3"/>
-  <rect x="63" y="29.68" width="11.200000000000001" height="3.64" rx="1.3" fill="var(--accent)" class="eyes"/>
+  <g class="eyes" fill="var(--accent)"><rect x="63.1" y="29.7" width="3.9" height="2.8" rx="1.4"/><rect x="69.0" y="29.7" width="3.9" height="2.8" rx="1.4"/></g>
   <path d="M29.800000000000004 27.3 L63.4 9.099999999999998 L94.19999999999999 27.3 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M63.4 9.099999999999998 L94.19999999999999 27.3 L71.66 27.3 Z" fill="var(--straw-shade)" opacity=".55"/>
   <path d="M63.4 9.099999999999998 L36.2 27.8 M63.4 9.099999999999998 L44.3 27.8 M63.4 9.099999999999998 L52.3 27.8 M63.4 9.099999999999998 L60.4 27.8 M63.4 9.099999999999998 L68.4 27.8 M63.4 9.099999999999998 L76.5 27.8 M63.4 9.099999999999998 L84.5 27.8" stroke="var(--straw-shade)" stroke-width="1"/>
@@ -3086,7 +3086,7 @@ exports[`character art > ninja SVG for index 0 1`] = `
   
   <circle cx="38" cy="50" r="13" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M28.25 50.35 L41.25 62.35 L48.4 50.35" fill="none" stroke="var(--straw-shade)" stroke-width="1.3"/>
-  <rect x="39" y="51.56" width="10.4" height="3.38" rx="1.3" fill="var(--accent)" class="eyes"/>
+  <g class="eyes" fill="var(--accent)"><rect x="39.0" y="51.6" width="3.6" height="2.6" rx="1.3"/><rect x="44.5" y="51.6" width="3.6" height="2.6" rx="1.3"/></g>
   <path d="M8.100000000000001 49.35 L39.3 32.45 L67.9 49.35 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M39.3 32.45 L67.9 49.35 L46.97 49.35 Z" fill="var(--straw-shade)" opacity=".55"/>
   <path d="M39.3 32.45 L14.1 49.9 M39.3 32.45 L21.6 49.9 M39.3 32.45 L29.0 49.9 M39.3 32.45 L36.5 49.9 M39.3 32.45 L44.0 49.9 M39.3 32.45 L51.5 49.9 M39.3 32.45 L58.9 49.9" stroke="var(--straw-shade)" stroke-width="1"/>
@@ -3130,7 +3130,7 @@ exports[`character art > ninja SVG for index 0 1`] = `
   
   <circle cx="24" cy="70" r="13" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M14.25 70.35 L27.25 82.35 L34.4 70.35" fill="none" stroke="var(--straw-shade)" stroke-width="1.3"/>
-  <rect x="25" y="71.56" width="10.4" height="3.38" rx="1.3" fill="var(--accent)" class="eyes"/><g class="lost" transform="translate(-7.8 -31.2) rotate(-38 24 70)">
+  <g class="eyes" fill="var(--accent)"><rect x="25.0" y="71.6" width="3.6" height="2.6" rx="1.3"/><rect x="30.5" y="71.6" width="3.6" height="2.6" rx="1.3"/></g><g class="lost" transform="translate(-7.8 -31.2) rotate(-38 24 70)">
   <path d="M-5.899999999999999 69.35 L25.3 52.45 L53.9 69.35 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M25.3 52.45 L53.9 69.35 L32.97 69.35 Z" fill="var(--straw-shade)" opacity=".55"/>
   <path d="M25.3 52.45 L0.1 69.8 M25.3 52.45 L7.6 69.8 M25.3 52.45 L15.0 69.8 M25.3 52.45 L22.5 69.8 M25.3 52.45 L30.0 69.8 M25.3 52.45 L37.5 69.8 M25.3 52.45 L44.9 69.8" stroke="var(--straw-shade)" stroke-width="1"/>
@@ -3174,7 +3174,7 @@ exports[`character art > ninja SVG for index 0 1`] = `
   
   <circle cx="74" cy="46" r="13" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M64.25 46.35 L77.25 58.35 L84.4 46.35" fill="none" stroke="var(--straw-shade)" stroke-width="1.3"/>
-  <rect x="75" y="47.56" width="10.4" height="3.38" rx="1.3" fill="var(--accent)" class="eyes"/>
+  <g class="eyes" fill="var(--accent)"><rect x="75.0" y="47.6" width="3.6" height="2.6" rx="1.3"/><rect x="80.5" y="47.6" width="3.6" height="2.6" rx="1.3"/></g>
   <path d="M44.1 45.35 L75.3 28.45 L103.9 45.35 Z" fill="var(--straw)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M75.3 28.45 L103.9 45.35 L82.97 45.35 Z" fill="var(--straw-shade)" opacity=".55"/>
   <path d="M75.3 28.45 L50.1 45.9 M75.3 28.45 L57.6 45.9 M75.3 28.45 L65.0 45.9 M75.3 28.45 L72.5 45.9 M75.3 28.45 L80.0 45.9 M75.3 28.45 L87.5 45.9 M75.3 28.45 L94.9 45.9" stroke="var(--straw-shade)" stroke-width="1"/>
@@ -3380,7 +3380,7 @@ exports[`character art > ninja SVG for index 2 1`] = `
     <path d="M100.8 18.5 L104.4 16.6 L103.4 7.2 Z" fill="var(--steel-shade)"/>
   <g transform="translate(124 0) scale(-1 1)">
   <circle cx="62" cy="28" r="14" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
-  <rect x="63" y="29.4" width="11.200000000000001" height="3.64" rx="1.3" fill="var(--accent)" class="eyes"/>
+  <g class="eyes" fill="var(--accent)"><rect x="63.1" y="29.4" width="3.9" height="2.8" rx="1.4"/><rect x="69.0" y="29.4" width="3.9" height="2.8" rx="1.4"/></g>
   <path d="M32.599999999999994 27.6 Q41.42 21.28 53.6 21.28 H70.4 Q82.58 21.28 91.4 27.6 Q62 24.6 32.599999999999994 27.6 Z" fill="var(--fedora)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M50.7 22.3 L41.4 26.1 M56.3 22.3 L51.7 26.1 M67.7 22.3 L72.3 26.1 M73.3 22.3 L82.6 26.1" stroke="var(--fedora-shade)" stroke-width="1"/>
   <path d="M50.8 21.78 L53.32 9.8 Q57.8 6.300000000000001 62 10.5 Q66.2 6.300000000000001 70.68 9.8 L73.2 21.78 Z" fill="var(--fedora)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
@@ -3416,7 +3416,7 @@ exports[`character art > ninja SVG for index 2 1`] = `
   <line x1="69.25798912651871" y1="86.89137299936054" x2="48.98201087348128" y2="95.42862700063945" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
   
   <circle cx="38" cy="50" r="13" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
-  <rect x="39" y="51.3" width="10.4" height="3.38" rx="1.3" fill="var(--accent)" class="eyes"/>
+  <g class="eyes" fill="var(--accent)"><rect x="39.0" y="51.3" width="3.6" height="2.6" rx="1.3"/><rect x="44.5" y="51.3" width="3.6" height="2.6" rx="1.3"/></g>
   <path d="M10.7 49.7 Q18.89 43.760000000000005 30.2 43.760000000000005 H45.8 Q57.11 43.760000000000005 65.3 49.7 Q38 46.7 10.7 49.7 Z" fill="var(--fedora)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M27.5 44.8 L18.9 48.2 M32.7 44.8 L28.4 48.2 M43.3 44.8 L47.6 48.2 M48.5 44.8 L57.1 48.2" stroke="var(--fedora-shade)" stroke-width="1"/>
   <path d="M27.6 44.260000000000005 L29.939999999999998 33.099999999999994 Q34.1 29.849999999999998 38 33.75 Q41.9 29.849999999999998 46.06 33.099999999999994 L48.4 44.260000000000005 Z" fill="var(--fedora)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
@@ -3458,7 +3458,7 @@ exports[`character art > ninja SVG for index 2 1`] = `
   <line x1="69.02676492460935" y1="79.03833292018233" x2="58.73323507539064" y2="98.48166707981768" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
   
   <circle cx="24" cy="70" r="13" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
-  <rect x="25" y="71.3" width="10.4" height="3.38" rx="1.3" fill="var(--accent)" class="eyes"/><g class="lost" transform="translate(-7.8 -31.2) rotate(-38 24 70)">
+  <g class="eyes" fill="var(--accent)"><rect x="25.0" y="71.3" width="3.6" height="2.6" rx="1.3"/><rect x="30.5" y="71.3" width="3.6" height="2.6" rx="1.3"/></g><g class="lost" transform="translate(-7.8 -31.2) rotate(-38 24 70)">
   <path d="M-3.3000000000000007 69.7 Q4.890000000000001 63.760000000000005 16.2 63.760000000000005 H31.8 Q43.11 63.760000000000005 51.3 69.7 Q24 66.7 -3.3000000000000007 69.7 Z" fill="var(--fedora)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M13.5 64.8 L4.9 68.2 M18.7 64.8 L14.4 68.2 M29.3 64.8 L33.6 68.2 M34.5 64.8 L43.1 68.2" stroke="var(--fedora-shade)" stroke-width="1"/>
   <path d="M13.6 64.26 L15.94 53.099999999999994 Q20.1 49.849999999999994 24 53.75 Q27.9 49.849999999999994 32.06 53.099999999999994 L34.4 64.26 Z" fill="var(--fedora)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
@@ -3500,7 +3500,7 @@ exports[`character art > ninja SVG for index 2 1`] = `
   <line x1="63.18111622782893" y1="93.86894979212948" x2="43.298883772171074" y2="84.45105020787051" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
   
   <circle cx="74" cy="46" r="13" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
-  <rect x="75" y="47.3" width="10.4" height="3.38" rx="1.3" fill="var(--accent)" class="eyes"/>
+  <g class="eyes" fill="var(--accent)"><rect x="75.0" y="47.3" width="3.6" height="2.6" rx="1.3"/><rect x="80.5" y="47.3" width="3.6" height="2.6" rx="1.3"/></g>
   <path d="M46.7 45.7 Q54.89 39.760000000000005 66.2 39.760000000000005 H81.8 Q93.11 39.760000000000005 101.3 45.7 Q74 42.7 46.7 45.7 Z" fill="var(--fedora)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
   <path d="M63.5 40.8 L54.9 44.2 M68.7 40.8 L64.4 44.2 M79.3 40.8 L83.6 44.2 M84.5 40.8 L93.1 44.2" stroke="var(--fedora-shade)" stroke-width="1"/>
   <path d="M63.6 40.260000000000005 L65.94 29.099999999999998 Q70.1 25.849999999999998 74 29.75 Q77.9 25.849999999999998 82.06 29.099999999999998 L84.4 40.260000000000005 Z" fill="var(--fedora)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>

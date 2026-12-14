@@ -371,14 +371,21 @@ export class App {
     void this.#present(run.next(), gen);
   }
 
+  /** The Practice "stop" button: end the session and show what was learnt. */
   #stopPractice(): void {
     if (!this.#run?.practice) return;
-    this.#run.stop();
+    this.#quitToTitle();
+    this.#showCollection(() => this.#showTitle());
+  }
+
+  /** Esc during a Run or Practice: abandon it without recording anything and go back to the title. */
+  #quitToTitle(): void {
+    this.#run?.stop();
     this.#practiceNext = null;
     this.#gen++;
     cancelAnimationFrame(this.#raf);
     this.#fx.setAmbient(0);
-    this.#showCollection(() => this.#showTitle());
+    this.#showTitle();
     this.#sound.sync("title");
   }
 
@@ -538,12 +545,12 @@ export class App {
       }
       return;
     }
+    if ((this.#screen === "fight" || this.#screen === "over") && k === "Escape") {
+      e.preventDefault();
+      this.#quitToTitle();
+      return;
+    }
     if (this.#screen === "fight" && this.#run?.practice) {
-      if (k === "Escape") {
-        e.preventDefault();
-        this.#stopPractice();
-        return;
-      }
       if (this.#practiceNext && k === "Enter" && !onButton) {
         e.preventDefault();
         this.#practiceNext();

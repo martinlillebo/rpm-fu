@@ -25,6 +25,13 @@ const kunai = (s: Skeleton, size: number) => {
 const glowEyes = (x: number, y: number, r: number) =>
   `<rect x="${x + 1}" y="${y - r * 0.3}" width="${r * 0.85}" height="${r * 0.32}" rx="1.5" fill="var(--accent)" class="eyes"/>`;
 
+/** Two separate glowing eyes under a brim; a single bar would read as a headband. */
+const shadowEyes = (x: number, top: number, r: number) => {
+  const w = r * 0.28;
+  const h = r * 0.2;
+  return `<g class="eyes" fill="var(--accent)"><rect x="${(x + r * 0.08).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h / 2).toFixed(1)}"/><rect x="${(x + r * 0.5).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h / 2).toFixed(1)}"/></g>`;
+};
+
 const shadeCrescent = (x: number, y: number, r: number, fill: string) =>
   `<path d="M${x + r * 0.2} ${y + r * 0.95} A${r} ${r} 0 0 0 ${x + r * 0.95} ${y + r * 0.2} A${r * 1.1} ${r * 1.1} 0 0 1 ${x + r * 0.2} ${y + r * 0.95} Z" fill="${fill}"/>`;
 
@@ -42,7 +49,7 @@ const kasaFace = (x: number, y: number, r: number) => {
   return `
   <circle cx="${x}" cy="${y}" r="${r}" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
   <path d="M${x - r * 0.75} ${by + 1} L${x + r * 0.25} ${y + r * 0.95} L${x + r * 0.8} ${by + 1}" fill="none" stroke="var(--straw-shade)" stroke-width="1.3"/>
-  <rect x="${x + 1}" y="${y + r * 0.12}" width="${r * 0.8}" height="${r * 0.26}" rx="1.3" fill="var(--accent)" class="eyes"/>`;
+  ${shadowEyes(x, y + r * 0.12, r)}`;
 };
 
 const kasaHat = (x: number, y: number, r: number) => {
@@ -66,7 +73,7 @@ const kasaHead = (x: number, y: number, r: number) => kasaFace(x, y, r) + kasaHa
 /** Red fedora with a wide, sloping straw-hat brim (an original kasa/fedora hybrid) over a shadowed face. */
 const fedoraFace = (x: number, y: number, r: number) => `
   <circle cx="${x}" cy="${y}" r="${r}" fill="var(--face-shadow)" stroke="var(--ink)" stroke-width="2"/>
-  <rect x="${x + 1}" y="${y + r * 0.1}" width="${r * 0.8}" height="${r * 0.26}" rx="1.3" fill="var(--accent)" class="eyes"/>`;
+  ${shadowEyes(x, y + r * 0.1, r)}`;
 
 const fedoraHat = (x: number, y: number, r: number) => {
   const by = y - r * 0.1;
