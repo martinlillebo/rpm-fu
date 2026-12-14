@@ -11,6 +11,6 @@ export const TIMING = {
   typingHitExtraMs: 2000,
   haibokuMs: 1800,
   tabReturnGraceMs: 600,
-  /** How long the Tux Mentor stays unless tapped away. */
-  mentorMs: 3200,
+  /** Minimum time the Tux Mentor stays unless tapped away; longer hints stay longer (mentor.ts). */
+  mentorMs: 5000,
 } as const;

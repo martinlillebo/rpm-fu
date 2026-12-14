@@ -10,7 +10,7 @@ export function backdrop(): HTMLElement[] {
 export function temple(): HTMLElement {
   return h(
     "div",
-    { class: "temple", attrs: { "aria-hidden": "true" } },
+    { class: "temple-props", attrs: { "aria-hidden": "true" } },
     h("div", { class: "lantern rack" }),
     h("div", { class: "statue", html: tuxSvg() }),
     h("div", { class: "lantern rack" }),

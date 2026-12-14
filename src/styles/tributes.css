@@ -1,7 +1,7 @@
 @layer tributes {
   /* ---------- FOSS tributes (ADR 0002): Tux mode, Tux Mentor, GNU elder, kernel temple ---------- */
   .tux-look,
-  .temple .statue,
+  .temple-props .statue,
   .mentor-tux {
     --tux-black: #1b1b24;
     --tux-white: #f6f3ea;
@@ -12,7 +12,7 @@
   .title-stage {
     touch-action: none;
   }
-  .temple {
+  .temple-props {
     display: none;
     position: absolute;
     inset: auto 14% 14% 14%;
@@ -21,7 +21,7 @@
     align-items: flex-end;
     pointer-events: none;
   }
-  .stage.temple .temple {
+  .stage.temple .temple-props {
     display: flex;
   }
   .stage.temple {
@@ -31,7 +31,7 @@
     background: radial-gradient(circle, #e8f4ff, #5a7aa0);
     opacity: 0.45;
   }
-  .temple .statue {
+  .temple-props .statue {
     height: 100%;
     opacity: 0.5;
     --tux-black: #59606e;
@@ -40,7 +40,7 @@
     --accent: #59606e;
     filter: grayscale(1);
   }
-  .temple .statue svg {
+  .temple-props .statue svg {
     height: 100%;
     width: auto;
   }
@@ -157,6 +157,14 @@
   .mentor-name {
     color: var(--gold);
     font-family: var(--display);
+  }
+  .mentor-skip {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 0.7em;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+    text-align: right;
   }
   .credits-cast {
     display: flex;

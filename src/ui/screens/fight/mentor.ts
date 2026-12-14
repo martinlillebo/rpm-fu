@@ -15,8 +15,14 @@ export class TuxMentor {
     this.el.classList.remove("show");
   }
 
-  /** Resolves after `ms` or a tap. */
+  /**
+   * Resolves after a tap or a reading time: at least `ms`, plus about 70ms per character (≈ 170 words a minute).
+   * Taps in the first moments are ignored, so the tap that answered the Boss cannot dismiss it unread.
+   */
   async show(hint: MentorHint, ms: number): Promise<void> {
+    const chars = hint.text.length + (hint.technique?.length ?? 0);
+    const readMs = Math.max(ms, 1500 + chars * 70);
+    const shownAt = performance.now();
     this.el.replaceChildren(
       h("div", { class: "fighter mentor-tux tux-look", attrs: { "aria-hidden": "true" }, html: tuxSvg() }),
       h(
@@ -25,17 +31,23 @@ export class TuxMentor {
         h("p", { class: "mentor-name", text: "ペンギン師匠 Pengin-shishō · 礼 rei" }),
         hint.technique ? h("p", {}, "Weak spot: ", h("code", { text: hint.technique })) : null,
         h("p", { text: hint.text }),
+        h("p", { class: "mentor-skip", text: "TAP TO CONTINUE" }),
       ),
     );
     setPose(this.el.firstElementChild!, "bow");
     replay(this.el, "show");
     await new Promise<void>((done) => {
-      const t = window.setTimeout(finish, ms);
+      const el = this.el;
+      const t = window.setTimeout(finish, readMs);
+      function tap(): void {
+        if (performance.now() - shownAt > 700) finish();
+      }
       function finish(): void {
         clearTimeout(t);
+        el.removeEventListener("pointerdown", tap);
         done();
       }
-      this.el.addEventListener("pointerdown", finish, { once: true });
+      el.addEventListener("pointerdown", tap);
     });
     this.hide();
   }
