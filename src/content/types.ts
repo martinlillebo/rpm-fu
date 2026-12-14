@@ -22,10 +22,10 @@ export const TOPIC_ORDER: readonly Topic[] = [
 
 export const TOPIC_LABEL: Record<Topic, { en: string; ja: string }> = {
   contents: { en: "Package contents", ja: "中身" },
-  header: { en: "Header", ja: "札" },
+  header: { en: "Header", ja: "名札" },
   changelog: { en: "Changelog", ja: "変更履歴" },
   dependencies: { en: "Dependencies", ja: "依存" },
-  "transaction-history": { en: "Transaction history", ja: "取引履歴" },
+  "transaction-history": { en: "Transaction history", ja: "操作履歴" },
   "repository-metadata": { en: "Repository metadata", ja: "倉庫" },
   scriptlets: { en: "Scriptlets", ja: "呪文" },
   verification: { en: "Verification", ja: "検証" },

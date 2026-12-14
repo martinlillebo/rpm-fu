@@ -62,10 +62,10 @@ const SHORT_FLAG_RULES: ReadonlyArray<[string, Word]> = [
 
 const TOPIC_NOUNS: Record<Topic, Word> = {
   contents: { ja: "中身", romaji: "nakami", en: "CONTENTS" },
-  header: { ja: "札", romaji: "fuda", en: "HEADER" },
+  header: { ja: "名札", romaji: "nafuda", en: "HEADER" },
   changelog: { ja: "変更履歴", romaji: "henkō rireki", en: "CHANGELOG" },
   dependencies: { ja: "依存", romaji: "izon", en: "DEPENDENCY" },
-  "transaction-history": { ja: "取引履歴", romaji: "torihiki rireki", en: "TRANSACTION" },
+  "transaction-history": { ja: "操作履歴", romaji: "sōsa rireki", en: "TRANSACTION" },
   "repository-metadata": { ja: "倉庫", romaji: "sōko", en: "REPOSITORY" },
   scriptlets: { ja: "呪文", romaji: "jumon", en: "SPELL" },
   verification: { ja: "検証", romaji: "kenshō", en: "VERIFICATION" },
