@@ -40,13 +40,19 @@ const held = (cls: string, x: number, y: number, dx: number, dy: number, size: n
 const GRIP = `<path d="M-9 0 H1" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round"/>
   <path d="M-8 0 H0" stroke="#3a2a40" stroke-width="2.4" stroke-dasharray="1.4 1.1"/>`;
 
-/** Sai with a green diamond guard and prongs that open into a V: evokes the Vim logo (original design, ADR 0002). */
+/**
+ * Vim sai: the blade is the Vim diamond stretched into a faceted green rhombus with a white "V" engraved along it,
+ * and the side prongs open forward like the arms of the V (original design, ADR 0002).
+ */
 const VIM_SAI = `${GRIP}
-  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M0 -3 Q4 -4 6 -8 M0 3 Q4 4 6 8" fill="none" stroke="var(--steel)" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M1 -1.3 L22 0 L1 1.3 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M0 -5 L4 0 L0 5 L-4 0 Z" fill="#019733" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-  <path d="M-1.6 -1.6 L0 1.4 L1.6 -1.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>`;
+  <path d="M0 -3 Q5 -3.5 8 -9 M0 3 Q5 3.5 8 9" fill="none" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M0 -3 Q5 -3.5 8 -9 M0 3 Q5 3.5 8 9" fill="none" stroke="#019733" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M1 0 L11 -4.6 L25 0 L11 4.6 Z" fill="#019733"/>
+  <path d="M1 0 L25 0 L11 4.6 Z" fill="#00702a"/>
+  <path d="M1 0 L11 -4.6 L25 0 L11 4.6 Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M6 -2.6 L11.5 2.2 L17 -2.6" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 -2.6 L11.5 2.2 L17 -2.6" fill="none" stroke="#f2f2f2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 -4.5 V4.5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>`;
 
 /** Blade split into blue and green slanted segments that read as an N: evokes the Neovim logo (original design, ADR 0002). */
 const NEOVIM_BLADE = `${GRIP}
@@ -75,7 +81,7 @@ const weaponAt = (v: NinjaLook, x: number, y: number, dx: number, dy: number, si
     case "emacs-star":
       return emacsStarAt(x + dx * 6, y + dy * 6, size);
     case "vim-sai":
-      return held("vim-sai", x, y, dx, dy, size * 1.35, VIM_SAI);
+      return held("vim-sai", x, y, dx, dy, size * 1.2, VIM_SAI);
     case "neovim-blade":
       return held("neovim-blade", x, y, dx, dy, size * 1.2, NEOVIM_BLADE);
     case "emacs-fan":
