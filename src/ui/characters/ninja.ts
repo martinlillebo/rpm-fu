@@ -33,6 +33,23 @@ const emacsStarAt = (x: number, y: number, size: number) => {
   </g>`;
 };
 
+/**
+ * Six lambda-shaped blades in the two Nix blues around a steel hub. Adapted from the Nix snowflake logo by
+ * Simon Frankau and Tim Cuthbertson (CC BY 4.0); credited on the credits screen.
+ */
+const nixStarAt = (x: number, y: number, size: number) => {
+  const k = size / 10;
+  const n = (v: number) => v.toFixed(1);
+  // One lambda pointing outwards (up): a long slanted leg with a short spur branching off it.
+  const lambda = (fill: string) =>
+    `<path d="M-3.2 -3 L1.6 -3 L6.2 -15.5 L1.6 -15.5 Z M1 -8.6 L-4.4 -12.6 L-2.4 -14.8 L2.6 -11 Z" fill="${fill}" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>`;
+  const blades = [0, 60, 120, 180, 240, 300].map((a, i) => `<g transform="rotate(${a + 10})">${lambda(i % 2 ? "#5277C3" : "#7EBAE4")}</g>`).join("");
+  return `<g class="nix-star" transform="translate(${n(x)} ${n(y)}) scale(${n(k)})">${blades}
+    <path d="M3.4 0 L1.7 2.9 L-1.7 2.9 L-3.4 0 L-1.7 -2.9 L1.7 -2.9 Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle r="1.1" fill="var(--ink)"/>
+  </g>`;
+};
+
 /** Draws `body` (local space, pointing along +x from the hand at the origin) at (x, y) turned to (dx, dy). */
 const held = (cls: string, x: number, y: number, dx: number, dy: number, size: number, body: string) =>
   `<g class="${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((Math.atan2(dy, dx) * 180) / Math.PI).toFixed(1)}) scale(${(size / 10).toFixed(2)})">${body}</g>`;
@@ -80,6 +97,8 @@ const weaponAt = (v: NinjaLook, x: number, y: number, dx: number, dy: number, si
   switch (v.weapon) {
     case "emacs-star":
       return emacsStarAt(x + dx * 6, y + dy * 6, size);
+    case "nix-star":
+      return nixStarAt(x + dx * 6, y + dy * 6, size);
     case "vim-sai":
       return held("vim-sai", x, y, dx, dy, size * 1.2, VIM_SAI);
     case "neovim-blade":

@@ -14,12 +14,12 @@ describe("character art", () => {
     for (let i = 0; i < 200; i++) expect(ninjaLook(i).headgear).not.toBe(ninjaLook(i + 1).headgear);
   });
 
-  it("a third of the katana-less Enemies carry kunai, the rest an editor weapon (about 1 in 6 each)", () => {
+  it("two in seven katana-less Enemies carry kunai, the rest a themed weapon (about 1 in 7 each)", () => {
     const looks = Array.from({ length: 800 }, (_, i) => ninjaLook(i));
-    for (const w of ["emacs-star", "emacs-fan", "vim-sai", "neovim-blade"] as const) {
+    for (const w of ["emacs-star", "emacs-fan", "vim-sai", "neovim-blade", "nix-star"] as const) {
       const n = looks.filter((l) => l.weapon === w).length;
-      expect(n, w).toBeGreaterThan(90);
-      expect(n, w).toBeLessThan(180);
+      expect(n, w).toBeGreaterThan(75);
+      expect(n, w).toBeLessThan(160);
       expect(ninjaSvg(looks.find((l) => l.weapon === w && !l.katana))).toContain(w);
     }
   });

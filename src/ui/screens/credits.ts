@@ -23,7 +23,11 @@ export function buildCredits(onBack: () => void): HTMLElement {
       ),
       row("GNU", "Our GNU elder (ヌー仙人 Nū-sennin) is an original drawing in honour of the GNU Project and the Free Software Foundation."),
       row("Emacs", "Some Enemies throw a star with purple, e-shaped blades or wield a purple war fan: original designs in honour of GNU Emacs, not its logo."),
-      row("Vim · Neovim", "Some Enemies carry a sai with a green diamond guard, or a blade in blue and green segments: original designs in honour of Vim and Neovim, not their logos."),
+      row(
+        "NixOS",
+        "Some Enemies throw a six-bladed snowflake shuriken. It is adapted from the Nix snowflake logo by Simon Frankau, revised by Tim Cuthbertson, licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changes: redrawn as a throwing star with a steel hub. Not endorsed by the NixOS project.",
+      ),
+      row("Vim · Neovim", "Some Enemies carry a sai with a green diamond blade and an engraved V, or a blade in blue and green segments: original designs in honour of Vim and Neovim, not their logos."),
       row("rpm & dnf", "Every command output is a real Capture from Fedora and AlmaLinux. Project names appear as plain text only."),
       row("Fonts", "Dela Gothic One and JetBrains Mono, under the SIL Open Font License."),
     ),
