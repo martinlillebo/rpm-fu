@@ -958,7 +958,7 @@ export const CHALLENGES: Challenge[] = [
     tier: 3,
     technique: "rpm -V",
     capture: "verify-three",
-    prompt: "Which file's CONTENT was changed?",
+    prompt: "Which file was EDITED, not deleted?",
     answer: "/etc/katana.conf",
     decoys: ["/usr/bin/smoke-bomb", "/usr/share/shuriken/stars", "None of them"],
     explanation: "Only katana.conf shows 5 (digest). smoke-bomb: mode. stars: missing.",
