@@ -1,6 +1,6 @@
 # Next: spec for the post-v0.9 backlog
 
-Decided in the review session on 2026-12-14. Sections 1–8 are built (uncommitted work of 2026-12-14); each carries a **Status** line with deviations. Section 9 is the open backlog. Terms follow `GLOSSARY.md`; the agreed v1 design is in `docs/design.md`. Each item lists what was decided and the open decisions to settle before building it. Unless an item says otherwise, the overlap rule in ADR 0001 applies: every new Challenge must hold on both Fedora (dnf5/rpm 6) and AlmaLinux (dnf4/rpm 4), and `npm run check:content` must prove it.
+Decided in the review session on 2026-12-14. Every numbered section is built and deployed to GitHub Pages (https://martinlillebo.github.io/rpm-fu/); each carries a **Status** line or a DONE/REMOVED mark with deviations. Section 17 is the open backlog. Terms follow `GLOSSARY.md`; the agreed v1 design is in `docs/design.md`. Each item lists what was decided and the open decisions to settle before building it. Unless an item says otherwise, the overlap rule in ADR 0001 applies: every new Challenge must hold on both Fedora (dnf5/rpm 6) and AlmaLinux (dnf4/rpm 4), and `npm run check:content` must prove it.
 
 ## 1. Animation: two-frame attacks
 
@@ -177,7 +177,7 @@ These are assumptions, not play-tested choices. Rule values live in `src/game/ru
 - **Hard tier with real packages**: a new tier 4, unlocked after the third Boss slot of a Run, with at least 7s on the timer.
 - **Return to tab**: 600ms grace before the countdown resumes.
 - **Practice mode**: choose "All" or "Weak spots"; no topic picker yet.
-- **Typing Challenge**: mixed into desktop Runs, about 1 in 4 eligible Challenges, never a Boss; 8s + 0.3s per character, capped at 20s; full-command Challenges only (no fill-in-the-blank).
+- **Typing Challenge**: mixed into desktop Runs, by tier 50% / 40% / 25% / 20% of eligible Challenges (`RULES.typingRate`), never a Boss; 8s + 0.3s per character, capped at 20s; full-command Challenges only (no fill-in-the-blank).
 
 ## 9. FOSS tributes (DONE)
 
@@ -188,7 +188,7 @@ Every item follows ADR 0002: only freely licensed or original designs, never mod
 - **Kernel temple**: an alternative stage, a temple with a penguin statue and server-rack lanterns; used for Boss or Incident (事件 *jiken*) fights.
 - **Konami code**: ↑↑↓↓←→←→BA (keyboard, or swipes on the title screen) unlocks "Tux mode", where the Sensei is drawn as a penguin. Cosmetic only; no effect on score or Rank.
 - **Settled decisions**
-  - Tux Mentor: after the 1st, 4th, 7th… Boss cleared (an Incident counts once, when solved); the hint is free and names a Weak spot with its explanation, or gives a general tip. Tap to dismiss, else ~3 s.
+  - Tux Mentor: after the 1st, 4th, 7th… Boss cleared (an Incident counts once, when solved); the hint is free and names a Weak spot with its explanation, or gives a general tip. Stays for a reading time (at least 5 s, plus about 70 ms per character); tap to dismiss, but taps in the first 0.7 s are ignored.
   - GNU elder: hosts Practice mode only, with a new proverb per Challenge. No hints, no cost.
   - Kernel temple: the stage for every Incident step; plain Bosses keep the red Boss stage.
   - Tux mode: remembered in localStorage (`rpm-fu:tux-mode`); the code toggles it. On touch: swipe ↑↑↓↓←→←→ on the title, then tap twice (B, A).
@@ -271,3 +271,27 @@ Both modes and Versus were removed; ADRs 0005 and 0006 are withdrawn.
 - **Harder Bosses**: answers no longer copy the output verbatim. Prompts ask what the output implies (exposed to a CVE?, next release, which command left this mark, can you trust BUILDHOST), with decoys that misread the same output (other line, other release, other column).
 - **rpm -V reading**: `src/content/challenges-verify-reading.ts`, swipes from silence → dots → each column → `?` → marker/missing → "which command did this?". The `rpm -V` Example note lists the columns.
 - **Open**: the flag drill (`verify-flag-*`) still names the tampered file after the flag (`/usr/share/dummy/mode`); renaming would need new training-dummy paths.
+
+## 16. Play-test fixes and editor weapons (DONE, 2026-12-14)
+
+- **Incident stage bug**: the kernel temple's props used the class `temple`, which also hid the stage itself (`.stage.temple`) after the CSS moved into cascade layers. The props are now `.temple-props`.
+- **Esc** returns to the title from a Run, Practice or the Run over screen; the abandoned Run is not recorded. The Practice STOP button still opens the Technique collection.
+- **Fight music** starts at a random track per page load (`TrackPicker`).
+- **Scenery**: two mountain ranges with a sunlit rim, rock streaks and valley mist; a stone-tiled courtyard floor (CSS only).
+- **Title**: the romaji/English subtitle line is blank.
+- **Enemy looks**: each Run starts at a random offset in the look sequence (`FightView.#lookOffset`), so Runs meet different Enemies. Hats and fedoras show two separate eyes; the scarf flutters around its own knot (`transform-box: fill-box`).
+- **Themed weapons** (katana-less Enemies; a third keep kunai, each themed weapon ~1 in 6): Emacs star (four purple e-curl blades), Vim sai (faceted green diamond blade, engraved V, V prongs), Neovim blade (blue/green N segments), NixOS snowflake shuriken (adapted from the Nix logo, CC BY 4.0, credited). The Emacs war fan was removed (read as a "3"). See ADR 0002.
+- **Typing Challenge rate** is per tier (`RULES.typingRate`), so easy commands are typed more often.
+
+## 17. Open backlog
+
+- **Flag drill give-away**: rename the `training-dummy` files so `rpm -V` drill paths don't name the flag (`/usr/share/dummy/mode`); needs a new capture.
+- **Play test on a phone**: VS card, Tux Mentor layout, themed weapons at phone size, Continue and Name entry, Attract mode.
+- **Drift alarm**: run `.github/workflows/drift.yml` once by hand from the Actions tab; it has never run.
+- **Title and VS card** still show the plain Sensei (no prop, wear or belt).
+- **Sounds for side modes** (Continue, Name entry, Attract mode).
+- **Ideas not yet chosen** (from the 2026-12-14 review):
+  - Learning: `man`-page-style Review scroll; a symptom-first investigation chapter; writing spec-file fields and seeing real `rpm -qp` output.
+  - Fun: kernel-panic Run over screen; Dependency Hydra Boss; boot-log splash; Combo as load average; Ranks as systemd targets; gamepad support; endless night-shift (夜勤 *yakin*) mode.
+  - Weapons: pipe kusarigama, `kill -9` shuriken, GNU horn kama, Git branch sai.
+- **Kiai voices**: synthesis sounded bad and was removed; if wanted, use a few short CC0 recordings instead.

@@ -24,7 +24,7 @@ Agreed design. See `GLOSSARY.md` for terms and `docs/adr/` for hard-to-reverse d
   - **Which technique?**: prompt plus 4 buttons (one answer, 3 decoys, shuffled). Keys `1`–`4`.
   - **Swipe of judgement**: a statement; swipe right = 真 (true), left = 嘘 (false). Keys `←`/`→`. Both labels always visible.
   - **Read the scroll** (Boss): real rpm output plus a question with 4 buttons.
-  - **Typing Challenge** (書道 *shodō*), desktop only (`(pointer: fine) and (hover: hover)`): about 1 in 4 full-command Challenges, never a Boss. Whitespace and short-flag order are normalised; long options are accepted only when listed and captured.
+  - **Typing Challenge** (書道 *shodō*), desktop only (`(pointer: fine) and (hover: hover)`): by tier 50% / 40% / 25% / 20% of full-command Challenges (`RULES.typingRate`), never a Boss. Whitespace and short-flag order are normalised; long options are accepted only when listed and captured.
 - Scoring:
   - 100 per correct answer, 500 per Boss.
   - Combo (連撃) multiplier ×(1 + combo/5), capped at ×4.

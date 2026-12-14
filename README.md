@@ -17,7 +17,7 @@ The Dependency Hell Clan has infiltrated the Dojo. Answer fast, chain your 連�
 - Share your Run as a 1080×1080 Share card.
 
 - Phone: tap the buttons, or swipe left (嘘, false) / right (真, true).
-- Keyboard: `1`–`4` for answers, type and `Enter` in a Typing Challenge, `←`/`→` for swipes, `Enter` to start, `M` to mute, `B` to switch the music on or off.
+- Keyboard: `1`–`4` for answers, type and `Enter` in a Typing Challenge, `←`/`→` for swipes, `Enter` to start, `Esc` to go back to the title, `M` to mute, `B` to switch the music on or off.
 
 ## Develop
 
