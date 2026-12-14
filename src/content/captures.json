@@ -1,0 +1,13 @@
+{
+  "generatedAt": "placeholder",
+  "images": { "fedora": "registry.fedoraproject.org/fedora:45", "alma": "quay.io/almalinuxorg/almalinux:10.3" },
+  "versions": { "fedora": { "rpm": "", "dnf": "" }, "alma": { "rpm": "", "dnf": "" } },
+  "captures": {
+    "verify-katana": {
+      "id": "verify-katana",
+      "command": "rpm -V katana",
+      "fedora": { "stdout": "S.5....T.  c /etc/katana.conf\n", "stderr": "", "exitCode": 1 },
+      "alma": { "stdout": "S.5....T.  c /etc/katana.conf\n", "stderr": "", "exitCode": 1 }
+    }
+  }
+}

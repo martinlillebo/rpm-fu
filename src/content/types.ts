@@ -1,0 +1,113 @@
+export type Topic =
+  | "contents"
+  | "header"
+  | "changelog"
+  | "dependencies"
+  | "transaction-history"
+  | "repository-metadata"
+  | "scriptlets"
+  | "verification";
+
+/** Easiest first. A Run unlocks topics in this order. */
+export const TOPIC_ORDER: readonly Topic[] = [
+  "contents",
+  "header",
+  "changelog",
+  "dependencies",
+  "transaction-history",
+  "repository-metadata",
+  "scriptlets",
+  "verification",
+];
+
+export const TOPIC_LABEL: Record<Topic, { en: string; ja: string }> = {
+  contents: { en: "Package contents", ja: "中身" },
+  header: { en: "Header", ja: "札" },
+  changelog: { en: "Changelog", ja: "変更履歴" },
+  dependencies: { en: "Dependencies", ja: "依存" },
+  "transaction-history": { en: "Transaction history", ja: "取引履歴" },
+  "repository-metadata": { en: "Repository metadata", ja: "倉庫" },
+  scriptlets: { en: "Scriptlets", ja: "呪文" },
+  verification: { en: "Verification", ja: "検証" },
+};
+
+/**
+ * Proof that a Challenge is true on both dnf4/rpm 4 and dnf5/rpm 6 (ADR 0001).
+ * Every condition must hold for the Fedora AND the AlmaLinux Capture.
+ */
+export interface Evidence {
+  capture: string;
+  exitCode?: number;
+  contains?: string[];
+  notContains?: string[];
+}
+
+interface ChallengeBase {
+  id: string;
+  topic: Topic;
+  /** 1 = easy (used for the first Challenges of a Run), 3 = hard. */
+  tier: 1 | 2 | 3;
+  /** The Technique being taught, e.g. "rpm -qf". */
+  technique: string;
+  /** One-line explanation shown in the Review scroll. */
+  explanation: string;
+  /** Optional one-line Enemy taunt. */
+  taunt?: string;
+  evidence: Evidence[];
+}
+
+/** Pick the command (or flag) that does the job. */
+export interface WhichTechniqueChallenge extends ChallengeBase {
+  format: "which-technique";
+  prompt: string;
+  answer: string;
+  decoys: [string, string, string];
+}
+
+/** True/false. Swipe right = 真 (true), left = 嘘 (false). */
+export interface SwipeChallenge extends ChallengeBase {
+  format: "swipe";
+  statement: string;
+  truth: boolean;
+}
+
+/** Boss: interpret real rpm output. The output shown is the Capture (identical on both distros). */
+export interface ScrollChallenge extends ChallengeBase {
+  format: "scroll";
+  capture: string;
+  prompt: string;
+  answer: string;
+  decoys: [string, string, string];
+}
+
+export type Challenge = WhichTechniqueChallenge | SwipeChallenge | ScrollChallenge;
+
+export type Distro = "fedora" | "alma";
+
+export interface CaptureResult {
+  stdout: string;
+  stderr: string;
+  exitCode: number;
+}
+
+export interface Capture {
+  id: string;
+  command: string;
+  fedora: CaptureResult;
+  alma: CaptureResult;
+}
+
+export type CaptureFile = {
+  generatedAt: string;
+  images: Record<Distro, string>;
+  versions: Record<Distro, { rpm: string; dnf: string }>;
+  captures: Record<string, Capture>;
+};
+
+/** Text limits from the design (see docs/design.md). */
+export const LIMITS = {
+  promptWords: 10,
+  buttonChars: 28,
+  scrollLines: 6,
+  scrollCols: 40,
+} as const;

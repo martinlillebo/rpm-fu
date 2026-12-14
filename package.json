@@ -1,0 +1,25 @@
+{
+  "name": "rpm-fu",
+  "version": "0.9.0",
+  "description": "RPM-FU!! 依存地獄の拳: an over-the-top arcade game that teaches rpm and dnf package inspection",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "capture": "node capture/run.ts",
+    "check:content": "node scripts/check-content.ts",
+    "review:content": "node scripts/review-table.ts > docs/content-review.md",
+    "fonts": "node scripts/subset-fonts.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}
