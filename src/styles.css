@@ -6,7 +6,7 @@
 @font-face {
   font-family: "JetBrains Mono";
   src: url("/fonts/JetBrainsMono-subset.woff2") format("woff2");
-  font-weight: 400 700;
+  font-weight: 100 800;
   font-display: swap;
 }
 
@@ -72,6 +72,14 @@ kbd,
 code,
 pre {
   font-family: var(--mono);
+}
+
+/* Numbers: Dela Gothic's 0 reads as the letter O, so digits use JetBrains Mono ExtraBold. */
+.num {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 
 #fx {
@@ -440,9 +448,11 @@ pre {
   white-space: nowrap;
 }
 .score-value {
-  font-size: 22px;
+  display: inline-block;
+  font-size: 24px;
   color: var(--gold);
-  font-variant-numeric: tabular-nums;
+  text-shadow: 2px 2px 0 var(--red);
+  transform: skewX(-6deg);
 }
 .combo {
   display: flex;
@@ -453,9 +463,11 @@ pre {
   white-space: nowrap;
 }
 .combo b {
-  font-weight: 400;
-  font-size: 22px;
+  display: inline-block;
+  font-size: 24px;
   color: var(--cyan);
+  text-shadow: 2px 2px 0 #000;
+  transform: skewX(-6deg);
 }
 .combo-kanji {
   font-size: 14px;
@@ -501,12 +513,8 @@ pre {
   position: absolute;
   right: 6px;
   top: -1px;
-  font-family: var(--mono);
-  font-weight: 700;
   font-size: 10px;
   line-height: 14px;
-  color: #000;
-  mix-blend-mode: screen;
   color: #fff;
   text-shadow: 0 0 2px #000;
 }
@@ -531,6 +539,23 @@ pre {
 }
 .stage .sensei {
   height: 66%;
+  height: min(66%, 60cqw);
+}
+.stage .enemy {
+  height: min(74%, 60cqw);
+}
+.stage .enemy.boss {
+  height: min(86%, 62cqw);
+}
+.stage,
+.title-stage {
+  container-type: size;
+}
+.title-stage .sensei {
+  height: min(72%, 60cqw);
+}
+.title-stage .enemy {
+  height: min(74%, 60cqw);
 }
 .stage-label {
   position: absolute;
@@ -541,6 +566,9 @@ pre {
   gap: 8px;
   align-items: baseline;
   z-index: 2;
+}
+.stage-label .teki .num {
+  font-size: 18px;
 }
 .stage-label .teki {
   font-family: var(--display);
@@ -592,8 +620,7 @@ pre {
   position: absolute;
   right: 18%;
   top: 30%;
-  font-family: var(--display);
-  font-size: 26px;
+  font-size: 30px;
   color: var(--gold);
   -webkit-text-stroke: 1px #000;
   text-shadow: 2px 2px 0 var(--red);
@@ -641,7 +668,23 @@ pre {
   justify-content: center;
   overflow-wrap: anywhere;
 }
-.prompt .blank {
+.rich .cmd {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 0.92em;
+  padding: 0 0.15em;
+  border-radius: 3px;
+  color: #9ff6ff;
+  background: rgb(59 232 255 / 0.12);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.swipe-statement .cmd,
+.review-prompt .cmd {
+  color: #7a1020;
+  background: rgb(122 16 32 / 0.08);
+}
+.blank {
   display: inline-block;
   min-width: 3.2em;
   margin: 0 0.2em;
@@ -1112,8 +1155,13 @@ pre {
 .stat dd {
   margin: 0;
   font-family: var(--display);
-  font-size: 22px;
+  font-size: 24px;
   color: var(--ink);
+}
+.stat dd .num {
+  display: inline-block;
+  transform: skewX(-6deg);
+  text-shadow: 2px 2px 0 var(--deep-red);
 }
 .record {
   display: block;
@@ -1211,7 +1259,6 @@ pre {
 }
 .review-points {
   margin-left: auto;
-  font-family: var(--display);
   color: #a3102a;
 }
 .review-prompt {
@@ -1271,6 +1318,16 @@ pre {
   }
   .prompt {
     min-height: 0;
+  }
+}
+
+/* Short screens: Bosses give the stage up first so the scroll and all 4 buttons fit. */
+@media (max-height: 580px) {
+  .fight.is-boss .stage {
+    min-height: 36px;
+  }
+  .fight.is-boss .taunt {
+    display: none;
   }
 }
 

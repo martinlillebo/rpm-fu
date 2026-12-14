@@ -54,8 +54,10 @@ export function selectChallenge(
   if (isBossIndex(index)) {
     preferences.push([all(isScroll, isUnlocked, tierOk), false], [all(isScroll, isUnlocked), false], [isScroll, true]);
   } else {
-    const fresher = newlyUnlockedTopic(index);
-    if (fresher) preferences.push([all(regular, tierOk, (c) => c.topic === fresher), false]);
+    // Introduce unlocked topics the Run hasn't shown yet (also catches up when an unlock lands on a Boss slot).
+    const shownTopics = new Set(pool.filter((c) => seen.has(c.id)).map((c) => c.topic));
+    const fresher: Filter = (c) => isUnlocked(c) && !shownTopics.has(c.topic);
+    preferences.push([all(regular, tierOk, fresher), false]);
   }
   preferences.push(
     [all(regular, isUnlocked, tierOk), false],

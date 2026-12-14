@@ -34,6 +34,6 @@ export function buildTitle(highScore: number, onStart: () => void): HTMLElement 
       " is over.",
     ),
     h("p", { class: "keys", text: "TAP · SWIPE · KEYS 1–4 · ← →" }),
-    highScore > 0 ? h("p", { class: "hiscore", text: `HIGH SCORE ${highScore}` }) : null,
+    highScore > 0 ? h("p", { class: "hiscore" }, "HIGH SCORE ", h("span", { class: "num", text: String(highScore) })) : null,
   );
 }

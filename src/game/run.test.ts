@@ -125,8 +125,15 @@ describe("selectChallenge", () => {
 
   it("introduces a newly unlocked topic straight away", () => {
     const pool = bigPool();
-    const c = selectChallenge(pool, 3, new Set(), seededRng(3));
-    expect(c.topic).toBe("header");
+    const shown = new Set(pool.filter((c) => c.topic === "contents").slice(0, 3).map((c) => c.id));
+    for (let s = 0; s < 20; s++) expect(selectChallenge(pool, 3, shown, seededRng(s)).topic).toBe("header");
+  });
+
+  it("catches up on a topic whose unlock landed on a Boss slot", () => {
+    const pool = bigPool();
+    const shownTopics = ["contents", "header", "changelog"];
+    const shown = new Set(shownTopics.flatMap((t) => pool.filter((c) => c.topic === t).slice(0, 3)).map((c) => c.id));
+    for (let s = 0; s < 20; s++) expect(selectChallenge(pool, 10, shown, seededRng(s)).topic).toBe("dependencies");
   });
 
   it("keeps scrolls for Boss slots", () => {
@@ -332,12 +339,34 @@ describe("Run", () => {
     expect(run.bossesDefeated).toBe(1);
   });
 
-  it("survives a long Run on the tiny placeholder pool", () => {
-    const run = new Run(allChallenges(), { rng: seededRng(10), now: clock().now });
-    run.start();
+  it("plays long Runs on the real pool: no repeats, tier-1 openers, Bosses are scrolls while they last", () => {
+    const pool = allChallenges();
+    const scrolls = pool.filter((c) => c.format === "scroll").length;
+    for (let seed = 0; seed < 25; seed++) {
+      const run = new Run(pool, { rng: seededRng(seed), now: clock().now });
+      const ids: string[] = [run.start().challenge.id];
+      let bosses = 0;
+      for (let i = 1; i < pool.length; i++) {
+        run.answer(correctAnswer(run));
+        const cur = run.next();
+        ids.push(cur.challenge.id);
+        if (i < 3) expect(cur.challenge.tier).toBe(1);
+        if (cur.isBoss && ++bosses <= scrolls) expect(cur.challenge.format).toBe("scroll");
+      }
+      expect(new Set(ids).size).toBe(pool.length);
+      expect(run.review).toHaveLength(pool.length - 1);
+    }
+  });
+
+  it("survives a Run longer than the pool", () => {
+    const pool = allChallenges().slice(0, 6);
+    const run = new Run(pool, { rng: seededRng(10), now: clock().now });
+    let prev = run.start().challenge.id;
     for (let i = 0; i < 40; i++) {
       run.answer(correctAnswer(run));
-      run.next();
+      const id = run.next().challenge.id;
+      expect(id).not.toBe(prev);
+      prev = id;
     }
     expect(run.cleared).toBe(40);
     expect(run.combo).toBe(40);

@@ -79,7 +79,7 @@ interface Form {
 
 const FORMS: readonly Form[] = [
   { ja: (n) => `${n}拳`, romaji: (r) => `${r}-ken`, en: (e) => `${e} FIST` },
-  { ja: (n) => `${n}の術`, romaji: (r) => `${r} no jutsu`, en: (e) => `ART OF ${e}` },
+  { ja: (n) => `${n}の術`, romaji: (r) => `${r} no jutsu`, en: (e) => `${e} TECHNIQUE` },
   { ja: (n) => `${n}の型`, romaji: (r) => `${r} no kata`, en: (e) => `${e} KATA` },
   { ja: (n) => `${n}旋風脚`, romaji: (r) => `${r} senpūkyaku`, en: (e) => `${e} WHIRLWIND KICK` },
   { ja: (n) => `${n}流星拳`, romaji: (r) => `${r} ryūseiken`, en: (e) => `${e} METEOR FIST` },

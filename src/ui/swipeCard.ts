@@ -1,4 +1,5 @@
 import { h } from "./dom.ts";
+import { richPrompt } from "./richPrompt.ts";
 
 /** Pixels (or fraction of card width, whichever is smaller) needed to commit a swipe. */
 const COMMIT_PX = 80;
@@ -25,7 +26,7 @@ export class SwipeCard {
       { class: "swipe-card", attrs: { role: "group", "aria-label": "Statement. Swipe right for true, left for false." } },
       h("div", { class: "stamp stamp-lie", text: "嘘" }),
       h("div", { class: "stamp stamp-truth", text: "真" }),
-      h("p", { class: "swipe-statement", text: statement }),
+      h("p", { class: "swipe-statement" }, richPrompt(statement)),
     );
     this.#lie = h(
       "button",

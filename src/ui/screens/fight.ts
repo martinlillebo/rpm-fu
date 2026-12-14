@@ -3,6 +3,7 @@ import type { ActiveChallenge, PlayerAnswer } from "../../game/run.ts";
 import { RULES } from "../../game/rules.ts";
 import { NINJA_COLOURS, bossSvg, ninjaSvg, senseiSvg } from "../characters.ts";
 import { h, replay } from "../dom.ts";
+import { richPrompt } from "../richPrompt.ts";
 import { SwipeCard } from "../swipeCard.ts";
 
 export interface FightHandlers {
@@ -35,12 +36,12 @@ export class FightView {
   constructor(handlers: FightHandlers) {
     this.#handlers = handlers;
     this.#hp = Array.from({ length: RULES.maxHits }, () => h("span", { class: "hp-pip" }));
-    this.#score = h("span", { class: "score-value", text: "0" });
-    this.#comboCount = h("b", { text: "0" });
+    this.#score = h("span", { class: "score-value num", text: "0" });
+    this.#comboCount = h("b", { class: "num", text: "0" });
     this.#comboMult = h("small", { text: "×1.0" });
     this.#combo = h("div", { class: "combo", attrs: { "aria-live": "polite" } }, this.#comboCount, h("span", { class: "combo-kanji", text: "連撃" }), this.#comboMult);
     this.#timerFill = h("div", { class: "timer-fill" });
-    this.#timerText = h("span", { class: "timer-text" });
+    this.#timerText = h("span", { class: "timer-text num" });
     this.#sensei = h("div", { class: "fighter sensei", html: senseiSvg() });
     this.#enemy = h("div", { class: "fighter enemy" });
     this.#taunt = h("div", { class: "taunt" });
@@ -100,7 +101,7 @@ export class FightView {
 
     const topic = TOPIC_LABEL[c.topic];
     this.#label.replaceChildren(
-      h("span", { class: "teki", text: a.isBoss ? "強敵" : `敵 ${a.number}` }),
+      a.isBoss ? h("span", { class: "teki", text: "強敵" }) : h("span", { class: "teki" }, "敵 ", h("span", { class: "num", text: String(a.number) })),
       h("span", { class: "topic", text: `${topic.ja} · ${topic.en}` }),
     );
 
@@ -200,7 +201,7 @@ export class FightView {
 
   /** Floating "+150" over the Enemy. */
   popPoints(points: number): void {
-    const el = h("div", { class: "points-pop", text: `+${points}` });
+    const el = h("div", { class: "points-pop num", text: `+${points}` });
     this.#stage.append(el);
     el.addEventListener("animationend", () => el.remove());
   }
@@ -238,14 +239,8 @@ function center(el: Element): { x: number; y: number } {
   return { x: r.left + r.width / 2, y: r.top + r.height * 0.4 };
 }
 
-/** Prompts may contain a "____" blank for the missing flag; make it stand out. */
 function promptEl(text: string): HTMLElement {
-  const inner = h("span");
-  for (const part of text.split(/(_{3,})/)) {
-    if (/^_{3,}$/.test(part)) inner.append(h("span", { class: "blank", text: "?", attrs: { "aria-label": "blank" } }));
-    else if (part) inner.append(part);
-  }
-  return h("p", { class: "prompt" }, inner);
+  return h("p", { class: "prompt" }, richPrompt(text));
 }
 
 function scrollPanel(captureId: string): HTMLElement {

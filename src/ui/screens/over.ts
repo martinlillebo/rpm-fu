@@ -1,6 +1,7 @@
 import { TOPIC_LABEL } from "../../content/index.ts";
 import type { ReviewEntry, RunResult } from "../../game/run.ts";
 import { h } from "../dom.ts";
+import { richPrompt } from "../richPrompt.ts";
 
 export interface OverHandlers {
   onShare(): void;
@@ -43,7 +44,7 @@ export function buildOver(result: RunResult, highScore: number, newRecord: boole
 }
 
 function stat(label: string, value: string, extra?: HTMLElement | null): HTMLElement {
-  return h("div", { class: "stat" }, h("dt", { text: label }), h("dd", {}, value, extra ?? null));
+  return h("div", { class: "stat" }, h("dt", { text: label }), h("dd", {}, h("span", { class: "num", text: value }), extra ?? null));
 }
 
 function reviewItem(e: ReviewEntry): HTMLElement {
@@ -55,12 +56,12 @@ function reviewItem(e: ReviewEntry): HTMLElement {
       "div",
       { class: "review-head" },
       h("span", { class: "review-mark", text: e.correct ? "○" : "×" }),
-      h("span", { class: "review-num", text: e.isBoss ? `${e.number} 強敵` : String(e.number) }),
+      h("span", { class: "review-num" }, h("span", { class: "num", text: String(e.number) }), e.isBoss ? " 強敵" : ""),
       h("span", { class: "review-topic", text: `${topic.ja} ${topic.en}` }),
       h("code", { class: "review-tech", text: e.technique }),
-      e.points > 0 ? h("span", { class: "review-points", text: `+${e.points}` }) : null,
+      e.points > 0 ? h("span", { class: "review-points num", text: `+${e.points}` }) : null,
     ),
-    h("p", { class: "review-prompt", text: e.prompt }),
+    h("p", { class: "review-prompt" }, richPrompt(e.prompt)),
     e.correct
       ? null
       : h("p", { class: "review-yours" }, "You: ", e.playerAnswer === null ? h("em", { text: "時間切れ (time's up)" }) : h("code", { text: e.playerAnswer })),
