@@ -1,11 +1,15 @@
 import { reducedMotion } from "../fx/motion.ts";
 import { setPose } from "./characters.ts";
+import { defeatBeats, type ImpactKind, type Move } from "./beats.ts";
 import { wait } from "./dom.ts";
 
-export type Move = "flykick" | "roundhouse" | "palm";
+export type { ImpactKind, Move } from "./beats.ts";
 export const MOVES: readonly Move[] = ["flykick", "roundhouse", "palm"];
 
-export type ImpactKind = "light" | "strike" | "finisher" | "hurt";
+/** The sounds the choreography cues itself; the game passes its Sfx, tests pass a fake. */
+export interface ChoreoSound {
+  kick(heavy?: boolean): void;
+}
 
 export interface ChoreoHooks {
   /** Viewport coordinates of the contact point. */
@@ -22,8 +26,12 @@ interface T {
   ry?: number;
 }
 
-const HIT_STOP_MS = 80;
 const ZERO: T = { x: 0, y: 0, r: 0 };
+
+/** Sleeves and hakama trail behind a strike for one drawn frame (24 fps), then cut away. */
+const TRAIL_MS = 42;
+/** Expression classes on a fighter: narrowed eyes on a wind-up, a wince when hit. */
+const FACES = ["windup", "wince", "trailing"] as const;
 
 // Every keyframe uses the same transform function list so spins interpolate instead of collapsing to a matrix.
 const css = (t: T): Keyframe => ({
@@ -39,25 +47,26 @@ export class Choreo {
   readonly #sensei: HTMLElement;
   readonly #enemy: () => HTMLElement;
   readonly #hooks: ChoreoHooks;
+  readonly #sound: ChoreoSound;
   readonly #running = new Set<Animation>();
-  #ghostTimer = 0;
 
-  constructor(stage: HTMLElement, sensei: HTMLElement, enemy: () => HTMLElement, hooks: ChoreoHooks) {
+  constructor(stage: HTMLElement, sensei: HTMLElement, enemy: () => HTMLElement, hooks: ChoreoHooks, sound: ChoreoSound) {
     this.#stage = stage;
     this.#sensei = sensei;
     this.#enemy = enemy;
     this.#hooks = hooks;
+    this.#sound = sound;
   }
 
   /** Stop everything and return both fighters to their stance. */
   reset(): void {
     for (const a of [...this.#sensei.getAnimations(), ...this.#enemy().getAnimations()]) a.cancel();
     this.#running.clear();
-    this.#stopGhosts();
     this.#stage.classList.remove("hitstop");
     setPose(this.#sensei, "stance");
     setPose(this.#enemy(), "stance");
-    this.#enemy().classList.remove("impact-frame");
+    this.#enemy().classList.remove("impact-frame", ...FACES);
+    this.#sensei.classList.remove(...FACES);
   }
 
   /** New Enemy: drops in (Boss lands heavily). Resolves when it is in place. */
@@ -82,38 +91,49 @@ export class Choreo {
     if (boss) this.#hooks.impact(...this.#feet(e), "light");
   }
 
-  /** Correct answer: the Sensei defeats the Enemy. ~650–750ms, Boss ~1.25s. */
+  /**
+   * Correct answer: the Sensei defeats the Enemy. Every attack is a wind-up pose then a hard cut to the
+   * strike pose; travel is a cut with speed lines. See `defeatBeats()` for the timing.
+   */
   async defeat(move: Move, boss: boolean): Promise<void> {
     if (reducedMotion()) return this.#calmDefeat(move);
     const dx = this.#reach();
-    if (boss) {
-      // Three quick hits, a hop back, then the flying-kick finisher.
-      move = "flykick";
-      await this.#step("dash", { x: dx * 0.75, y: 0, r: 4 }, 120, "ease-in", true);
-      await this.#strike("palm", { x: dx * 0.82, y: 0, r: 0 }, 60, "light", 40);
-      await this.#strike("roundhouse", { x: dx * 0.8, y: 0, r: 0, ry: 360 }, 110, "light", 40);
-      await this.#strike("palm", { x: dx * 0.84, y: 0, r: 0 }, 60, "light", 40);
-      await this.#step("land", { x: dx * 0.45, y: 0, r: 0 }, 90, "ease-out");
+    const h = this.#stage.clientHeight;
+    const e = this.#enemy();
+    let at: T = ZERO;
+    for (const beat of defeatBeats(move, boss)) {
+      if (beat.do === "windup") {
+        setPose(this.#sensei, beat.pose);
+        this.#sensei.classList.add("windup");
+        await wait(beat.ms);
+        continue;
+      }
+      const to: T = { x: dx * beat.at, y: -h * (beat.lift ?? 0), r: 0 };
+      if (beat.do === "travel") {
+        this.#travel(beat.pose, at, to);
+        at = to;
+        await wait(beat.ms);
+        continue;
+      }
+      setPose(this.#sensei, beat.pose);
+      this.#sensei.classList.remove("windup");
+      this.#sensei.classList.add("trailing");
+      setTimeout(() => this.#sensei.classList.remove("trailing"), TRAIL_MS);
+      if (beat.pose !== "palm") this.#sound.kick(beat.impact === "finisher");
+      this.#cut(this.#sensei, to);
+      at = to;
+      setPose(e, "hurt");
+      e.classList.add("impact-frame", "wince");
+      this.#hooks.impact(...this.#contact(), beat.impact);
+      await this.#hitStop(beat.ms);
+      e.classList.remove("impact-frame");
     }
-    switch (move) {
-      case "flykick":
-        if (!boss) await this.#step("dash", { x: dx * 0.45, y: 0, r: 6 }, 110, "ease-in", true);
-        await this.#strike("flykick", { x: dx, y: -this.#stage.clientHeight * 0.16, r: -8 }, boss ? 110 : 120, boss ? "finisher" : "strike", boss ? 120 : HIT_STOP_MS);
-        break;
-      case "roundhouse":
-        await this.#step("dash", { x: dx * 0.6, y: 0, r: 6 }, 120, "ease-in", true);
-        await this.#strike("roundhouse", { x: dx * 0.85, y: 0, r: 0, ry: 360 }, 150, boss ? "finisher" : "strike", boss ? 130 : HIT_STOP_MS);
-        break;
-      case "palm":
-        await this.#step("dash", { x: dx * 0.8, y: 0, r: 8 }, 130, "ease-in", true);
-        await this.#strike("palm", { x: dx * 0.92, y: 0, r: 0 }, 60, boss ? "finisher" : "strike", boss ? 130 : HIT_STOP_MS);
-        break;
-    }
-    const launched = this.#launch(move, boss);
-    const at = this.#current();
-    await this.#step("land", { x: at.x * 0.95, y: 0, r: 0 }, 110, "ease-in");
+    setPose(e, "launched");
+    const launched = this.#launch(boss ? "flykick" : move, boss);
+    await wait(120);
+    this.#travel("stance", at, ZERO);
     await wait(60);
-    await this.#hopHome(at.x * 0.95);
+    for (const a of this.#sensei.getAnimations()) a.cancel();
     await launched;
   }
 
@@ -123,36 +143,43 @@ export class Choreo {
     if (reducedMotion()) {
       setPose(e, "attack");
       setPose(this.#sensei, "recoil");
+      this.#sensei.classList.add("wince");
       this.#hooks.impact(...this.#centre(this.#sensei), "hurt");
       await wait(450);
       setPose(e, "stance");
       setPose(this.#sensei, "stance");
+      this.#sensei.classList.remove("wince");
       return;
     }
     const s = this.#sensei.getBoundingClientRect();
     const r = e.getBoundingClientRect();
     const dx = -(r.left - s.right + s.width * 0.15);
     setPose(e, "attack");
+    e.classList.add("windup");
+    await wait(150);
+    e.classList.remove("windup");
     this.#hooks.dash(r.left + r.width / 2, s.right, r.top + r.height * 0.4);
-    await this.#anim(e, [css(ZERO), css({ x: dx, y: 0, r: -6 })], 150, "ease-in");
+    this.#cut(e, { x: dx, y: 0, r: 0 });
     setPose(this.#sensei, "recoil");
+    this.#sensei.classList.add("wince");
     this.#hooks.impact(...this.#centre(this.#sensei), "hurt");
     await this.#hitStop(70);
-    const knock = this.#anim(
-      this.#sensei,
-      [css(ZERO), css({ x: -s.width * 0.25, y: 0, r: -10 }), css(ZERO)],
-      420,
-      "ease-out",
-    );
-    await this.#anim(e, [css({ x: dx, y: 0, r: -6 }), css({ x: dx * 0.3, y: -this.#stage.clientHeight * 0.08, r: 0 }), css(ZERO)], 260, "ease-out");
+    // Knockback is a cut: the recoil pose snaps back, holds, then snaps home.
+    this.#cut(this.#sensei, { x: -s.width * 0.25, y: 0, r: -10 });
+    await wait(140);
+    this.#hooks.dash(s.right, r.left + r.width / 2, r.top + r.height * 0.4);
+    for (const a of e.getAnimations()) a.cancel();
     setPose(e, "stance");
-    await knock;
+    await wait(280);
+    for (const a of this.#sensei.getAnimations()) a.cancel();
     setPose(this.#sensei, "stance");
+    this.#sensei.classList.remove("wince");
   }
 
   /** Run over: the Sensei falls. */
   fall(): void {
     setPose(this.#sensei, "recoil");
+    this.#sensei.classList.add("wince");
     if (reducedMotion()) {
       this.#sensei.animate([{ opacity: 1 }, { opacity: 0.5 }], { duration: 600, fill: "forwards" });
       return;
@@ -167,37 +194,27 @@ export class Choreo {
   async #calmDefeat(move: Move): Promise<void> {
     const e = this.#enemy();
     setPose(this.#sensei, move);
+    if (move !== "palm") this.#sound.kick();
     setPose(e, "hurt");
+    e.classList.add("wince");
     this.#hooks.impact(...this.#centre(e), "strike");
     await this.#anim(e, [{ opacity: 1 }, { opacity: 0 }], 450, "ease-in", true);
     setPose(this.#sensei, "stance");
   }
 
-  /** Move the Sensei into a pose, optionally leaving afterimages. */
-  async #step(poseName: string, to: T, ms: number, easing: string, ghosts = false): Promise<void> {
-    const from = this.#current();
+  /** Travel as a cut: speed lines, then an instant reposition into `poseName`. */
+  #travel(poseName: string, from: T, to: T): void {
+    const s = this.#sensei.getBoundingClientRect();
+    const x0 = s.left + s.width / 2;
+    this.#hooks.dash(x0, x0 + (to.x - from.x), s.top + s.height * 0.45);
     setPose(this.#sensei, poseName);
-    if (ghosts) {
-      this.#startGhosts();
-      const s = this.#sensei.getBoundingClientRect();
-      this.#hooks.dash(s.left + s.width / 2, s.left + s.width / 2 + (to.x - from.x), s.top + s.height * 0.45);
-    }
-    await this.#anim(this.#sensei, [css(from), css(to)], ms, easing, true);
-    this.#stopGhosts();
+    this.#cut(this.#sensei, to);
   }
 
-  /** Strike pose into contact, then impact + hit-stop. */
-  async #strike(poseName: string, to: T, ms: number, kind: ImpactKind, stopMs: number, ghosts = true): Promise<void> {
-    await this.#step(poseName, to, ms, "cubic-bezier(.2,.8,.4,1)", ghosts);
-    const e = this.#enemy();
-    setPose(e, "hurt");
-    e.classList.add("impact-frame");
-    this.#hooks.impact(...this.#contact(), kind);
-    await this.#hitStop(stopMs);
-    e.classList.remove("impact-frame");
-    if (kind === "light") {
-      void this.#anim(e, [css(ZERO), css({ x: 12, y: 0, r: 6 }), css(ZERO)], 120, "ease-out").then(() => setPose(e, "stance"));
-    }
+  /** Hold `el` at `t` with no interpolation. */
+  #cut(el: HTMLElement, t: T): void {
+    for (const a of el.getAnimations()) a.cancel();
+    el.animate([css(t), css(t)], { duration: 1, fill: "forwards" });
   }
 
   #launch(move: Move, boss: boolean): Promise<void> {
@@ -223,13 +240,6 @@ export class Choreo {
     );
   }
 
-  async #hopHome(fromX: number): Promise<void> {
-    setPose(this.#sensei, "stance");
-    const h = this.#stage.clientHeight;
-    await this.#anim(this.#sensei, [css({ x: fromX, y: 0, r: 0 }), css({ x: fromX / 2, y: -h * 0.08, r: -6 }), css(ZERO)], 220, "ease-in-out");
-    for (const a of this.#sensei.getAnimations()) a.cancel();
-  }
-
   async #hitStop(ms: number): Promise<void> {
     for (const a of this.#running) a.pause();
     this.#stage.classList.add("hitstop");
@@ -249,12 +259,6 @@ export class Choreo {
       this.#running.delete(a);
     }
     if (!keep) a.cancel();
-  }
-
-  /** The Sensei's current translate/rotate, read back from the running animations. */
-  #current(): T {
-    const m = new DOMMatrix(getComputedStyle(this.#sensei).transform);
-    return { x: m.e, y: m.f, r: (Math.atan2(m.b, m.a) * 180) / Math.PI };
   }
 
   /** How far the Sensei must travel so a kick lands on the Enemy. */
@@ -277,26 +281,5 @@ export class Choreo {
   #feet(el: Element): [number, number] {
     const r = el.getBoundingClientRect();
     return [r.left + r.width / 2, r.bottom];
-  }
-
-  #startGhosts(): void {
-    this.#stopGhosts();
-    const spawn = () => {
-      const g = this.#sensei.cloneNode(true) as HTMLElement;
-      g.classList.add("ghost");
-      g.style.transform = getComputedStyle(this.#sensei).transform;
-      this.#stage.insertBefore(g, this.#sensei);
-      g.animate([{ opacity: 0.5 }, { opacity: 0 }], { duration: 220, easing: "ease-out" }).finished.then(
-        () => g.remove(),
-        () => g.remove(),
-      );
-    };
-    spawn();
-    this.#ghostTimer = window.setInterval(spawn, 35);
-  }
-
-  #stopGhosts(): void {
-    clearInterval(this.#ghostTimer);
-    this.#ghostTimer = 0;
   }
 }

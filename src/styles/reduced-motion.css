@@ -1,0 +1,34 @@
+@layer reduced-motion {
+  /* ---------- Reduced motion: no shake/flash (handled in code), calmer bodies; text effects stay ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .fighter .body,
+    .fighter .pose,
+    .fighter .eyes,
+    .fighter .eye-open,
+    .enemy .scarf,
+    .sensei .tails,
+    .press-start {
+      animation: none !important;
+    }
+    .scroll-panel {
+      animation: none;
+    }
+    .fighter.trailing .trail {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lantern.rack::after,
+    .mentor.show {
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vs-card,
+    .vs-card * {
+      animation: none !important;
+    }
+  }
+}

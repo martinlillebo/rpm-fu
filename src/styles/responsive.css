@@ -1,0 +1,45 @@
+@layer responsive {
+  /* ---------- Small screens ---------- */
+  @media (max-height: 600px) {
+    .hud {
+      height: 40px;
+    }
+    .opt {
+      min-height: 40px;
+    }
+    .swipe-card {
+      min-height: 120px;
+    }
+    .prompt {
+      min-height: 0;
+    }
+  }
+
+  /* Short screens: Bosses give the stage up first so the scroll and all 4 buttons fit. */
+  @media (max-height: 580px) {
+    .fight.is-boss .stage {
+      min-height: 36px;
+    }
+    .fight.is-boss .taunt {
+      display: none;
+    }
+  }
+
+  @media (max-height: 540px) {
+    .stage {
+      min-height: 56px;
+    }
+    .opt {
+      min-height: 36px;
+      padding-block: 4px;
+    }
+    .scroll-panel {
+      line-height: 1.25;
+      padding-block: 5px;
+    }
+    .arena {
+      gap: 6px;
+      padding-block: 6px 8px;
+    }
+  }
+}

@@ -1,0 +1,511 @@
+@layer screens {
+  /* ---------- Title ---------- */
+  .title {
+    align-items: center;
+    justify-content: space-between;
+    padding: 4dvh 16px 3dvh;
+    text-align: center;
+    cursor: pointer;
+  }
+  .logo {
+    position: relative;
+    z-index: 2;
+  }
+  .logo-main {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(40px, 13.5vw, 80px);
+    white-space: nowrap;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--gold);
+    -webkit-text-stroke: 2px var(--deep-red);
+    text-shadow:
+      4px 4px 0 var(--red),
+      8px 8px 0 #000;
+    transform: skewX(-8deg);
+    animation: logo-in 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+  .logo-sub {
+    margin: 10px 0 0;
+    font-family: var(--display);
+    font-size: clamp(30px, 10vw, 48px);
+    color: var(--ink);
+    -webkit-text-stroke: 1px #000;
+    text-shadow: 3px 3px 0 var(--red);
+    animation: logo-in 0.7s 0.2s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+  .logo-romaji {
+    margin: 4px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  @keyframes logo-in {
+    from {
+      transform: scale(2.4) skewX(-8deg);
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+  .title-stage {
+    position: relative;
+    width: 100%;
+    flex: 1 1 0;
+    min-height: 120px;
+    margin: 8px 0;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .title-stage .sun {
+    top: 8%;
+  }
+  .title-stage .sensei {
+    left: 10%;
+  }
+  .title-stage .enemy {
+    right: 10%;
+  }
+  .press-start {
+    position: relative;
+    z-index: 2;
+    font-family: var(--display);
+    font-size: clamp(22px, 7vw, 30px);
+    padding: 14px 28px;
+    min-height: 56px;
+    border: 3px solid var(--gold);
+    border-radius: 4px;
+    background: var(--red);
+    color: #fff;
+    letter-spacing: 0.06em;
+    box-shadow:
+      0 6px 0 var(--deep-red),
+      0 0 30px rgb(255 46 77 / 0.5);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      transform: scale(1.06);
+    }
+  }
+  .how {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 34ch;
+  }
+  .how i {
+    color: var(--muted);
+    font-size: 0.85em;
+  }
+  .keys {
+    margin: 6px 0 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .hiscore {
+    margin: 6px 0 0;
+    font-family: var(--display);
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  /* ---------- Run over ---------- */
+  .over {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 14px calc(24px + var(--safe-b));
+    gap: 12px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .haiboku {
+    margin: 8px 0 0;
+    text-align: center;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .haiboku .kanji {
+    display: block;
+    font-family: var(--display);
+    font-size: 64px;
+    color: var(--red);
+    text-shadow: 4px 4px 0 #000;
+  }
+  .haiboku small {
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  .rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .rank-letter {
+    font-family: var(--display);
+    font-size: 96px;
+    line-height: 1;
+    color: var(--gold);
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+    text-shadow:
+      5px 5px 0 var(--red),
+      10px 10px 0 #000;
+    animation: slam 0.45s 0.2s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+  .rank-F .rank-letter {
+    color: #9a8aa8;
+  }
+  .rank-S .rank-letter {
+    text-shadow:
+      5px 5px 0 var(--red),
+      10px 10px 0 #000,
+      0 0 40px var(--gold);
+  }
+  .rank-title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--display);
+    font-size: 30px;
+    animation: rise 0.4s 0.5s ease-out both;
+  }
+  .rank-title small {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 0;
+  }
+  .stat {
+    background: #1d1024;
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  .stat dt {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .stat dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 24px;
+    color: var(--ink);
+  }
+  .stat dd .num {
+    display: inline-block;
+    transform: skewX(-6deg);
+    text-shadow: 2px 2px 0 var(--deep-red);
+  }
+  .record {
+    display: block;
+    font-size: 11px;
+    color: var(--gold);
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    min-height: 52px;
+    font-family: var(--display);
+    font-size: 20px;
+    border-radius: 6px;
+    border: 2px solid;
+    box-shadow: 0 4px 0 #000;
+  }
+  .btn small {
+    font-family: var(--mono);
+    font-size: 10px;
+    opacity: 0.7;
+  }
+  .btn.share {
+    background: #10303a;
+    border-color: var(--cyan);
+  }
+  .btn.retry {
+    background: var(--red);
+    border-color: var(--gold);
+  }
+  .review h2 {
+    margin: 8px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 400;
+  }
+  .review h2 .kanji {
+    font-family: var(--display);
+    font-size: 28px;
+  }
+  .review h2 small {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .review ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .review-item {
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-radius: 4px;
+    border-left: 6px solid #0e8a44;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow: hidden;
+  }
+  .review-card {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    background: none;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  @media (hover: hover) {
+    .review-card:hover {
+      background: rgb(0 0 0 / 0.04);
+    }
+  }
+  .review-card:focus-visible {
+    outline: 3px solid #0e7a8a;
+    outline-offset: -3px;
+  }
+  .review-card .line {
+    display: block;
+    margin-top: 3px;
+  }
+  .review-more {
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 11px;
+    color: #6b3a1a;
+    text-align: right;
+  }
+  .review-more .kanji {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 13px;
+  }
+  .review-more .chev {
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+  .review-card[aria-expanded="true"] .chev {
+    transform: rotate(90deg);
+  }
+  .review-example {
+    padding: 0 10px 10px;
+  }
+  .example-note {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #4a3720;
+  }
+  .term {
+    margin-top: 6px;
+    border-radius: 4px;
+    background: #140c1a;
+    color: #e9e3f2;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.45;
+    overflow: hidden;
+  }
+  .term-cmd {
+    padding: 6px 8px 2px;
+    font-weight: 800;
+    color: #ffd76a;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .term-cmd .ps1 {
+    color: #39f07a;
+  }
+  .term-label {
+    margin: 4px 8px 0;
+    padding-top: 4px;
+    border-top: 1px dashed #4a3a58;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #3be8ff;
+  }
+  .term-out {
+    margin: 0;
+    padding: 2px 8px 8px;
+    font: inherit;
+    white-space: pre;
+    overflow: auto;
+    max-height: 16em;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .term-out:focus-visible {
+    outline: 2px solid #3be8ff;
+    outline-offset: -2px;
+  }
+  .term-out.empty {
+    color: #8a7d99;
+    font-style: italic;
+  }
+  .term-exit {
+    margin: -4px 8px 6px;
+    font-size: 10px;
+    color: #ff8a9b;
+    text-align: right;
+  }
+  .review-item.ng {
+    border-left-color: var(--red);
+  }
+  .review-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: baseline;
+    font-size: 11px;
+    color: #6b5330;
+  }
+  .review-mark {
+    font-family: var(--display);
+    font-size: 15px;
+    color: #0e8a44;
+  }
+  .ng .review-mark {
+    color: var(--red);
+  }
+  .review-num {
+    font-family: var(--display);
+  }
+  .review-tech {
+    background: #24160b;
+    color: var(--paper);
+    padding: 0 5px;
+    border-radius: 3px;
+  }
+  .review-points {
+    margin-left: auto;
+    color: #a3102a;
+  }
+  .review-prompt {
+    font-weight: 700;
+  }
+  .review-item code {
+    font-size: 0.92em;
+    overflow-wrap: anywhere;
+  }
+  .review-yours code {
+    text-decoration: line-through;
+    color: #a3102a;
+  }
+  .review-answer code {
+    font-weight: 700;
+    color: #0b5a2c;
+  }
+  .review-expl {
+    color: #4a3720;
+    font-size: 13px;
+  }
+
+  /* ---------- Title menu: Practice mode and Technique collection ---------- */
+  .title-menu {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .title-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 2px solid var(--cyan);
+    border-radius: 4px;
+    background: #10303a;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 13px;
+  }
+  .title-btn:disabled {
+    opacity: 0.4;
+  }
+
+  /* ---------- Technique collection (目録 mokuroku) ---------- */
+  .collection {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 14px calc(24px + var(--safe-b));
+    gap: 12px;
+  }
+  .collection-sum {
+    margin: 0;
+    text-align: center;
+    color: var(--gold);
+  }
+  .collection-topic h2 {
+    margin: 4px 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--cyan);
+  }
+  .collection-topic ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .waza {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 8px;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .waza-unseen {
+    opacity: 0.45;
+  }
+  .waza-learned {
+    border-color: var(--green);
+  }
+  .waza-mastered {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .waza.weak {
+    border-color: var(--red);
+  }
+  .collection .actions {
+    grid-template-columns: 1fr;
+  }
+  .btn.collection-btn {
+    grid-column: 1 / -1;
+    background: #10303a;
+    border-color: var(--gold);
+  }
+}

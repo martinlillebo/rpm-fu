@@ -7,6 +7,7 @@ import { richPrompt } from "../richPrompt.ts";
 export interface OverHandlers {
   onShare(): void;
   onRetry(): void;
+  onCollection?(): void;
 }
 
 export function buildOver(result: RunResult, highScore: number, newRecord: boolean, handlers: OverHandlers): HTMLElement {
@@ -34,6 +35,9 @@ export function buildOver(result: RunResult, highScore: number, newRecord: boole
       { class: "actions" },
       h("button", { class: "btn share", attrs: { type: "button" }, on: { click: handlers.onShare } }, "SHARE"),
       h("button", { class: "btn retry", attrs: { type: "button" }, on: { click: handlers.onRetry } }, "RETRY ", h("small", { text: "ENTER" })),
+      handlers.onCollection
+        ? h("button", { class: "btn collection-btn", attrs: { type: "button" }, on: { click: handlers.onCollection } }, "目録 ", h("small", { text: "COLLECTION" }))
+        : null,
     ),
     h(
       "section",
@@ -62,7 +66,7 @@ function reviewItem(e: ReviewEntry): HTMLElement {
       "span",
       { class: "review-head" },
       h("span", { class: "review-mark", text: e.correct ? "○" : "×" }),
-      h("span", { class: "review-num" }, h("span", { class: "num", text: String(e.number) }), e.isBoss ? " 強敵" : ""),
+      h("span", { class: "review-num" }, h("span", { class: "num", text: String(e.number) }), e.incident ? " 事件" : e.isBoss ? " 強敵" : e.typing ? " 書道" : ""),
       h("span", { class: "review-topic", text: `${topic.ja} ${topic.en}` }),
       h("code", { class: "review-tech", text: e.technique }),
       e.points > 0 ? h("span", { class: "review-points num", text: `+${e.points}` }) : null,

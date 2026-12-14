@@ -1,0 +1,146 @@
+@layer vs {
+  /* ---------- VS card: Sensei vs Boss before a Boss or Incident ---------- */
+  .vs-card {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    padding: 4dvh 3vw calc(4dvh + var(--safe-b, 0px));
+    overflow: hidden;
+    cursor: pointer;
+    background: linear-gradient(112deg, #10224a 0 49.6%, #fff 49.6% 50.4%, #4a0618 50.4% 100%);
+    animation: vs-fade 1.2s linear both;
+  }
+  .vs-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: 100%;
+    justify-content: center;
+  }
+  .vs-left {
+    animation: vs-slam-left 0.28s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+  .vs-right {
+    animation: vs-slam-right 0.28s 0.12s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+  .vs-card .fighter {
+    position: relative;
+    inset: auto;
+    height: min(42dvh, 260px);
+    max-width: 100%;
+  }
+  .vs-card .fighter .body {
+    display: flex;
+    justify-content: center;
+  }
+  .vs-name {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .vs-ja {
+    font-family: var(--display);
+    font-size: clamp(20px, 7vw, 40px);
+    color: #fff;
+    -webkit-text-stroke: 1px #000;
+    paint-order: stroke fill;
+  }
+  .vs-right .vs-ja {
+    color: #ff5470;
+  }
+  .vs-en {
+    font-family: var(--display);
+    font-size: clamp(11px, 3.4vw, 18px);
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .vs-romaji {
+    font-size: clamp(10px, 3vw, 14px);
+    font-style: italic;
+    color: #fff;
+  }
+  .vs-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #fff;
+    background: rgb(0 0 0 / 0.55);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .vs-mark {
+    font-family: var(--display);
+    font-size: clamp(48px, 16vw, 110px);
+    color: var(--gold);
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+    text-shadow:
+      4px 4px 0 var(--red),
+      8px 8px 0 #000;
+    transform: skewX(-10deg);
+    animation: slam 0.3s 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+  .vs-skip {
+    position: absolute;
+    bottom: calc(1.5dvh + var(--safe-b, 0px));
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgb(255 255 255 / 0.6);
+  }
+  @keyframes vs-slam-left {
+    from {
+      transform: translateX(-110%);
+    }
+  }
+  @keyframes vs-slam-right {
+    from {
+      transform: translateX(110%);
+    }
+  }
+  @keyframes vs-fade {
+    85% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 420px) {
+    .vs-card {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+      background: linear-gradient(170deg, #10224a 0 49.4%, #fff 49.4% 50.6%, #4a0618 50.6% 100%);
+    }
+    .vs-side {
+      flex-direction: row;
+      gap: 12px;
+    }
+    .vs-right {
+      flex-direction: row-reverse;
+    }
+    .vs-card .fighter {
+      height: min(30dvh, 200px);
+    }
+    .vs-mark {
+      font-size: clamp(40px, 14vw, 64px);
+    }
+  }
+  .vs-card.calm,
+  .vs-card.calm * {
+    animation: none !important;
+  }
+}

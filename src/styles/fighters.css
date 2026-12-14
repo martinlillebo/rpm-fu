@@ -1,0 +1,268 @@
+@layer fighters {
+  /* ---------- Fighters ----------
+     .fighter is positioned and moved by the choreography (Web Animations);
+     .body carries the idle bob so the two never fight over `transform`. */
+  .fighter {
+    position: absolute;
+    bottom: 6%;
+    color: var(--sil);
+    --accent: var(--red);
+    --ink: #0d0814;
+    --steel: #dfe7ef;
+    --steel-shade: #8d9aae;
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.25));
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+  .fighter .body {
+    height: 100%;
+    transform-origin: 50% 100%;
+  }
+  .fighter .sil {
+    display: block;
+    height: 100%;
+    width: auto;
+    overflow: visible;
+  }
+  .fighter .eyes {
+    filter: drop-shadow(0 0 3px var(--accent));
+  }
+  .sensei {
+    --accent: var(--gold);
+    --skin: #f3c48e;
+    --skin-shade: #c98a58;
+    --top: #f4f1ea;
+    --top-shade: #a9a6c4;
+    --bottom: #2f3f8f;
+    --bottom-shade: #1b2458;
+    --hair: #24182c;
+    --beard: #d9d6e0;
+    --beard-shade: #9d98ad;
+    --straw: #d8b878;
+    --straw-shade: #8a6a3a;
+    --strap: #b3202a;
+    --belt: #16101c;
+    --wood: #9a6a3a;
+    --breathe: 3.1s;
+    --blink: 5.3s;
+    left: 4%;
+    height: 72%;
+    z-index: 2;
+  }
+  .sensei .body {
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  .enemy {
+    --skin: #e6b088;
+    --skin-shade: #b07a58;
+    --top: #3a3150;
+    --top-shade: #211b30;
+    --bottom: #2c2540;
+    --bottom-shade: #18132a;
+    --hair: #120c1c;
+    right: 6%;
+    height: 74%;
+    z-index: 1;
+  }
+  /* Light rim so dark Enemy outfits read against the dusk stage on a dim phone screen. */
+  .enemy {
+    filter: drop-shadow(0 0 1px #ffe0cc) drop-shadow(0 0 1px #ffe0cc) drop-shadow(0 0 0.5px #ffe0cc);
+  }
+  /* Regular Enemy outfit palettes (dark, villainous) and kasa straw. */
+  .enemy .sil.ninja {
+    --straw: #c9a46a;
+    --straw-shade: #7d5f34;
+    --face-shadow: #120c18;
+    --saya: #2a1a14;
+    --fedora: #c4222e;
+    --fedora-shade: #7c1018;
+    --hatband: #1a0d10;
+    --rope: #e8dcc0;
+    --guard: #6b5440;
+  }
+  .enemy .sil.pal-slate {
+    --top: #33414f;
+    --top-shade: #1c2530;
+    --bottom: #28323d;
+    --bottom-shade: #151b22;
+    --hair: #0e1116;
+  }
+  .enemy .sil.pal-plum {
+    --top: #46284f;
+    --top-shade: #29142f;
+    --bottom: #331d3b;
+    --bottom-shade: #1c0f21;
+    --hair: #120a14;
+  }
+  .enemy .sil.pal-charcoal {
+    --top: #3b3b42;
+    --top-shade: #222227;
+    --bottom: #2c2c33;
+    --bottom-shade: #18181d;
+    --hair: #0c0c10;
+  }
+  .enemy .sil.pal-green {
+    --top: #24402f;
+    --top-shade: #13261b;
+    --bottom: #1f3328;
+    --bottom-shade: #101c15;
+    --hair: #120d08;
+  }
+  .enemy .sil.pal-maroon {
+    --top: #55202c;
+    --top-shade: #33111a;
+    --bottom: #3b1a24;
+    --bottom-shade: #210d14;
+    --hair: #1a0a0a;
+  }
+  .enemy .body {
+    animation: bob 1.3s ease-in-out infinite;
+  }
+  .enemy.boss {
+    --breathe: 2.6s;
+    --blink: 6.1s;
+    --horn: #efe6cf;
+    --wood: #8a5a2a;
+    --top: #7a1a2c;
+    --top-shade: #4a0c18;
+    --bottom: #3a2030;
+    --bottom-shade: #221220;
+    --armour: #2a2a36;
+    right: 0;
+    height: 86%;
+  }
+  .enemy.boss .body {
+    animation-duration: 2s;
+  }
+  /* Rank outfit: the belt shows the best Rank reached on this device. */
+  .sensei.rank-C {
+    --belt: #7a4f2a;
+  }
+  .sensei.rank-B {
+    --belt: #2f8a4a;
+  }
+  .sensei.rank-A {
+    --belt: #b3202a;
+  }
+  .sensei.rank-S {
+    --belt: #e0a92a;
+  }
+  /* Named Boss outlines (characters/boss.ts): their own skin, horn, scale and feather colours. */
+  .enemy .sil.boss-oni {
+    --skin: #d8473a;
+    --skin-shade: #8f2a24;
+    --hair: #1a0d10;
+    --pelt: #e0a030;
+  }
+  .enemy .sil.boss-ghost {
+    --skin: #dfe8ee;
+    --skin-shade: #9fb0bf;
+    --top: #e8eef2;
+    --top-shade: #a9b6c4;
+    --hair: #0d0814;
+    --wisp: #7fd6ff;
+  }
+  .enemy .sil.boss-dragon {
+    --scale: #3f8f5a;
+    --scale-shade: #1f5a34;
+    --skin: #3f8f5a;
+    --skin-shade: #1f5a34;
+  }
+  .enemy .sil.boss-daimyo {
+    --top: #2f3f8f;
+    --top-shade: #1b2458;
+    --hair: #16101c;
+  }
+  .enemy .sil.boss-tengu {
+    --skin: #d7372f;
+    --skin-shade: #8f1f1a;
+    --hair: #16101c;
+    --feather: #1d1a24;
+    --feather-shade: #6a6680;
+  }
+
+  /* Expressions: one eye shape at a time; wind-up narrows, a hit makes them wince, a Combo adds a smirk. */
+  .fighter .eye-narrow,
+  .fighter .eye-wince,
+  .fighter .smirk,
+  .fighter .trail {
+    display: none;
+  }
+  .fighter.windup .eye-open,
+  .fighter.wince .eye-open,
+  .fighter.wince .eye-narrow {
+    display: none;
+  }
+  .fighter.windup:not(.wince) .eye-narrow,
+  .fighter.wince .eye-wince,
+  .fighter.smirk .smirk {
+    display: inline;
+  }
+  /* One drawn frame of trailing cloth after the cut to a strike (choreo.ts). */
+  .fighter.trailing .trail {
+    display: inline;
+  }
+  .fighter .eyes,
+  .fighter .eye-open {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: blink var(--blink, 3.7s) linear infinite;
+  }
+  .fighter.windup .eyes {
+    animation: none;
+    transform: scaleY(0.45) skewY(-10deg);
+  }
+  .fighter.wince .eyes {
+    animation: none;
+    transform: scaleY(0.18);
+  }
+  /* Idle breathing on the stance, at each character's own rate. */
+  .fighter .pose[data-pose="stance"] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: breathe var(--breathe, 1.6s) ease-in-out infinite;
+  }
+  .sensei .pose[data-pose="stance"] .tails {
+    transform-box: fill-box;
+    transform-origin: 100% 0;
+    animation: flutter 0.7s ease-in-out infinite alternate;
+  }
+  .enemy .pose[data-pose="stance"] .scarf {
+    transform-origin: 70px 30px;
+    animation: flutter 0.5s ease-in-out infinite alternate;
+  }
+  /* Impact frame: the struck silhouette flashes white for the hit-stop. */
+  .enemy.impact-frame .sil {
+    filter: brightness(0) invert(1);
+  }
+  .hitstop .body,
+  .hitstop .pose,
+  .hitstop .scarf {
+    animation-play-state: paused !important;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-3%) scaleY(1.01);
+    }
+  }
+  @keyframes blink {
+    0%,
+    95%,
+    100% {
+      transform: none;
+    }
+    97.5% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes breathe {
+    50% {
+      transform: scale(1.01, 1.02);
+    }
+  }
+  @keyframes flutter {
+    to {
+      transform: rotate(-8deg) scaleX(1.08);
+    }
+  }
+}

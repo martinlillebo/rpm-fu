@@ -2,14 +2,33 @@ export type PromptToken = { kind: "text" | "code" | "blank"; text: string };
 
 const COMMANDS = new Set(["rpm", "dnf", "repoquery"]);
 const DNF_SUBCOMMANDS = new Set(["history", "repoquery", "provides", "info", "search", "list", "install", "remove", "upgrade", "repolist", "makecache"]);
+/** Package names the content talks about: the Dojo packages (`dojo/specs`) and real ones named in prose. */
+export const KNOWN_PACKAGES = new Set([
+  "dark-scroll",
+  "dojo-scroll",
+  "ink-stone",
+  "katana",
+  "lantern",
+  "ninja-polish",
+  "shuriken",
+  "smoke-bomb",
+  "training-dummy",
+  "whetstone",
+  "throwing-star",
+  "bash",
+  "openssh-server",
+  "glibc",
+  "coreutils",
+]);
 const BLANK = /^_{3,}$/;
+const POSSESSIVE = /['’]s$/;
 const TRAILING_PUNCT = /[?!,.:;)]+$/;
 const LEADING_PUNCT = /^[('"“]+/;
 
 /** Does a single word (punctuation already stripped) look like part of a command line? */
 export function looksLikeCode(word: string): boolean {
   if (!word || BLANK.test(word)) return false;
-  if (COMMANDS.has(word)) return true;
+  if (COMMANDS.has(word) || KNOWN_PACKAGES.has(word)) return true;
   if (/^[-/%]/.test(word)) return true;
   if (word.includes("*")) return true;
   // A dot inside a word: file names, versions, NEVRA ("katana.conf", "3.1-4", "name-version-release.arch").
@@ -56,6 +75,12 @@ export function tokenizePrompt(text: string): PromptToken[] {
     if (!core && trail) {
       core = rest;
       trail = "";
+    }
+    // "openssh-server's": the package is code, the possessive is prose.
+    const owner = core.match(POSSESSIVE) && KNOWN_PACKAGES.has(core.slice(0, -2)) ? core.slice(0, -2) : null;
+    if (owner) {
+      trail = core.slice(-2) + trail;
+      core = owner;
     }
     const isSubcommand = afterDnf && DNF_SUBCOMMANDS.has(core);
     afterDnf = core === "dnf";

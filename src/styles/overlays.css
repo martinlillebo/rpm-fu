@@ -1,0 +1,175 @@
+@layer overlays {
+  /* ---------- Splash ---------- */
+  #splash {
+    position: fixed;
+    inset: 6dvh 0 auto 0;
+    height: 50dvh;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+  /* Correct answers splash over the answer area so the fight on the stage stays visible. */
+  #splash[data-kind="ippon"],
+  #splash[data-kind="gekiha"] {
+    inset: auto 0 calc(4dvh + var(--safe-b)) 0;
+    height: 46dvh;
+  }
+  .splash-gekiha .splash-kanji {
+    font-size: clamp(52px, 17vw, 96px);
+    color: var(--gold);
+    text-shadow:
+      4px 4px 0 var(--red),
+      8px 8px 0 #000,
+      0 0 40px var(--red);
+  }
+  .splash {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: min(96vw, 520px);
+    animation: splash-out var(--dur, 1000ms) linear forwards;
+  }
+  .splash-kanji {
+    font-family: var(--display);
+    font-size: clamp(72px, 30vw, 150px);
+    line-height: 1;
+    color: #fff;
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+    text-shadow:
+      5px 5px 0 var(--red),
+      10px 10px 0 #000;
+    animation: slam 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+  .splash-romaji {
+    margin-top: 4px;
+    font-family: var(--display);
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    color: #fff;
+    text-shadow: 2px 2px 0 #000;
+    animation: rise 0.3s 0.15s ease-out both;
+  }
+  .splash-shout {
+    margin-top: 10px;
+    padding: 4px 10px;
+    font-family: var(--display);
+    font-size: clamp(18px, 6vw, 28px);
+    line-height: 1.2;
+    color: var(--gold);
+    -webkit-text-stroke: 1px #000;
+    paint-order: stroke fill;
+    text-shadow: 3px 3px 0 #000;
+    background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.7) 12%, rgb(0 0 0 / 0.7) 88%, transparent);
+    transform: skewX(-8deg);
+    animation: shout 0.35s 0.12s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .splash-note {
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 11px;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+    background: rgb(0 0 0 / 0.55);
+    padding: 2px 8px;
+    border-radius: 3px;
+    animation: rise 0.3s 0.25s ease-out both;
+  }
+  .splash-ippon .splash-kanji {
+    color: var(--gold);
+    text-shadow:
+      5px 5px 0 var(--red),
+      10px 10px 0 #000;
+  }
+  .splash-hit .splash-kanji {
+    color: var(--red);
+    font-size: clamp(56px, 22vw, 120px);
+    text-shadow:
+      5px 5px 0 #000,
+      0 0 30px #000;
+  }
+  .splash-boss .splash-kanji {
+    color: #ff5470;
+    font-size: clamp(90px, 36vw, 180px);
+    text-shadow:
+      6px 6px 0 #000,
+      0 0 40px var(--red);
+  }
+  .splash-haiboku .splash-kanji {
+    color: #6b0a1a;
+    -webkit-text-stroke: 3px #ffb3c0;
+    text-shadow: 0 0 40px #000;
+    animation: haiboku-in 0.9s ease-out both;
+  }
+  @keyframes slam {
+    0% {
+      transform: scale(3.2) rotate(-8deg);
+      opacity: 0;
+      filter: blur(8px);
+    }
+    60% {
+      transform: scale(0.92) rotate(2deg);
+      opacity: 1;
+      filter: none;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes haiboku-in {
+    from {
+      transform: scale(1.6);
+      opacity: 0;
+      letter-spacing: 0.5em;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+  }
+  @keyframes shout {
+    from {
+      transform: translateX(-60%) skewX(-8deg);
+      opacity: 0;
+    }
+  }
+  @keyframes splash-out {
+    0%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+  }
+
+  /* ---------- Toast ---------- */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + var(--safe-b));
+    transform: translate(-50%, 30px);
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--gold);
+    color: #000;
+    font-family: var(--display);
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+    z-index: 20;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

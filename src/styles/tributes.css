@@ -1,0 +1,184 @@
+@layer tributes {
+  /* ---------- FOSS tributes (ADR 0002): Tux mode, Tux Mentor, GNU elder, kernel temple ---------- */
+  .tux-look,
+  .temple .statue,
+  .mentor-tux {
+    --tux-black: #1b1b24;
+    --tux-white: #f6f3ea;
+    --tux-beak: #ffb21e;
+    --tux-ink: #05040a;
+  }
+  .title .logo,
+  .title-stage {
+    touch-action: none;
+  }
+  .temple {
+    display: none;
+    position: absolute;
+    inset: auto 14% 14% 14%;
+    height: 46%;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+  .stage.temple .temple {
+    display: flex;
+  }
+  .stage.temple {
+    background: linear-gradient(#0a1424 0%, #1d2f4a 55%, #3a4a5e 100%);
+  }
+  .stage.temple .sun {
+    background: radial-gradient(circle, #e8f4ff, #5a7aa0);
+    opacity: 0.45;
+  }
+  .temple .statue {
+    height: 100%;
+    opacity: 0.5;
+    --tux-black: #59606e;
+    --tux-white: #9aa2ae;
+    --tux-beak: #7d8592;
+    --accent: #59606e;
+    filter: grayscale(1);
+  }
+  .temple .statue svg {
+    height: 100%;
+    width: auto;
+  }
+  .lantern.rack {
+    width: clamp(10px, 6cqh, 22px);
+    height: 55%;
+    border: 2px solid #0d0814;
+    background: repeating-linear-gradient(#22283a 0 14%, #2e3550 14% 20%);
+    box-shadow: inset 0 0 0 2px #121620;
+    position: relative;
+  }
+  .lantern.rack::after {
+    content: "";
+    position: absolute;
+    inset: 10% 30% auto auto;
+    width: 3px;
+    height: 80%;
+    background: repeating-linear-gradient(#3bff8a 0 3px, transparent 3px 9px);
+    animation: blink 1.6s steps(2) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.3;
+    }
+  }
+  .gnu-elder {
+    display: none;
+    position: absolute;
+    left: 38%;
+    bottom: 10%;
+    height: 46%;
+    pointer-events: none;
+  }
+  .gnu-elder.show {
+    display: block;
+  }
+  .gnu-elder .body {
+    height: 100%;
+    opacity: 0.85;
+  }
+  .gnu-elder svg,
+  .credits-cast svg {
+    height: 100%;
+    width: auto;
+  }
+  .proverb {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 46cqw;
+    margin: 0 0 4px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    background: #f4f1ea;
+    color: #1a1018;
+    font-size: clamp(9px, 4.5cqh, 12px);
+    text-align: center;
+  }
+  .mentor {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 6px;
+    padding: 8px;
+    background: rgb(5 4 10 / 0.55);
+  }
+  .mentor.show {
+    display: grid;
+    animation: mentor-in 0.3s ease-out;
+  }
+  @keyframes mentor-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  /* The bow leans the penguin 40° forward, past the right edge of its viewBox: the box reserves that room. */
+  .mentor-tux {
+    position: relative;
+    bottom: auto;
+    align-self: end;
+    height: min(80%, 160px);
+    aspect-ratio: 190 / 160;
+    --accent: var(--cyan);
+  }
+  .mentor-tux svg {
+    height: 100%;
+    width: auto;
+  }
+  .mentor-bubble {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 6px 10px;
+    border: 2px solid var(--cyan);
+    border-radius: 8px;
+    background: #0d1a22;
+    color: var(--ink);
+    font-size: clamp(11px, 3.4vw, 13px);
+    overflow-wrap: anywhere;
+  }
+  .mentor-bubble p {
+    margin: 2px 0;
+  }
+  .mentor-name {
+    color: var(--gold);
+    font-family: var(--display);
+  }
+  .credits-cast {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    height: 120px;
+  }
+  .credits-cast .fighter {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    height: 100%;
+  }
+  .credits-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+  }
+  .credits-list li {
+    margin: 10px 0;
+  }
+  .credits-list p {
+    margin: 2px 0;
+  }
+}

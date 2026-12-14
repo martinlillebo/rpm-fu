@@ -1,31 +1,37 @@
-import { TOPIC_LABEL, displayOutput } from "../../content/index.ts";
-import type { ActiveChallenge, PlayerAnswer } from "../../game/run.ts";
-import { RULES } from "../../game/rules.ts";
-import { NINJA_COLOURS, bossSvg, ninjaSvg, senseiSvg } from "../characters.ts";
-import { Choreo, type ImpactKind, type Move } from "../choreo.ts";
+import { TOPIC_LABEL } from "../../content/index.ts";
+import type { ActiveChallenge, PlayerAnswer, ReviewEntry } from "../../game/run.ts";
+import { rankFor } from "../../game/rank.ts";
+import { MAX_AGE, NINJA_COLOURS, bossSvg, ninjaLook, ninjaSvg, senseiSvg, type BossKind, type SenseiLook } from "../characters.ts";
+import { Choreo, type ChoreoSound, type ImpactKind, type Move } from "../choreo.ts";
 import { h, replay } from "../dom.ts";
-import { richPrompt } from "../richPrompt.ts";
+import { loadHighScore } from "../storage.ts";
 import { SwipeCard } from "../swipeCard.ts";
+import { tuxSvg } from "../tux.ts";
+import { explanation, promptEl, scrollPanel } from "./fight/arena.ts";
+import { GnuElder } from "./fight/elder.ts";
+import { Hud } from "./fight/hud.ts";
+import { TuxMentor, type MentorHint } from "./fight/mentor.ts";
+import { backdrop, temple } from "./fight/scenery.ts";
+import { TypingInput } from "./fight/typing.ts";
 
 export interface FightHandlers {
   onOption(index: number): void;
   onSwipe(truth: boolean): void;
+  /** A Typing Challenge answer. */
+  onType(command: string): void;
   /** A blow lands (viewport coordinates): play impact effects and sound. */
   onImpact(x: number, y: number, kind: ImpactKind): void;
   /** A fighter dashes from x0 to x1 at height y. */
   onDash(x0: number, x1: number, y: number): void;
 }
 
+/** The Sensei smirks from this Combo on (×2 multiplier). Cosmetic. */
+const SMIRK_COMBO = 5;
+
 /** The fight screen view. Holds no game rules; the App drives it. */
 export class FightView {
   readonly el: HTMLElement;
-  readonly #hp: HTMLElement[];
-  readonly #score: HTMLElement;
-  readonly #combo: HTMLElement;
-  readonly #comboCount: HTMLElement;
-  readonly #comboMult: HTMLElement;
-  readonly #timerFill: HTMLElement;
-  readonly #timerText: HTMLElement;
+  readonly #hud = new Hud();
   readonly #stage: HTMLElement;
   readonly #sensei: HTMLElement;
   readonly #enemy: HTMLElement;
@@ -35,20 +41,17 @@ export class FightView {
   readonly #handlers: FightHandlers;
   readonly #choreo: Choreo;
   readonly #enemyBody: HTMLElement;
+  readonly #elder = new GnuElder();
+  readonly #mentor = new TuxMentor();
   #buttons: HTMLButtonElement[] = [];
   #swipe: SwipeCard | null = null;
-  #shownScore = 0;
-  #scoreRaf = 0;
+  #typing: TypingInput | null = null;
+  /** Cosmetic Sensei state: the topic prop and wear from Bosses cleared this Run. */
+  #look: SenseiLook = {};
+  #drawn = "";
 
-  constructor(handlers: FightHandlers) {
+  constructor(handlers: FightHandlers, sound: ChoreoSound) {
     this.#handlers = handlers;
-    this.#hp = Array.from({ length: RULES.maxHits }, () => h("span", { class: "hp-pip" }));
-    this.#score = h("span", { class: "score-value num", text: "0" });
-    this.#comboCount = h("b", { class: "num", text: "0" });
-    this.#comboMult = h("small", { text: "×1.0" });
-    this.#combo = h("div", { class: "combo", attrs: { "aria-live": "polite" } }, this.#comboCount, h("span", { class: "combo-kanji", text: "連撃" }), this.#comboMult);
-    this.#timerFill = h("div", { class: "timer-fill" });
-    this.#timerText = h("span", { class: "timer-text num" });
     this.#sensei = h("div", { class: "fighter sensei" }, h("div", { class: "body", html: senseiSvg() }));
     this.#enemyBody = h("div", { class: "body" });
     this.#enemy = h("div", { class: "fighter enemy" }, this.#enemyBody);
@@ -57,65 +60,89 @@ export class FightView {
     this.#stage = h(
       "div",
       { class: "stage" },
-      h("div", { class: "sun" }),
-      h("div", { class: "mountains" }),
-      h("div", { class: "ground" }),
+      ...backdrop(),
+      temple(),
+      this.#elder.el,
       this.#label,
       this.#sensei,
       this.#enemy,
       this.#taunt,
+      this.#mentor.el,
     );
-    this.#choreo = new Choreo(this.#stage, this.#sensei, () => this.#enemy, {
-      impact: (x, y, kind) => this.#handlers.onImpact(x, y, kind),
-      dash: (x0, x1, y) => this.#handlers.onDash(x0, x1, y),
-    });
+    this.#choreo = new Choreo(
+      this.#stage,
+      this.#sensei,
+      () => this.#enemy,
+      {
+        impact: (x, y, kind) => this.#handlers.onImpact(x, y, kind),
+        dash: (x0, x1, y) => this.#handlers.onDash(x0, x1, y),
+      },
+      sound,
+    );
     this.#arena = h("div", { class: "arena" });
     this.el = h(
       "section",
       { class: "screen fight", attrs: { "aria-label": "試合 shiai" } },
-      h(
-        "header",
-        { class: "hud" },
-        h("div", { class: "hp", attrs: { "aria-label": "HP" } }, h("span", { class: "hud-label", text: "HP" }), ...this.#hp),
-        h("div", { class: "score" }, h("span", { class: "hud-label", text: "SCORE" }), this.#score),
-        this.#combo,
-      ),
-      h("div", { class: "timer" }, this.#timerFill, this.#timerText),
+      this.#hud.el,
+      this.#hud.timer,
       this.#stage,
       this.#arena,
     );
   }
 
   reset(): void {
-    this.#hp.forEach((p) => p.classList.remove("lost"));
-    cancelAnimationFrame(this.#scoreRaf);
-    this.#shownScore = 0;
-    this.#score.textContent = "0";
-    this.setCombo(0, 1);
+    this.#hud.reset();
     this.#arena.replaceChildren();
     this.#choreo.reset();
     this.#enemyBody.replaceChildren();
     this.#taunt.classList.remove("show");
     this.el.classList.remove("over");
+    this.#look = {};
+    // Belt colour follows the best Rank ever reached on this device.
+    this.#sensei.className = this.#sensei.className.replace(/\s*rank-\w/g, "") + ` rank-${rankFor(loadHighScore()).letter}`;
+    this.#drawSensei();
+  }
+
+  #drawSensei(): void {
+    if (this.#sensei.classList.contains("tux-look")) return;
+    const svg = senseiSvg(this.#look);
+    if (svg === this.#drawn) return;
+    this.#drawn = svg;
+    this.#sensei.firstElementChild!.innerHTML = svg;
+  }
+
+  /** The named Boss about to be billed on the VS card: draw its own outline. */
+  setBoss(kind: BossKind): void {
+    this.#enemyBody.innerHTML = bossSvg(kind);
   }
 
   present(a: ActiveChallenge): void {
     const c = a.challenge;
     this.#buttons = [];
     this.#swipe = null;
+    this.#typing = null;
 
     this.#stage.classList.toggle("boss", a.isBoss);
+    this.#stage.classList.toggle("temple", a.incident !== undefined);
+    this.#mentor.hide();
     this.el.classList.toggle("is-boss", a.isBoss);
     this.#enemy.className = `fighter enemy${a.isBoss ? " boss" : ""}`;
     this.#enemy.style.setProperty("--accent", a.isBoss ? "#ff2e4d" : NINJA_COLOURS[a.index % NINJA_COLOURS.length]!);
     this.#choreo.reset();
-    this.#enemyBody.innerHTML = a.isBoss ? bossSvg() : ninjaSvg();
+    this.#enemyBody.innerHTML = a.isBoss ? bossSvg() : ninjaSvg(ninjaLook(a.index));
+    this.#look = { ...this.#look, topic: c.topic };
+    this.#drawSensei();
     this.#enemy.style.opacity = "0";
 
     const topic = TOPIC_LABEL[c.topic];
+    const inc = a.incident;
     this.#label.replaceChildren(
-      a.isBoss ? h("span", { class: "teki", text: "強敵" }) : h("span", { class: "teki" }, "敵 ", h("span", { class: "num", text: String(a.number) })),
-      h("span", { class: "topic", text: `${topic.ja} · ${topic.en}` }),
+      inc
+        ? h("span", { class: "teki" }, `事件 ${inc.nameJa} `, h("span", { class: "num", text: `${inc.step}/${inc.steps}` }))
+        : a.isBoss
+          ? h("span", { class: "teki", text: "強敵" })
+          : h("span", { class: "teki" }, a.typing ? "書道 " : "敵 ", h("span", { class: "num", text: String(a.number) })),
+      h("span", { class: "topic", text: inc ? `${inc.name} · ${topic.en}` : `${topic.ja} · ${topic.en}` }),
     );
 
     if (c.taunt) {
@@ -126,7 +153,13 @@ export class FightView {
     }
 
     this.setTimer(1, a.timeLimitMs);
-    this.#arena.className = `arena arena-${c.format}`;
+    this.#arena.className = `arena arena-${a.typing ? "typing" : c.format}`;
+
+    if (a.typing && c.format === "which-technique") {
+      this.#typing = new TypingInput(c, (t) => this.#handlers.onType(t));
+      this.#arena.replaceChildren(promptEl(c.prompt), this.#typing.form);
+      return;
+    }
 
     if (c.format === "swipe") {
       this.#swipe = new SwipeCard(c.statement, (t) => this.#handlers.onSwipe(t));
@@ -150,10 +183,7 @@ export class FightView {
   }
 
   setTimer(fraction: number, remainingMs: number): void {
-    const f = Math.max(0, Math.min(1, fraction));
-    this.#timerFill.style.transform = `scaleX(${f})`;
-    this.#timerFill.classList.toggle("urgent", f < 0.34);
-    this.#timerText.textContent = (remainingMs / 1000).toFixed(1);
+    this.#hud.setTimer(fraction, remainingMs);
   }
 
   /** Programmatic answer via keyboard: route through the same path as a tap. */
@@ -172,44 +202,44 @@ export class FightView {
   enableInput(on: boolean): void {
     this.#buttons.forEach((b) => (b.disabled = !on));
     this.#swipe?.setEnabled(on);
+    this.#typing?.setEnabled(on);
   }
 
   /** Mark the player's answer and, after a Hit, reveal the correct one. */
   showResult(player: PlayerAnswer | null, correct: PlayerAnswer, wasCorrect: boolean): void {
-    if (typeof correct === "number") {
+    if (typeof correct === "string") {
+      this.#typing?.showResult(player, correct, wasCorrect);
+    } else if (typeof correct === "number") {
       if (typeof player === "number") this.#buttons[player]?.classList.add(wasCorrect ? "correct" : "wrong");
       if (!wasCorrect) this.#buttons[correct]?.classList.add("reveal");
-    } else if (this.#swipe && !wasCorrect) {
+    } else if (this.#swipe && !wasCorrect && typeof correct === "boolean") {
       this.#swipe.reveal(correct);
     }
   }
 
+  /** Practice mode (稽古 keiko): no timer and no HP. */
+  setPractice(on: boolean): void {
+    this.el.classList.toggle("practice", on);
+  }
+
+  /** Practice mode: the explanation right after an answer, with NEXT and STOP. */
+  showExplanation(e: ReviewEntry, onNext: () => void, onStop: () => void): void {
+    const { el, next } = explanation(e, onNext, onStop);
+    this.#arena.append(el);
+    next.focus();
+  }
+
   setHits(hits: number): void {
-    this.#hp.forEach((p, i) => {
-      const lost = i >= RULES.maxHits - hits;
-      if (lost && !p.classList.contains("lost")) replay(p, "lost");
-    });
+    this.#hud.setHits(hits);
   }
 
   setScore(target: number): void {
-    cancelAnimationFrame(this.#scoreRaf);
-    const from = this.#shownScore;
-    const t0 = performance.now();
-    const step = (t: number) => {
-      const k = Math.min(1, (t - t0) / 450);
-      this.#shownScore = Math.round(from + (target - from) * (1 - (1 - k) ** 3));
-      this.#score.textContent = String(this.#shownScore);
-      if (k < 1) this.#scoreRaf = requestAnimationFrame(step);
-    };
-    this.#scoreRaf = requestAnimationFrame(step);
+    this.#hud.setScore(target);
   }
 
   setCombo(combo: number, multiplier: number): void {
-    this.#comboCount.textContent = String(combo);
-    this.#comboMult.textContent = `×${multiplier.toFixed(1)}`;
-    this.#combo.classList.toggle("active", combo >= 2);
-    this.#combo.classList.toggle("hot", combo >= 10);
-    if (combo >= 2) replay(this.#combo, "pop");
+    this.#hud.setCombo(combo, multiplier);
+    this.#sensei.classList.toggle("smirk", combo >= SMIRK_COMBO);
   }
 
   /** Floating "+150" over the Enemy. */
@@ -226,9 +256,30 @@ export class FightView {
   }
 
   /** Correct answer: the Sensei defeats the Enemy with `move` (a Boss gets a combo and finisher). */
-  defeatEnemy(move: Move, boss: boolean): Promise<void> {
+  async defeatEnemy(move: Move, boss: boolean): Promise<void> {
     this.#taunt.classList.remove("show");
-    return this.#choreo.defeat(move, boss);
+    await this.#choreo.defeat(move, boss);
+    // Each Boss cleared wears the headband a little more (redrawn on the next Challenge).
+    if (boss) this.#look = { ...this.#look, age: Math.min(MAX_AGE, (this.#look.age ?? 0) + 1) };
+  }
+
+  /** Tux mode: the Sensei is drawn as a penguin. Cosmetic only. */
+  setTux(on: boolean): void {
+    if (this.#sensei.classList.contains("tux-look") === on) return;
+    this.#sensei.classList.toggle("tux-look", on);
+    this.#drawn = "";
+    if (on) this.#sensei.firstElementChild!.innerHTML = tuxSvg();
+    else this.#drawSensei();
+  }
+
+  /** Practice mode host: the GNU elder and a proverb, or null to hide him. */
+  setProverb(text: string | null): void {
+    this.#elder.setProverb(text);
+  }
+
+  /** The Tux Mentor bows and drops a free hint. Resolves after `ms` or a tap. */
+  showMentor(hint: MentorHint, ms: number): Promise<void> {
+    return this.#mentor.show(hint, ms);
   }
 
   /** Hit: the Enemy strikes the Sensei. */
@@ -255,24 +306,4 @@ export class FightView {
 function center(el: Element): { x: number; y: number } {
   const r = el.getBoundingClientRect();
   return { x: r.left + r.width / 2, y: r.top + r.height * 0.4 };
-}
-
-function promptEl(text: string): HTMLElement {
-  return h("p", { class: "prompt" }, richPrompt(text));
-}
-
-function scrollPanel(captureId: string): HTMLElement {
-  let command = "";
-  let output = "";
-  try {
-    ({ command, output } = displayOutput(captureId));
-  } catch {
-    output = `(missing Capture: ${captureId})`;
-  }
-  return h(
-    "div",
-    { class: "scroll-panel" },
-    h("div", { class: "scroll-cmd" }, h("span", { class: "ps1", text: "$ " }), command),
-    h("pre", { class: "scroll-out", text: output }),
-  );
 }

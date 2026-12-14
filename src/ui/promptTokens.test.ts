@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { allChallenges } from "../content/index.ts";
-import { looksLikeCode, tokenizePrompt, type PromptToken } from "./promptTokens.ts";
+import { readdirSync } from "node:fs";
+import { KNOWN_PACKAGES, looksLikeCode, tokenizePrompt, type PromptToken } from "./promptTokens.ts";
 
 const show = (ts: PromptToken[]) => ts.map((t) => (t.kind === "text" ? t.text : `[${t.kind}:${t.text}]`)).join("");
 
@@ -29,6 +30,17 @@ describe("tokenizePrompt", () => {
     expect(show(tokenizePrompt("dnf history shows a package's changelog."))).toBe("[code:dnf history] shows a package's changelog.");
     expect(show(tokenizePrompt("Every dnf transaction gets a numeric ID."))).toBe("Every [code:dnf] transaction gets a numeric ID.");
     expect(show(tokenizePrompt("rpm itself keeps a full transaction history."))).toBe("[code:rpm] itself keeps a full transaction history.");
+  });
+
+  it("puts known package names in the code face, even after prose or with a possessive", () => {
+    expect(show(tokenizePrompt("rpm -ql dark-scroll works before it is installed."))).toBe("[code:rpm -ql dark-scroll] works before it is installed.");
+    expect(show(tokenizePrompt("Is katana installed?"))).toBe("Is [code:katana] installed?");
+    expect(show(tokenizePrompt("List openssh-server's config files!"))).toBe("List [code:openssh-server]'s config files!");
+    expect(show(tokenizePrompt("On Fedora, /bin/sh is provided by bash."))).toBe("On Fedora, [code:/bin/sh] is provided by [code:bash].");
+  });
+
+  it("knows every Dojo package", () => {
+    for (const f of readdirSync(new URL("../../dojo/specs/", import.meta.url))) expect(KNOWN_PACKAGES).toContain(f.replace(/\.spec$/, ""));
   });
 
   it("leaves plain sentences alone", () => {

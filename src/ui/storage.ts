@@ -1,3 +1,6 @@
+import { parseCollection, type Collection } from "../game/collection.ts";
+import { parseHighScores, topScore, type HighScoreEntry } from "../game/highScores.ts";
+
 // localStorage can throw (private mode, disabled storage); the game must keep working without it.
 
 export function loadNumber(key: string, fallback = 0): number {
@@ -34,15 +37,46 @@ export function saveBool(key: string, value: boolean): void {
   }
 }
 
+/** Legacy single record, migrated into the table on first load. */
 const HIGH_SCORE_KEY = "rpm-fu:high-score";
+const HIGH_SCORES_KEY = "rpm-fu:high-scores";
 
-export function loadHighScore(): number {
-  return loadNumber(HIGH_SCORE_KEY, 0);
+export function loadHighScores(): HighScoreEntry[] {
+  try {
+    const raw = localStorage.getItem(HIGH_SCORES_KEY);
+    return parseHighScores(raw === null ? null : JSON.parse(raw), raw === null ? loadNumber(HIGH_SCORE_KEY, 0) : 0);
+  } catch {
+    return [];
+  }
 }
 
-/** Stores the score if it beats the record. Returns true on a new record. */
-export function submitHighScore(score: number): boolean {
-  if (score <= loadHighScore()) return false;
-  saveNumber(HIGH_SCORE_KEY, score);
-  return true;
+export function saveHighScores(table: readonly HighScoreEntry[]): void {
+  try {
+    localStorage.setItem(HIGH_SCORES_KEY, JSON.stringify(table));
+    localStorage.removeItem(HIGH_SCORE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+export function loadHighScore(): number {
+  return topScore(loadHighScores());
+}
+
+const COLLECTION_KEY = "rpm-fu:collection";
+
+export function loadCollection(): Collection {
+  try {
+    return parseCollection(JSON.parse(localStorage.getItem(COLLECTION_KEY) ?? "{}"));
+  } catch {
+    return {};
+  }
+}
+
+export function saveCollection(col: Collection): void {
+  try {
+    localStorage.setItem(COLLECTION_KEY, JSON.stringify(col));
+  } catch {
+    /* ignore */
+  }
 }

@@ -1,47 +1,56 @@
-import { createMusic, type Music, type TrackName } from "../audio/music.ts";
 import { intensityForCombo } from "../audio/sequence.ts";
 import { Sfx } from "../audio/sfx.ts";
-import { allChallenges } from "../content/index.ts";
+import { allChallenges, allIncidents } from "../content/index.ts";
+import { recordAnswer, weakSpots } from "../game/collection.ts";
 import { Effects } from "../fx/effects.ts";
 import { attackName } from "../game/attackName.ts";
+import { RULES } from "../game/rules.ts";
 import { Run, type ActiveChallenge, type Outcome, type PlayerAnswer } from "../game/run.ts";
 import { comboMultiplier } from "../game/scoring.ts";
-import { h, wait } from "./dom.ts";
+import { wait } from "./dom.ts";
 import { buildOver } from "./screens/over.ts";
 import { FightView } from "./screens/fight.ts";
 import { buildTitle } from "./screens/title.ts";
-import { gameUrl, share, shareText } from "./share.ts";
-import { MOVES, type ImpactKind, type Move } from "./choreo.ts";
+import { buildCollection } from "./screens/collection.ts";
+import { gameUrl, shareRun } from "./share.ts";
+import { MOVES, type Move } from "./choreo.ts";
 import { Splash } from "./splash.ts";
-import { loadBool, loadHighScore, saveBool, submitHighScore } from "./storage.ts";
+import { BOSS_NAMES, VsCard, bossName } from "./vs.ts";
+import { loadCollection, loadHighScore, loadHighScores, saveCollection, saveHighScores } from "./storage.ts";
+import { canContinue, pickContinueChallenge } from "../game/continue.ts";
+import { hardestSolved, insertScore, qualifies } from "../game/highScores.ts";
+import { quizCard, quizPool } from "../game/quiz.ts";
+import { startAttract } from "./screens/attract.ts";
+import { buildContinue } from "./screens/continue.ts";
+import { buildHighScoreTable, buildNameEntry } from "./screens/highScores.ts";
+import { startVersus } from "./screens/versus.ts";
+import { buildCredits } from "./screens/credits.ts";
+import { buildDiagnosis } from "./screens/diagnosis.ts";
+import { buildSchools } from "./screens/schools.ts";
+import { PROVERBS, konamiKey, mentorHint, mentorVisits, type KonamiInput } from "./tributes.ts";
+import { pick } from "../game/rng.ts";
+import { playImpact } from "./app/impact.ts";
+import { SoundControls } from "./app/soundControls.ts";
+import { TIMING } from "./app/timing.ts";
+import { Toast } from "./app/toast.ts";
+import { TuxMode } from "./app/tuxMode.ts";
+import { vsIntro } from "./app/vsIntro.ts";
 
-type Screen = "title" | "fight" | "over";
-
-const TIMING = {
-  hajimeMs: 1000,
-  bossIntroMs: 1300,
-  /** Minimum hold after a correct answer; the defeat animation usually takes longer. */
-  ipponMs: 700,
-  bossIpponMs: 1200,
-  /** The correct answer stays highlighted this long after a Hit. */
-  hitMs: 1300,
-  haibokuMs: 1800,
-} as const;
-
-const SPARKS = ["#ffcc33", "#ffffff", "#ff2e4d", "#3be8ff"] as const;
-const BLOOD = ["#ff2e4d", "#8a0f22", "#ffffff"] as const;
-const MUSIC_KEY = "rpm-fu:music";
+type Screen = "title" | "fight" | "over" | "collection" | "credits" | "diagnosis" | "schools" | "attract" | "continue" | "names" | "versus";
+/** Practice mode (稽古 keiko) focus, or null for a normal Run. */
+type PracticeFocus = "all" | "weak" | null;
 
 export class App {
   readonly #root: HTMLElement;
   readonly #sfx = new Sfx();
   readonly #fx: Effects;
   readonly #splash: Splash;
-  readonly #toast: HTMLElement;
-  readonly #mute: HTMLButtonElement;
-  readonly #musicBtn: HTMLButtonElement;
-  #music: Music | null = null;
-  #musicOn = loadBool(MUSIC_KEY, true);
+  readonly #vs: VsCard;
+  /** Boss intros this Run, for the VS card name. */
+  #bossIntros = 0;
+  #bossNameOffset = 0;
+  readonly #toast: Toast;
+  readonly #sound: SoundControls;
   readonly #view: FightView;
   #screen: Screen = "title";
   #run: Run | null = null;
@@ -52,64 +61,195 @@ export class App {
   #lastTick = 0;
   #hiddenPaused = false;
   #lastAnswer: PlayerAnswer | null = null;
-  #toastTimer = 0;
   #lastMove: Move | null = null;
+  #collection = loadCollection();
+  #practice: PracticeFocus = null;
+  /** Practice mode: advances after the explanation (NEXT). */
+  #practiceNext: (() => void) | null = null;
+  #collectionBack: () => void = () => this.#showTitle();
+  readonly #tux = new TuxMode();
+  #bossesCleared = 0;
+  /** Key handler of the side screen on show (Continue, Name entry, Versus). */
+  #modalKey: ((e: KeyboardEvent) => boolean) | null = null;
+  /** Cleanup of the side screen on show (timers, loops). */
+  #modalStop: (() => void) | null = null;
+  #idleTimer = 0;
+  /** Name entry result, so the Run over screen can highlight it. */
+  #lastEntry = -1;
+  #lastInitials = "AAA";
+  #recordedRun: Run | null = null;
 
   constructor(root: HTMLElement, canvas: HTMLCanvasElement, splashRoot: HTMLElement, toast: HTMLElement) {
     this.#root = root;
     this.#fx = new Effects(canvas, root);
     this.#splash = new Splash(splashRoot);
-    this.#toast = toast;
-    this.#view = new FightView({
-      onOption: (i) => this.#answer(i),
-      onSwipe: (t) => this.#answer(t),
-      onImpact: (x, y, kind) => this.#impact(x, y, kind),
-      onDash: (x0, x1, y) => this.#fx.streaks(x0, x1, y),
-    });
-    this.#mute = h("button", {
-      class: "mute",
-      attrs: { type: "button" },
-      on: {
-        click: (e) => {
-          e.stopPropagation();
-          this.#toggleMute();
-        },
+    this.#vs = new VsCard(document.body);
+    this.#toast = new Toast(toast);
+    this.#view = new FightView(
+      {
+        onOption: (i) => this.#answer(i),
+        onSwipe: (t) => this.#answer(t),
+        onType: (t) => this.#answer(t),
+        onImpact: (x, y, kind) => playImpact(this.#fx, this.#sfx, x, y, kind),
+        onDash: (x0, x1, y) => this.#fx.streaks(x0, x1, y),
       },
-    });
-    this.#renderMute();
-    this.#musicBtn = h("button", {
-      class: "mute music",
-      attrs: { type: "button" },
-      on: {
-        click: (e) => {
-          e.stopPropagation();
-          this.#toggleMusic();
-        },
-      },
-    });
-    this.#renderMusic();
+      this.#sfx,
+    );
+    this.#sound = new SoundControls(this.#sfx, () => (this.#screen === "title" ? "title" : undefined));
     document.addEventListener("keydown", (e) => this.#onKey(e));
     document.addEventListener("visibilitychange", () => this.#onVisibility());
+    for (const ev of ["pointerdown", "keydown"] as const) document.addEventListener(ev, () => this.#armAttract(), { capture: true });
     this.#showTitle();
   }
 
   #setScreen(screen: Screen, el: HTMLElement): void {
+    this.#modalStop?.();
+    this.#modalStop = null;
+    this.#modalKey = null;
+    window.clearTimeout(this.#idleTimer);
     this.#screen = screen;
     this.#root.dataset.screen = screen;
-    this.#root.replaceChildren(el, this.#mute, this.#musicBtn);
+    this.#root.replaceChildren(el, this.#sound.mute, this.#sound.music);
   }
 
   #showTitle(): void {
-    this.#setScreen("title", buildTitle(loadHighScore(), () => this.#startRun()));
+    this.#setScreen(
+      "title",
+      buildTitle(loadHighScore(), this.#weakSpotCount(), {
+        onStart: () => this.#startRun(),
+        onPractice: (weak) => this.#startRun(weak ? "weak" : "all"),
+        onCollection: () => this.#showCollection(() => this.#showTitle()),
+        onCredits: () => this.#showCredits(),
+        onDiagnosis: () => this.#showMode("diagnosis"),
+        onSchools: () => this.#showMode("schools"),
+        onVersus: () => this.#showVersus(),
+        onSwipe: (dir) => this.#konamiInput(dir),
+        onTap: () => {
+          const input = this.#tux.tapInput();
+          if (!input) return false;
+          this.#konamiInput(input);
+          return true;
+        },
+        tux: this.#tux.on,
+      }),
+    );
+    this.#armAttract();
   }
 
-  #startRun(): void {
+  /** Attract mode starts after RULES.attract.idleMs without input on the title screen. */
+  #armAttract(): void {
+    window.clearTimeout(this.#idleTimer);
+    if (this.#screen !== "title") return;
+    this.#idleTimer = window.setTimeout(() => {
+      if (this.#screen !== "title" || document.hidden) return this.#armAttract();
+      this.#showAttract();
+    }, RULES.attract.idleMs);
+  }
+
+  #showAttract(): void {
+    const pool = quizPool(allChallenges(), 2);
+    const demo = startAttract(pool, Math.random, () => this.#showTitle());
+    this.#setScreen("attract", demo.el);
+    this.#modalStop = demo.stop;
+  }
+
+  #showVersus(): void {
+    this.#sfx.unlock();
+    const vs = startVersus(quizPool(allChallenges(), 3), Math.random, () => this.#showTitle());
+    this.#setScreen("versus", vs.el);
+    this.#modalStop = vs.stop;
+    this.#modalKey = (e) => vs.key(e.key);
+  }
+
+  /** Continue (コンティニュー) after the final Hit; once per Run (RULES.continue.perRun). */
+  #showContinue(gen: number): void {
+    const run = this.#run!;
+    const weak = weakSpots(this.#collection);
+    const challenge = pickContinueChallenge(allChallenges(), weak, Math.random);
+    const view = buildContinue(quizCard(challenge, Math.random), weak.has(challenge.technique), {
+      onDecline: () => gen === this.#gen && this.#showOver(),
+      onResult: (correct) => {
+        if (gen !== this.#gen) return;
+        this.#collection = recordAnswer(this.#collection, challenge.technique, correct);
+        saveCollection(this.#collection);
+        if (!correct) return this.#showOver();
+        run.continueRun();
+        this.#setScreen("fight", this.#view.el);
+        this.#view.setHits(run.hits);
+        void this.#present(run.next(), gen, true);
+      },
+    });
+    this.#setScreen("continue", view.el);
+    this.#modalStop = view.stop;
+    this.#modalKey = (e) => view.key(e.key);
+  }
+
+  #weakPool() {
+    const weak = weakSpots(this.#collection);
+    return allChallenges().filter((c) => weak.has(c.technique));
+  }
+
+  /** Weak spots that still have a Challenge in the game; stale Techniques are ignored. */
+  #weakSpotCount(): number {
+    return new Set(this.#weakPool().map((c) => c.technique)).size;
+  }
+
+  /** Diagnosis and Two schools: separate modes that never touch a Run. */
+  #showMode(mode: "diagnosis" | "schools"): void {
+    const el = (mode === "diagnosis" ? buildDiagnosis : buildSchools)(() => this.#showTitle());
+    this.#setScreen(mode, el);
+    el.scrollTop = 0;
+  }
+
+  #showCredits(): void {
+    const el = buildCredits(() => this.#showTitle());
+    this.#setScreen("credits", el);
+    el.scrollTop = 0;
+  }
+
+  /** Konami code: toggles Tux mode (cosmetic only), remembered across visits. */
+  #konamiInput(input: KonamiInput): void {
+    if (!this.#tux.input(input)) return;
+    this.#sfx.unlock();
+    this.#sfx.gong();
+    this.#toast.show(this.#tux.on ? "ペンギン PENGIN · TUX MODE ON" : "TUX MODE OFF");
+    if (this.#screen === "title") this.#showTitle();
+  }
+
+  #mentorHint(): { technique?: string; text: string } {
+    const seen = new Set<string>();
+    const weak = this.#weakPool().filter((c) => !seen.has(c.technique) && seen.add(c.technique));
+    return mentorHint(weak, Math.random);
+  }
+
+  #showCollection(back: () => void): void {
+    this.#collectionBack = back;
+    const el = buildCollection(allChallenges(), this.#collection, back);
+    this.#setScreen("collection", el);
+    el.scrollTop = 0;
+  }
+
+  #startRun(practice: PracticeFocus = null): void {
     this.#sfx.unlock();
     const gen = ++this.#gen;
+    this.#practice = practice;
+    this.#practiceNext = null;
     this.#view.reset();
+    this.#view.setPractice(practice !== null);
+    this.#view.setTux(this.#tux.on);
+    this.#view.setProverb(practice !== null ? pick(PROVERBS, Math.random) : null);
+    this.#bossesCleared = 0;
+    this.#bossIntros = 0;
+    this.#bossNameOffset = Math.floor(Math.random() * BOSS_NAMES.length);
     this.#setScreen("fight", this.#view.el);
     this.#fx.setAmbient(0);
-    this.#run = new Run(allChallenges());
+    const pool = practice === "weak" ? this.#weakPool() : allChallenges();
+    this.#run = new Run(pool.length > 0 ? pool : allChallenges(), {
+      incidents: allIncidents(),
+      weakSpots: weakSpots(this.#collection),
+      typing: matchMedia("(pointer: fine) and (hover: hover)").matches,
+      practice: practice !== null,
+    });
     const first = this.#run.start();
     this.#run.pause();
     void this.#present(first, gen, true);
@@ -121,22 +261,24 @@ export class App {
     this.#lastAnswer = null;
     this.#view.present(a);
     this.#fx.setAmbient(a.isBoss ? 1 : 0);
-    this.#syncMusic(a.isBoss ? "boss" : "fight");
-    this.#music?.setIntensity(intensityForCombo(run.combo));
+    this.#sound.sync(a.isBoss ? "boss" : "fight");
+    this.#sound.setIntensity(intensityForCombo(run.combo));
 
     if (intro) {
       this.#sfx.hajime();
       this.#fx.speedLines(600, "#ffffff");
       this.#splash.show({ kind: "hajime", kanji: "始め!", romaji: "hajime!", durationMs: TIMING.hajimeMs });
       await Promise.all([wait(TIMING.hajimeMs - 100), this.#view.entrance(false)]);
-    } else if (a.isBoss) {
+    } else if (a.incident?.step === 1 || (a.isBoss && !this.#practice)) {
+      // The run stays paused through the VS card and the intro, so neither eats into the Boss timer.
       run.pause();
-      this.#sfx.gong();
-      this.#fx.flash("#ff2e4d", 0.45, 260);
-      this.#fx.shake(14, 600);
-      this.#fx.speedLines(900, "#ff2e4d");
-      this.#splash.show({ kind: "boss", kanji: "強敵", romaji: "kyōteki!", note: "A BOSS APPROACHES · READ THE SCROLL", durationMs: TIMING.bossIntroMs });
-      await Promise.all([wait(TIMING.bossIntroMs - 100), this.#view.entrance(true)]);
+      await vsIntro(
+        { sfx: this.#sfx, fx: this.#fx, splash: this.#splash, vs: this.#vs, view: this.#view },
+        a,
+        () => bossName(this.#bossIntros++, this.#bossNameOffset),
+        this.#tux.on,
+        () => gen === this.#gen,
+      );
     } else {
       // The countdown waits until the new Enemy has landed.
       run.pause();
@@ -154,7 +296,7 @@ export class App {
     this.#inputOpen = true;
     this.#view.enableInput(true);
     this.#lastTick = 0;
-    this.#loop(gen);
+    if (!run.practice) this.#loop(gen);
   }
 
   #loop(gen: number): void {
@@ -194,14 +336,50 @@ export class App {
     cancelAnimationFrame(this.#raf);
     this.#view.enableInput(false);
     this.#view.showResult(o.timedOut ? null : this.#lastAnswer, o.correctAnswer, o.correct);
+    this.#collection = recordAnswer(this.#collection, active.challenge.technique, o.correct);
+    saveCollection(this.#collection);
+    if (run.practice) {
+      await (o.correct ? this.#ippon(o, active) : this.#hit(o, active));
+      if (gen !== this.#gen) return;
+      this.#view.showExplanation(
+        o.entry,
+        () => this.#advancePractice(gen),
+        () => this.#stopPractice(),
+      );
+      this.#practiceNext = () => this.#advancePractice(gen);
+      return;
+    }
     if (!o.correct) this.#view.setTimer(o.timedOut ? 0 : run.remainingMs() / active.timeLimitMs, o.timedOut ? 0 : run.remainingMs());
 
     if (o.correct) await this.#ippon(o, active);
-    else await this.#hit(o);
+    else await this.#hit(o, active);
     if (gen !== this.#gen) return;
+    if (o.correct && active.isBoss && (!active.incident || o.incidentCleared) && !o.runOver) {
+      if (mentorVisits(++this.#bossesCleared)) await this.#view.showMentor(this.#mentorHint(), TIMING.mentorMs);
+      if (gen !== this.#gen) return;
+    }
 
     if (o.runOver) await this.#haiboku(gen);
     else void this.#present(run.next(), gen);
+  }
+
+  #advancePractice(gen: number): void {
+    const run = this.#run;
+    if (!this.#practiceNext || gen !== this.#gen || !run || run.phase !== "resolved") return;
+    this.#practiceNext = null;
+    this.#view.setProverb(pick(PROVERBS, Math.random));
+    void this.#present(run.next(), gen);
+  }
+
+  #stopPractice(): void {
+    if (!this.#run?.practice) return;
+    this.#run.stop();
+    this.#practiceNext = null;
+    this.#gen++;
+    cancelAnimationFrame(this.#raf);
+    this.#fx.setAmbient(0);
+    this.#showCollection(() => this.#showTitle());
+    this.#sound.sync("title");
   }
 
   async #ippon(o: Outcome, a: ActiveChallenge): Promise<void> {
@@ -219,19 +397,19 @@ export class App {
 
     const name = attackName(c.technique, c.topic, Math.random, a.isBoss);
     const ms = a.isBoss ? TIMING.bossIpponMs : TIMING.ipponMs;
-    const note = `${name.romaji} · ${name.en}`;
+    const note = o.incidentCleared ? `完全解決 kanzen kaiketsu · CASE CLOSED ×${RULES.scoring.incidentClearMultiplier}` : `${name.romaji} · ${name.en}`;
     if (a.isBoss) {
       this.#splash.show({ kind: "gekiha", kanji: "強敵撃破!", romaji: "kyōteki gekiha!", shout: name.shout, note, durationMs: 1400 });
     } else {
       this.#splash.show({ kind: "ippon", kanji: "一本!", romaji: "ippon!", shout: name.shout, note, durationMs: 950 });
     }
-    await Promise.all([fight, wait(ms)]);
+    await Promise.all([fight, wait(ms + (a.typing ? TIMING.typingExtraMs : 0))]);
   }
 
-  async #hit(o: Outcome): Promise<void> {
+  async #hit(o: Outcome, a: ActiveChallenge): Promise<void> {
     // The hit sound and effects fire when the Enemy's blow lands.
     const strike = this.#view.enemyStrikes();
-    this.#view.setHits(o.hits);
+    if (!this.#run?.practice) this.#view.setHits(o.hits);
     this.#view.setCombo(0, 1);
     // Let the blow land on screen before the splash covers the stage.
     const landMs = 260;
@@ -244,139 +422,138 @@ export class App {
       durationMs: TIMING.hitMs - landMs,
     });
     await Promise.all([strike, wait(TIMING.hitMs - landMs)]);
-  }
-
-  #impact(x: number, y: number, kind: ImpactKind): void {
-    const fx = this.#fx;
-    switch (kind) {
-      case "light":
-        this.#sfx.punch();
-        fx.burst(x, y, 24, SPARKS, 0.6);
-        fx.shake(5, 120);
-        break;
-      case "strike":
-        this.#sfx.punch();
-        fx.burst(x, y, 70, SPARKS);
-        fx.speedLines(450, "#ffffff", x, y);
-        fx.flash("#ffffff", 0.45, 160);
-        fx.shake(9, 260);
-        break;
-      case "finisher":
-        this.#sfx.punch();
-        this.#sfx.hit();
-        fx.burst(x, y, 160, SPARKS, 1.4);
-        fx.speedLines(650, "#ffcc33", x, y);
-        fx.flash("#ffffff", 0.7, 200);
-        fx.shake(18, 500);
-        break;
-      case "hurt":
-        this.#sfx.hit();
-        fx.burst(x, y, 40, BLOOD, 0.7);
-        fx.flash("#ff2e4d", 0.5, 240);
-        fx.shake(16, 420);
-        break;
-    }
+    if (a.typing) await wait(TIMING.typingHitExtraMs);
   }
 
   async #haiboku(gen: number): Promise<void> {
     this.#fx.setAmbient(0);
     this.#sfx.ko();
-    this.#syncMusic("over");
+    this.#sound.sync("over");
     this.#view.defeat();
     this.#splash.show({ kind: "haiboku", kanji: "敗北", romaji: "haiboku", durationMs: TIMING.haibokuMs });
     await wait(TIMING.haibokuMs);
     if (gen !== this.#gen) return;
-    this.#showOver();
+    if (this.#run && canContinue(this.#run.continues, this.#run.practice)) this.#showContinue(gen);
+    else this.#showOver();
   }
 
   #showOver(): void {
-    const result = this.#run!.result();
-    const newRecord = submitHighScore(result.score);
+    // Practice mode never reaches the Run over screen: no result, share or high score.
+    const run = this.#run;
+    if (!run || run.practice) return;
+    const result = run.result();
+    if (this.#recordedRun !== run) {
+      this.#recordedRun = run;
+      this.#lastEntry = -1;
+      const table = loadHighScores();
+      if (qualifies(table, result.score)) {
+        const position = insertScore(table, { initials: "", score: result.score, rank: result.rank.letter, date: "" }).position;
+        const entry = buildNameEntry(result.score, position, this.#lastInitials, (initials) => {
+          if (this.#run !== run) return;
+          this.#lastInitials = initials;
+          const tiers = new Map(allChallenges().map((c) => [c.id, c.tier]));
+          const hard = hardestSolved(result.review, (id) => tiers.get(id));
+          const res = insertScore(loadHighScores(), {
+            initials,
+            score: result.score,
+            rank: result.rank.letter,
+            date: new Date().toISOString().slice(0, 10),
+            ...(hard ? { technique: hard.technique, tier: hard.tier } : {}),
+          });
+          saveHighScores(res.table);
+          this.#lastEntry = res.position;
+          this.#showOver();
+        });
+        this.#setScreen("names", entry.el);
+        this.#modalKey = entry.key;
+        return;
+      }
+    }
+    const newRecord = this.#lastEntry === 0;
     const el = buildOver(result, loadHighScore(), newRecord, {
       onShare: () => void this.#share(),
       onRetry: () => this.#startRun(),
+      onCollection: () => this.#showCollection(() => this.#showOver()),
     });
+    el.append(buildHighScoreTable(loadHighScores(), this.#lastEntry));
     this.#setScreen("over", el);
     el.scrollTop = 0;
-    if (newRecord) this.#syncMusic("victory");
+    if (newRecord) this.#sound.sync("victory");
   }
+
 
   async #share(): Promise<void> {
-    if (!this.#run) return;
-    const outcome = await share(shareText(this.#run.result(), gameUrl()));
-    if (outcome === "copied") this.#showToast("COPIED TO CLIPBOARD!");
-    else if (outcome === "failed") this.#showToast("COULD NOT SHARE");
-  }
-
-  #showToast(text: string): void {
-    clearTimeout(this.#toastTimer);
-    this.#toast.textContent = text;
-    this.#toast.classList.add("show");
-    this.#toastTimer = window.setTimeout(() => this.#toast.classList.remove("show"), 2200);
-  }
-
-  #toggleMute(): void {
-    this.#sfx.unlock();
-    this.#sfx.setMuted(!this.#sfx.muted);
-    this.#renderMute();
-    this.#syncMusic(this.#screen === "title" ? "title" : undefined);
-  }
-
-  #renderMute(): void {
-    const muted = this.#sfx.muted;
-    this.#mute.setAttribute("aria-label", muted ? "Unmute sound (M)" : "Mute sound (M)");
-    this.#mute.setAttribute("aria-pressed", String(muted));
-    this.#mute.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${
-      muted
-        ? '<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-        : '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-    }</svg>`;
-  }
-
-  #toggleMusic(): void {
-    this.#sfx.unlock();
-    this.#musicOn = !this.#musicOn;
-    saveBool(MUSIC_KEY, this.#musicOn);
-    this.#renderMusic();
-    this.#syncMusic(this.#screen === "title" ? "title" : undefined);
-  }
-
-  #renderMusic(): void {
-    const on = this.#musicOn;
-    this.#musicBtn.setAttribute("aria-label", on ? "Music off (B)" : "Music on (B)");
-    this.#musicBtn.setAttribute("aria-pressed", String(!on));
-    this.#musicBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15" r="2.5" fill="currentColor"/>${
-      on ? "" : '<path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-    }</svg>`;
-  }
-
-  /** Creates the music once audio is unlocked, keeps it in line with mute and the music toggle, and switches track. */
-  #syncMusic(track?: TrackName): void {
-    const mixer = this.#sfx.mixer;
-    if (!mixer) return;
-    if (!this.#music) {
-      this.#music = createMusic(mixer.ctx, mixer.input);
-      this.#sfx.onLoud = (s) => this.#music?.duck(s);
-    }
-    this.#music.setEnabled(this.#musicOn && !this.#sfx.muted);
-    if (track) this.#music.play(track);
+    if (!this.#run || this.#run.practice) return;
+    const outcome = await shareRun(this.#run.result(), gameUrl());
+    if (outcome === "copied") this.#toast.show("COPIED TO CLIPBOARD!");
+    else if (outcome === "downloaded") this.#toast.show("SCORE CARD SAVED!");
+    else if (outcome === "failed") this.#toast.show("COULD NOT SHARE");
   }
 
   #onKey(e: KeyboardEvent): void {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (this.#modalKey) {
+      if (this.#modalKey(e)) e.preventDefault();
+      return;
+    }
     const k = e.key;
+    // Typing Challenge input: letters are the answer, not shortcuts.
+    if (e.target instanceof HTMLInputElement && k !== "Escape") return;
+    if (this.#screen === "title") {
+      const input = konamiKey(k);
+      if (input) {
+        // B and A finish the code here instead of toggling music.
+        const consumes = (input === "b" || input === "a") && this.#tux.awaitingButtons;
+        this.#konamiInput(input);
+        if (consumes) return;
+      } else this.#tux.reset();
+    }
     if (k === "m" || k === "M") {
-      this.#toggleMute();
+      this.#sound.toggleMute();
       return;
     }
     if (k === "b" || k === "B") {
-      this.#toggleMusic();
+      this.#sound.toggleMusic();
       return;
     }
     const onButton = e.target instanceof HTMLButtonElement;
-    const confirm = k === "Enter" || k === " ";
+    if (this.#screen === "diagnosis" || this.#screen === "schools") {
+      if (k === "Escape") {
+        e.preventDefault();
+        this.#showTitle();
+      }
+      return;
+    }
+    if (this.#screen === "credits") {
+      if (k === "Escape" || (confirmKey(k) && !onButton)) {
+        e.preventDefault();
+        this.#showTitle();
+      }
+      return;
+    }
+    if (this.#screen === "collection") {
+      if (k === "Escape" || (confirmKey(k) && !onButton)) {
+        e.preventDefault();
+        this.#collectionBack();
+      }
+      return;
+    }
+    if (this.#screen === "fight" && this.#run?.practice) {
+      if (k === "Escape") {
+        e.preventDefault();
+        this.#stopPractice();
+        return;
+      }
+      if (this.#practiceNext && k === "Enter" && !onButton) {
+        e.preventDefault();
+        this.#practiceNext();
+        return;
+      }
+    }
 
-    if (this.#screen === "title" && confirm) {
+    const confirm = confirmKey(k);
+
+    if (this.#screen === "title" && confirm && !onButton) {
       e.preventDefault();
       this.#startRun();
     } else if (this.#screen === "over" && confirm && !onButton) {
@@ -400,8 +577,17 @@ export class App {
         this.#hiddenPaused = true;
       }
     } else if (this.#hiddenPaused) {
-      this.#hiddenPaused = false;
-      run.resume();
+      // A short grace so the player can find the screen again before the countdown restarts.
+      const gen = this.#gen;
+      window.setTimeout(() => {
+        if (gen !== this.#gen || document.hidden || !this.#hiddenPaused || this.#run !== run) return;
+        this.#hiddenPaused = false;
+        run.resume();
+      }, TIMING.tabReturnGraceMs);
     }
   }
+}
+
+function confirmKey(k: string): boolean {
+  return k === "Enter" || k === " ";
 }
