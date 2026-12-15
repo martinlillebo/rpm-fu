@@ -8,6 +8,11 @@
 
 The Dependency Hell Clan has infiltrated the Dojo. Answer fast, chain your 連撃, survive three Hits.
 
+<p align="center">
+  <img src="docs/screenshots/title.png" alt="Title screen: the Sensei and a ninja in front of a red sun" width="300">
+  <img src="docs/screenshots/fight.png" alt="Fight screen: a Challenge asking which rpm command lists every file in the katana package" width="300">
+</p>
+
 ## Play
 
 - Runs end at the third Hit. Every 5th Challenge is a Boss; every other Boss is an Incident (事件) of linked steps.
